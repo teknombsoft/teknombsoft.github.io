@@ -4,76 +4,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TeknoMB Soft - Yazılım, yapay zekâ ve dijital çözümler.">
-<title>TeknoMB Soft | Teknoloji ve Yazılım</title>
+<meta name="theme-color" content="#091426">
+<meta name="description" content="TeknoMB Soft - Yapay zekâ, mobil uygulama ve web yazılım çözümleri.">
+<title>TeknoMB Soft | Geleceği Kodluyoruz</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1426;color:#fff}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#101e36}
-.logo{font-size:25px;font-weight:bold;color:#35b9f2}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:100px 20px 90px;background:linear-gradient(135deg,#101e36,#123d66)}
-.hero h1{font-size:43px;margin:0 0 20px}
-.hero h1 span{color:#35b9f2}
-.hero p{color:#cbd8e8;line-height:1.8;max-width:650px;margin:auto}
-.btn{display:inline-block;margin-top:28px;padding:14px 25px;background:#159bd2;color:white;text-decoration:none;border-radius:8px}
-section{padding:65px 8%;text-align:center}
-h2{color:#35b9f2;font-size:29px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:35px}
-.card{background:#14243e;padding:28px;border-radius:13px}
-.card h3{color:#35b9f2}
-.card p{color:#cbd8e8;line-height:1.7}
-footer{text-align:center;padding:30px;background:#101e36;color:#bdc9d8}
-a{transition:.2s}
-@media(max-width:600px){
-header{flex-direction:column;gap:15px}
-nav a{margin:0 7px}
-.hero h1{font-size:32px}
+:root{--bg:#091426;--panel:#11223b;--blue:#29b8f2;--white:#fff;--muted:#b9c9db}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#0c1a30;position:sticky;top:0;z-index:10;border-bottom:1px solid #203652}
+.logo{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:1px}
+.symbol{height:42px;width:42px;border-radius:50%;background:linear-gradient(135deg,#37c8ff,#1163a7);display:grid;place-items:center;font-size:24px}
+.logo span:last-child{color:#42c5ff}
+nav{display:flex;gap:22px;font-size:14px;color:#d9e7f5}
+nav a:hover{color:var(--blue)}
+.hero{text-align:center;padding:105px 20px 90px;background:radial-gradient(ellipse at 50% 10%,#174b76 0%,#102743 40%,#091426 80%)}
+.tag{color:#52caff;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);margin:24px 0 15px;line-height:1.12}
+h1 span{color:var(--blue)}
+.hero p{max-width:690px;margin:auto;color:#d1dfef;line-height:1.9;font-size:17px}
+.btn{display:inline-block;background:linear-gradient(100deg,#138cc9,#37bff3);padding:15px 25px;border-radius:8px;margin:28px 7px 0;font-weight:bold;color:white}
+.btn.secondary{background:transparent;border:1px solid #4a91bd}
+section{padding:75px 8%;text-align:center}
+.section-title{font-size:32px;margin:0 0 14px}
+.section-desc{color:var(--muted);line-height:1.8;max-width:720px;margin:0 auto 35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #203a59;padding:30px 23px;border-radius:15px;text-align:left;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.card .symbol{margin-bottom:20px}
+.card h3{color:#51c7ff}
+.card p{color:var(--muted);line-height:1.8;font-size:14px}
+.about{background:#0e1d32}
+.contact{background:linear-gradient(135deg,#123759,#0b1930)}
+.contact a{color:#57c9ff}
+footer{padding:30px 7%;text-align:center;background:#07101e;color:#aebfd2;font-size:13px;line-height:2}
+footer strong{color:#45c2f6}
+@media(max-width:700px){
+header{height:auto;min-height:72px;padding:15px 5%;flex-direction:column;gap:16px}
+nav{gap:13px;flex-wrap:wrap;justify-content:center;font-size:12px}
+.hero{padding:80px 18px}
+section{padding:60px 6%}
 }
 </style>
 </head>
 <body>
 <header>
-<div class="logo">TEKNOMB SOFT</div>
+<a class="logo" href="#anasayfa">
+<span class="symbol">T</span>
+<span>TEKNOMB <span>SOFT</span></span>
+</a>
 <nav>
 <a href="#anasayfa">Ana Sayfa</a>
 <a href="#hakkimizda">Hakkımızda</a>
-<a href="#hizmetler">Hizmetler</a>
+<a href="#hizmetler">Çözümler</a>
+<a href="#projeler">Projeler</a>
 <a href="#iletisim">İletişim</a>
 </nav>
 </header>
 
+<main>
 <div class="hero" id="anasayfa">
+<div class="tag">YAZILIM • TEKNOLOJİ • İNOVASYON</div>
 <h1>Geleceği <span>Kodluyoruz.</span></h1>
-<p>Yapay zekâ, mobil uygulamalar, web teknolojileri ve dijital çözümlerle geleceğin teknolojisini bugünden geliştiriyoruz.</p>
+<p>Yapay zekâ, mobil uygulamalar ve web teknolojileriyle dijital dünyanın ihtiyaçlarına yenilikçi çözümler geliştiriyoruz.</p>
 <a class="btn" href="#hizmetler">Çözümlerimizi Keşfedin</a>
+<a class="btn secondary" href="#iletisim">Bize Ulaşın</a>
 </div>
 
-<section id="hakkimizda">
-<h2>TeknoMB Soft Hakkında</h2>
-<p>Teknolojiyi herkes için daha erişilebilir, kullanışlı ve yenilikçi hale getirmek amacıyla dijital projeler geliştiriyoruz.</p>
+<section class="about" id="hakkimizda">
+<h2 class="section-title">TeknoMB Soft</h2>
+<p class="section-desc">Teknolojiyi geleceğe taşıyan fikirleri dijital ürünlere dönüştürmeyi hedefleyen bir yazılım ve teknoloji girişimiyiz. Amacımız kullanışlı, yenilikçi ve erişilebilir çözümler geliştirmek.</p>
 </section>
 
 <section id="hizmetler">
-<h2>Çalışma Alanlarımız</h2>
+<h2 class="section-title">Teknoloji Çözümlerimiz</h2>
+<p class="section-desc">Dijital ihtiyaçlara yönelik geliştirdiğimiz çalışma alanlarımız.</p>
 <div class="cards">
-<div class="card"><h3>Yapay Zekâ</h3><p>Akıllı sistemler ve yapay zekâ destekli dijital çözümler.</p></div>
-<div class="card"><h3>Mobil Uygulamalar</h3><p>Android cihazlar için modern uygulamalar.</p></div>
-<div class="card"><h3>Web Tasarım</h3><p>Mobil uyumlu ve modern internet siteleri.</p></div>
-<div class="card"><h3>Yazılım Geliştirme</h3><p>İhtiyaca yönelik özgün yazılım projeleri.</p></div>
+<div class="card"><div class="symbol">✦</div><h3>Yapay Zekâ</h3><p>Yapay zekâ destekli uygulamalar, akıllı sistemler ve otomasyon çözümleri.</p></div>
+<div class="card"><div class="symbol">▣</div><h3>Mobil Uygulamalar</h3><p>Android cihazlar için modern, pratik ve kullanıcı dostu yazılımlar.</p></div>
+<div class="card"><div class="symbol">⌘</div><h3>Web Teknolojileri</h3><p>Mobil uyumlu internet siteleri ve dijital platformlar.</p></div>
+<div class="card"><div class="symbol">⚙</div><h3>Özel Yazılım</h3><p>İhtiyaca göre tasarlanan dijital sistemler ve yazılım projeleri.</p></div>
 </div>
 </section>
 
-<section id="iletisim">
-<h2>Bizimle İletişime Geçin</h2>
-<p>Projeleriniz ve iş birlikleri için bize ulaşabilirsiniz.</p>
-<a class="btn" href="mailto: teknombsoft@gmail.com">E-posta Gönder</a>
+<section class="about" id="projeler">
+<h2 class="section-title">Projelerimiz</h2>
+<p class="section-desc">TeknoMB Soft çatısı altında geliştirilen ve geliştirilecek dijital ürünler.</p>
+<div class="cards">
+<div class="card"><h3>Diyanet Atama Rehberi</h3><p>Atama süreçleri ve sınav bilgilerine yönelik dijital rehber projesi.</p><span class="tag">PROJE</span></div>
+<div class="card"><h3>Kur'an-ı Kerim Ses Stüdyosu</h3><p>Kur'an-ı Kerim ve meal seslendirmelerine yönelik teknoloji projesi.</p><span class="tag">GELİŞTİRME HEDEFİ</span></div>
+<div class="card"><h3>Yeni Dijital Ürünler</h3><p>Yeni fikirler ve teknoloji odaklı uygulamalar üzerinde çalışıyoruz.</p><span class="tag">YAKINDA</span></div>
+</div>
 </section>
 
+<section class="contact" id="iletisim">
+<h2 class="section-title">Birlikte Üretelim.</h2>
+<p class="section-desc">Projeler, öneriler ve iş birliği talepleri için bizimle iletişime geçebilirsiniz.</p>
+<a class="btn" href="mailto:teknombsoft@gmail.com">E-posta Gönder</a>
+<p style="margin-top:28px">E-posta: <a href="mailto:teknombsoft@gmail.com">teknombsoft@gmail.com</a></p>
+</section>
+</main>
+
 <footer>
-<p>TEKNOMB SOFT</p>
-<p>Geleceği Kodluyoruz, Teknolojiyle Geliştiriyoruz.</p>
-<p>© 2026 TeknoMB Soft</p>
+<strong>TEKNOMB SOFT</strong><br>
+Geleceği Kodluyoruz, Teknolojiyle Geliştiriyoruz.<br>
+<a href="mailto:teknombsoft@gmail.com">teknombsoft@gmail.com</a><br>
+© 2026 TeknoMB Soft. Tüm hakları saklıdır.
 </footer>
 </body>
 </html>
