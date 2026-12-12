@@ -7,23 +7,25 @@
 <meta name="theme-color" content="#091426">
 <meta name="description" content="TeknoMB Soft - Yapay zekâ, mobil uygulama ve web yazılım çözümleri.">
 <title>TeknoMB Soft | Geleceği Kodluyoruz</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#091426;--panel:#11223b;--blue:#29b8f2;--white:#fff;--muted:#b9c9db}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#0c1a30;position:sticky;top:0;z-index:10;border-bottom:1px solid #203652}
+header{min-height:76px;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#0c1a30;position:sticky;top:0;z-index:10;border-bottom:1px solid #203652}
 .logo{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:1px}
-.symbol{height:42px;width:42px;border-radius:50%;background:linear-gradient(135deg,#37c8ff,#1163a7);display:grid;place-items:center;font-size:24px}
+.symbol{height:42px;width:42px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#37c8ff,#1163a7);display:grid;place-items:center;font-size:24px}
 .logo span:last-child{color:#42c5ff}
-nav{display:flex;gap:22px;font-size:14px;color:#d9e7f5}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:#d9e7f5;align-items:center}
 nav a:hover{color:var(--blue)}
+nav .nav-button{background:#138cc9;padding:10px 14px;border-radius:7px;color:white}
 .hero{text-align:center;padding:105px 20px 90px;background:radial-gradient(ellipse at 50% 10%,#174b76 0%,#102743 40%,#091426 80%)}
 .tag{color:#52caff;font-size:12px;letter-spacing:3px;font-weight:bold}
 h1{font-size:clamp(38px,7vw,68px);margin:24px 0 15px;line-height:1.12}
 h1 span{color:var(--blue)}
 .hero p{max-width:690px;margin:auto;color:#d1dfef;line-height:1.9;font-size:17px}
-.btn{display:inline-block;background:linear-gradient(100deg,#138cc9,#37bff3);padding:15px 25px;border-radius:8px;margin:28px 7px 0;font-weight:bold;color:white}
+.btn{display:inline-block;background:linear-gradient(100deg,#138cc9,#37bff3);padding:15px 25px;border-radius:8px;margin:28px 7px 0;font-weight:bold;color:white;border:0;cursor:pointer}
 .btn.secondary{background:transparent;border:1px solid #4a91bd}
 section{padding:75px 8%;text-align:center}
 .section-title{font-size:32px;margin:0 0 14px}
@@ -39,15 +41,32 @@ section{padding:75px 8%;text-align:center}
 .contact a{color:#57c9ff}
 footer{padding:30px 7%;text-align:center;background:#07101e;color:#aebfd2;font-size:13px;line-height:2}
 footer strong{color:#45c2f6}
+.auth-section{background:linear-gradient(135deg,#102b49,#091426)}
+.auth-card{max-width:480px;margin:auto;background:#11223b;border:1px solid #294967;border-radius:17px;padding:28px;text-align:left;box-shadow:0 15px 40px #0004}
+.auth-card h2{text-align:center;color:#53c9ff;margin-top:0}
+.auth-card label{display:block;margin:15px 0 7px;color:#d9e7f5;font-size:14px}
+.auth-card input{width:100%;padding:14px;border-radius:8px;border:1px solid #34516e;background:#091426;color:white;font-size:15px}
+.auth-card input:focus{outline:1px solid #29b8f2}
+.auth-card button{width:100%;padding:14px;border:0;border-radius:8px;background:linear-gradient(100deg,#138cc9,#37bff3);color:white;font-weight:bold;font-size:15px;margin-top:15px;cursor:pointer}
+.auth-card button.alt{background:#29425f}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+.auth-links{text-align:center;margin-top:18px;color:#b9c9db;font-size:14px}
+.auth-links a{color:#52caff;cursor:pointer}
+#authMessage{margin-top:17px;line-height:1.6;color:#65d5ff;font-size:14px;overflow-wrap:anywhere}
+#memberPanel{display:none}
+.member-info{background:#091426;padding:18px;border-radius:10px;line-height:1.9;overflow-wrap:anywhere}
+.hidden{display:none!important}
 @media(max-width:700px){
-header{height:auto;min-height:72px;padding:15px 5%;flex-direction:column;gap:16px}
-nav{gap:13px;flex-wrap:wrap;justify-content:center;font-size:12px}
+header{padding:15px 5%;flex-direction:column;gap:16px}
+nav{gap:13px;justify-content:center;font-size:12px}
 .hero{padding:80px 18px}
 section{padding:60px 6%}
+.auth-card{padding:22px}
 }
 </style>
 </head>
 <body>
+
 <header>
 <a class="logo" href="#anasayfa">
 <span class="symbol">T</span>
@@ -59,6 +78,7 @@ section{padding:60px 6%}
 <a href="#hizmetler">Çözümler</a>
 <a href="#projeler">Projeler</a>
 <a href="#iletisim">İletişim</a>
+<a class="nav-button" href="#uyelik">Üye Girişi</a>
 </nav>
 </header>
 
@@ -97,6 +117,50 @@ section{padding:60px 6%}
 </div>
 </section>
 
+<section class="auth-section" id="uyelik">
+<h2 class="section-title">TeknoMB Soft Üyelik</h2>
+<p class="section-desc">Üye olun, dijital dünyamıza katılın.</p>
+
+<div class="auth-card" id="authForm">
+<h2 id="authTitle">Üye Ol</h2>
+
+<div id="registerFields">
+<label for="fullName">Ad Soyad</label>
+<input id="fullName" type="text" autocomplete="name" placeholder="Adınız ve soyadınız">
+
+<label for="phone">Telefon Numarası</label>
+<input id="phone" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX">
+
+</div>
+
+<label for="email">E-posta Adresi</label>
+<input id="email" type="email" autocomplete="email" placeholder="ornek@email.com">
+
+<label for="password">Şifre</label>
+<input id="password" type="password" autocomplete="new-password" placeholder="En az 8 karakter">
+
+<button id="mainAuthButton" onclick="register()">Ücretsiz Üye Ol</button>
+<button class="alt" id="switchButton" onclick="showLogin()">Zaten üyeyim – Giriş Yap</button>
+
+<div class="auth-links">
+<a id="forgotLink" onclick="resetPassword()">Şifremi unuttum</a>
+</div>
+<p id="authMessage" role="status" aria-live="polite"></p>
+</div>
+
+<div class="auth-card" id="memberPanel">
+<h2>Üye Paneli</h2>
+<p>TeknoMB Soft üyelik alanına hoş geldiniz.</p>
+<div class="member-info">
+<strong>Ad Soyad:</strong> <span id="memberName">-</span><br>
+<strong>E-posta:</strong> <span id="memberEmail">-</span><br>
+<strong>Telefon:</strong> <span id="memberPhone">-</span>
+</div>
+<button onclick="logout()">Güvenli Çıkış Yap</button>
+<p id="memberMessage"></p>
+</div>
+</section>
+
 <section class="contact" id="iletisim">
 <h2 class="section-title">Birlikte Üretelim.</h2>
 <p class="section-desc">Projeler, öneriler ve iş birliği talepleri için bizimle iletişime geçebilirsiniz.</p>
@@ -111,5 +175,183 @@ Geleceği Kodluyoruz, Teknolojiyle Geliştiriyoruz.<br>
 <a href="mailto:teknombsoft@gmail.com">teknombsoft@gmail.com</a><br>
 © 2026 TeknoMB Soft. Tüm hakları saklıdır.
 </footer>
+
+<script>
+const SUPABASE_URL = "https://ebzjskccvyzpvcgwugqg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentMode = "register";
+
+const el = id => document.getElementById(id);
+
+function message(text){
+  el("authMessage").textContent = text;
+}
+
+function setBusy(busy){
+  el("mainAuthButton").disabled = busy;
+}
+
+function showRegister(){
+  currentMode = "register";
+  el("authTitle").textContent = "Üye Ol";
+  el("registerFields").classList.remove("hidden");
+  el("mainAuthButton").textContent = "Ücretsiz Üye Ol";
+  el("mainAuthButton").onclick = register;
+  el("switchButton").textContent = "Zaten üyeyim – Giriş Yap";
+  el("switchButton").onclick = showLogin;
+  el("password").autocomplete = "new-password";
+  message("");
+}
+
+function showLogin(){
+  currentMode = "login";
+  el("authTitle").textContent = "Üye Girişi";
+  el("registerFields").classList.add("hidden");
+  el("mainAuthButton").textContent = "Giriş Yap";
+  el("mainAuthButton").onclick = login;
+  el("switchButton").textContent = "Yeni üyeyim – Kayıt Ol";
+  el("switchButton").onclick = showRegister;
+  el("password").autocomplete = "current-password";
+  message("");
+}
+
+async function register(){
+  const fullName = el("fullName").value.trim();
+  const phone = el("phone").value.trim();
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if(!fullName || !phone || !email || !password){
+    message("Lütfen bütün alanları doldurun.");
+    return;
+  }
+
+  if(password.length < 8){
+    message("Şifreniz en az 8 karakter olmalıdır.");
+    return;
+  }
+
+  setBusy(true);
+  message("Kaydınız oluşturuluyor...");
+
+  try{
+    const {data,error} = await db.auth.signUp({
+      email: email,
+      password: password,
+      options:{
+        data:{
+          full_name: fullName,
+          phone: phone
+        }
+      }
+    });
+
+    if(error) throw error;
+
+    if(data.session){
+      message("Üyeliğiniz oluşturuldu. Hoş geldiniz!");
+      await showMember(data.user);
+    }else{
+      message("Kayıt isteğiniz alındı. E-posta adresinize gönderilen doğrulama bağlantısına tıklayın. Ardından giriş yapabilirsiniz.");
+    }
+  }catch(error){
+    message("Kayıt hatası: " + error.message);
+  }finally{
+    setBusy(false);
+  }
+}
+
+async function login(){
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if(!email || !password){
+    message("E-posta ve şifrenizi girin.");
+    return;
+  }
+
+  setBusy(true);
+  message("Giriş yapılıyor...");
+
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if(error) throw error;
+
+    message("Giriş başarılı.");
+    await showMember(data.user);
+  }catch(error){
+    message("Giriş hatası: " + error.message);
+  }finally{
+    setBusy(false);
+  }
+}
+
+async function showMember(user){
+  if(!user) return;
+
+  el("authForm").classList.add("hidden");
+  el("memberPanel").style.display = "block";
+
+  el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
+  el("memberEmail").textContent = user.email || "-";
+  el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
+
+  el("memberMessage").textContent = "Hesabınız başarıyla açıldı.";
+}
+
+async function logout(){
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    el("memberMessage").textContent = error.message;
+    return;
+  }
+
+  el("memberPanel").style.display = "none";
+  el("authForm").classList.remove("hidden");
+  showLogin();
+  message("Güvenli çıkış yapıldı.");
+  location.hash = "uyelik";
+}
+
+async function resetPassword(){
+  const email = el("email").value.trim();
+
+  if(!email){
+    message("Şifre sıfırlama bağlantısı için önce e-posta adresinizi yazın.");
+    return;
+  }
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo: window.location.origin
+  });
+
+  message(error ? "Hata: " + error.message :
+    "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.");
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){
+    showMember(session.user);
+  }else{
+    el("memberPanel").style.display = "none";
+    el("authForm").classList.remove("hidden");
+  }
+});
+
+(async function checkSession(){
+  const {data,error} = await db.auth.getSession();
+  if(!error && data.session){
+    showMember(data.session.user);
+  }
+})();
+</script>
 </body>
 </html>
