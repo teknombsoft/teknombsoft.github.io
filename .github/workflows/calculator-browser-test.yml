@@ -49,7 +49,7 @@ jobs:
           const kr = await kpssResponse;
           if (!kr.ok()) throw new Error('KPSS Edge Function returned HTTP ' + kr.status());
           await page.waitForFunction(() => document.querySelector('#kpssScoreRange')?.textContent.includes('Standartlaştırılmış gösterge:'), null, { timeout: 30000 });
-          if (document.querySelector('#kpssScoreRange').textContent.includes('—')) throw new Error('KPSS indicator did not render');
+          if ((await page.locator('#kpssScoreRange').textContent()).includes('—')) throw new Error('KPSS indicator did not render');
           await page.locator('[data-calc-tab="dhbt"]').click();
           await page.locator('#dhbtYear').selectOption('2018');
           const dhbtResponse = page.waitForResponse(r => r.url().includes('/functions/v1/kpss-calculate') && r.request().method() === 'POST', { timeout: 30000 });
@@ -60,7 +60,7 @@ jobs:
           const dr = await dhbtResponse;
           if (!dr.ok()) throw new Error('DHBT Edge Function returned HTTP ' + dr.status());
           await page.waitForFunction(() => document.querySelector('#dhbtScoreRange')?.textContent.includes('Ağırlıklı standartlaştırılmış gösterge:'), null, { timeout: 30000 });
-          if (document.querySelector('#dhbtScoreRange').textContent.includes('—')) throw new Error('DHBT indicator did not render');
+          if ((await page.locator('#dhbtScoreRange').textContent()).includes('—')) throw new Error('DHBT indicator did not render');
           if (failures.length) throw new Error('Browser JavaScript errors: ' + failures.join(' | '));
           console.log('PASS: KPSS 2026 Lisans and DHBT 2018 Lisans calculations rendered in Chromium.');
           await browser.close();
