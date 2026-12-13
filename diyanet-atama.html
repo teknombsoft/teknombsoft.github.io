@@ -83,7 +83,7 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 </section>
 
 <section class="calc-section" id="puan-hesaplama">
-<div class="section-head"><div><h2>KPSS ve DHBT Puan Hesaplama Merkezi</h2><p>Doğru-yanlış sayılarından net, ÖSYM yöntemine dayalı tahmini puan aralığı ve yaklaşık sıralama göstergesi.</p></div><span class="tiny">GELİŞMİŞ HESAPLAMA</span></div>
+<div class="section-head"><div><h2>KPSS ve DHBT Puan Hesaplama Merkezi</h2><p>Doğru-yanlış sayılarından net ve doğrulanmış yıl verisi varsa standartlaştırılmış gösterge.</p></div><span class="tiny">GELİŞMİŞ HESAPLAMA</span></div>
 <div class="calc-tabs" role="tablist"><button type="button" class="calc-tab active" data-calc-tab="kpss">KPSS P94 / P93 / P3</button><button type="button" class="calc-tab" data-calc-tab="dhbt">DHBT P122 / P123 / P124</button></div>
 <div class="calc-panel" id="kpssCalc">
 <h3>KPSS puan tahmini</h3><p>Öğrenim düzeyinizi ve sınav yılını seçin. Doğru ve yanlış sayılarını girin.</p>
@@ -93,7 +93,7 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 <div class="calc-field"><strong>Genel Kültür · 60 soru</strong><label for="kpssGkD">Doğru</label><input class="calc-input" id="kpssGkD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGkY">Yanlış</label><input class="calc-input" id="kpssGkY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGkNet">Net: 0,00</div></div>
 </div>
 <div class="calc-result" aria-live="polite"><strong id="kpssScoreType">KPSS P3 · Lisans</strong><div class="calc-number" id="kpssScoreRange">Tahmini puan: —</div><div class="calc-output" id="kpssRank">Yaklaşık sıralama: —</div><div class="calc-small" id="kpssNets">Netler: —</div><div class="calc-small" id="kpssDataNote">Veri dönemi: —</div></div>
-<div class="calc-warning">Bu sonuç resmî ÖSYM puanı değildir. Net formülü ve test standart puanları ÖSYM yöntemine göre hesaplanır; ÖSYM'nin yayımlamadığı ASP ortalaması, standart sapması ve en yüksek ASP değeri için varsayım aralığı kullanılır. P93/P94 için mevcut en yakın erişilebilir resmî tarihsel test istatistikleri 2018'e aittir; bu nedenle bu iki tahmin daha düşük güven düzeyindedir.</div>
+<div class="calc-warning">Gösterilen standartlaştırılmış endeks, 100 üzerinden KPSS puanı değildir. ÖSYM’nin yayımlamadığı ağırlıklı standart puan dağılımı parametreleri olmadan kesin P3/P93/P94 puanı ve başarı sırası hesaplanamaz. Sistem yalnızca seçilen yıl ve öğrenim düzeyine ait doğrulanmış test verisi varsa endeks üretir.</div>
 </div>
 <div class="calc-panel calc-hidden" id="dhbtCalc">
 <h3>KPSS + DHBT puan tahmini</h3><p>KPSS ve DHBT testlerini aynı öğrenim düzeyinde değerlendirin.</p>
@@ -106,9 +106,9 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 <div class="calc-field"><strong>DHBT-2 · 20</strong><label for="dhbt2D">Doğru</label><input class="calc-input" id="dhbt2D" type="number" min="0" max="20" value="0"><label for="dhbt2Y">Yanlış</label><input class="calc-input" id="dhbt2Y" type="number" min="0" max="20" value="0"><div class="calc-small" id="dhbt2Net">Net: 0,00</div></div>
 </div>
 <div class="calc-result" aria-live="polite"><strong id="dhbtScoreType">KPSSP122 · Ortaöğretim</strong><div class="calc-number" id="dhbtScoreRange">Tahmini puan: —</div><div class="calc-output" id="dhbtRank">Yaklaşık sıralama: —</div><div class="calc-small" id="dhbtNets">Netler: —</div><div class="calc-small" id="dhbtDataNote">Veri dönemi: —</div></div>
-<div class="calc-warning">DHBT ağırlıkları ÖSYM kılavuzundaki şekliyle uygulanır: GY %15, GK %15, DHBT-1 %30, DHBT-2 %40. Test istatistikleri için erişilebilen son ÖSYM DHBT sayısal tablosu 2018 yılına aittir. Bu nedenle puan ve sıra tahminleri tarihsel veriye dayanır; 2026 ÖSYM sonucu yerine geçmez.</div>
+<div class="calc-warning">DHBT için GY, GK, DHBT-1 ve DHBT-2 verilerinin aynı yıl ve öğrenim düzeyinde birlikte doğrulanması gerekir. Eksik veri varsa hesaplama yapılmaz. Nihai KPSSP122/P123/P124 puanı ve başarı sırası, yayımlanmayan ÖSYM dağılım parametreleri olmadan kesin hesaplanamaz.</div>
 </div>
-<p class="guide-updated">Hesaplama: Net = Doğru − (Yanlış ÷ 4). Puan dönüşümünde ÖSYM'nin standart puan ve ağırlıklı standart puan yaklaşımı esas alınır. Tahmin aralığı, yayımlanmayan parametreler için farklı varsayımlarla oluşturulur. <a href="https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-kilavuzlar-ve-basvuru-bilgileri" target="_blank" rel="noopener">ÖSYM 2026 KPSS-DHBT kılavuzları ↗</a> · <a href="https://www.osym.gov.tr/2026-kpss-lisans-sinavi-sonuclarina-iliskin-sayisal-bilgiler" target="_blank" rel="noopener">2026 KPSS Lisans sayısal bilgileri ↗</a></p>
+<p class="guide-updated">Hesaplama: Net = Doğru − (Yanlış ÷ 4). Seçilen yıla ait resmî ortalama ve standart sapmalarla standartlaştırılmış gösterge hesaplanır; bu gösterge resmî ÖSYM puanı veya sıralama değildir. <a href="https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-kilavuzlar-ve-basvuru-bilgileri" target="_blank" rel="noopener">ÖSYM 2026 KPSS-DHBT kılavuzları ↗</a> · <a href="https://www.osym.gov.tr/2026-kpss-lisans-sinavi-sonuclarina-iliskin-sayisal-bilgiler" target="_blank" rel="noopener">2026 KPSS Lisans sayısal bilgileri ↗</a></p>
 </section>
 
 <section id="unvanlar" style="margin-top:42px">
