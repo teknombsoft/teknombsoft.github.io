@@ -23,6 +23,10 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 .announcement-wrap{margin:34px 0 8px}.announcement-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:17px}.announcement-top h2{margin:0;color:var(--navy);font-size:25px}.checked{font-size:12px;color:var(--teal);font-weight:750}.status-note{background:#fff8e9;border:1px solid #f0dfb9;border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;color:#65563b;font-size:13px;line-height:1.65;margin-bottom:16px}.announcement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.announcement{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px}.announcement h3{font-size:16px;color:var(--navy);margin:12px 0 8px}.announcement p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 12px}.tag{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800;background:#edf2f5;color:#52687b}.tag.closed{background:#f4eeee;color:#8b4e4e}.tag.info{background:#e8f3f2;color:#16756f}.ann-link{display:inline-block;color:var(--teal);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.ann-foot{font-size:11px!important;color:#82909c!important;margin-top:11px!important}.announcement-full{grid-column:1/-1}@media(max-width:650px){.announcement-grid{grid-template-columns:1fr}.announcement-full{grid-column:auto}}
 
 .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.guide-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px}.guide-card h3{margin:0 0 8px;color:var(--navy);font-size:16px}.guide-card p,.guide-card li{color:var(--muted);font-size:13px;line-height:1.7}.guide-card ul{padding-left:18px}.guide-callout{margin-top:14px;padding:14px 16px;border-radius:10px;background:#edf5f5;border-left:4px solid var(--teal);font-size:13px;line-height:1.7;color:#405c66}.guide-warning{background:#fff8e9;border-left-color:var(--gold);color:#65563b}.guide-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.guide-links a{color:var(--teal);font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}details.faq{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-top:9px;background:#fff}details.faq summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--navy)}details.faq p{font-size:13px;line-height:1.7;color:var(--muted);margin:10px 0 0}@media(max-width:650px){.guide-grid{grid-template-columns:1fr}}
+
+/* KPSS ve DHBT hesaplama araçları */
+.calc-section{margin-top:42px}.calc-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.calc-tab{border:1px solid var(--line);background:#fff;color:var(--navy);padding:10px 14px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}.calc-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.calc-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:12px}.calc-panel h3{color:var(--navy);margin:0 0 8px;font-size:18px}.calc-panel p{color:var(--muted);font-size:13px;line-height:1.65}.calc-level{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.calc-level label{font-size:13px;color:var(--navy);font-weight:700}.calc-level select,.calc-input{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;min-width:0;width:100%}.calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calc-field{border:1px solid var(--line);border-radius:10px;padding:13px}.calc-field strong{display:block;color:var(--navy);font-size:13px;margin-bottom:9px}.calc-field label{display:block;color:var(--muted);font-size:11px;margin:7px 0 4px}.calc-result{margin-top:16px;background:#edf5f5;border:1px solid #cfe5e2;border-radius:11px;padding:16px}.calc-result strong{color:var(--navy)}.calc-number{font-size:27px;font-weight:850;color:var(--teal);margin:4px 0}.calc-small{font-size:12px;color:var(--muted);line-height:1.6}.calc-warning{margin-top:13px;padding:13px 15px;background:#fff8e9;border-left:4px solid var(--gold);border-radius:9px;color:#65563b;font-size:12px;line-height:1.65}.calc-hidden{display:none!important}.calc-button{margin-top:14px;border:0;border-radius:9px;background:var(--teal);color:#fff;padding:12px 17px;font-weight:800;cursor:pointer}.calc-output{font-size:14px;line-height:1.7;color:var(--navy)}@media(max-width:600px){.calc-fields{grid-template-columns:1fr}.calc-panel{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -77,6 +81,36 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 <article class="guide-card"><h3>Sınava hazırlık planı</h3><p>Çalışma planınızı sınavın güncel kılavuzuna göre oluşturun. Eski yılların konu listeleri yeni sınav kapsamını garanti etmez.</p><ul><li>ÖSYM kılavuzunu ve Diyanet ilan eklerini okuyun.</li><li>Mevzuat ve kaynakların güncel baskılarını kullanın.</li><li>Başvuru onayı, giriş belgesi ve sonuç tarihlerini takip edin.</li></ul></article>
 </div><div class="guide-callout guide-warning"><strong>2026 DHBT:</strong> Sınav 1 Kasım 2026’da yapıldı ve sonuçlar 25 Kasım 2026’da açıklandı. Sonraki dönem tarihleri için yeni ÖSYM takvimi beklenmelidir.</div>
 </section>
+
+<section class="calc-section" id="puan-hesaplama">
+<div class="section-head"><div><h2>KPSS ve DHBT Puan Hesaplama Merkezi</h2><p>Ortaöğretim, ön lisans ve lisans düzeylerinde doğru-yanlış sayılarını girerek netlerinizi hesaplayın.</p></div><span class="tiny">ÜCRETSİZ HESAPLAMA ARACI</span></div>
+<div class="calc-tabs" role="tablist"><button type="button" class="calc-tab active" data-calc-tab="kpss">KPSS Net Hesaplama</button><button type="button" class="calc-tab" data-calc-tab="dhbt">KPSS + DHBT Hesaplama</button></div>
+<div class="calc-panel" id="kpssCalc">
+<h3>KPSS Genel Yetenek – Genel Kültür</h3><p>Öğrenim düzeyinizi seçin. Her testte doğru ve yanlış sayılarını girin; boş bıraktığınız sorular netinizi etkilemez.</p>
+<div class="calc-level"><label for="kpssLevel">Öğrenim düzeyi</label><select id="kpssLevel" class="calc-input"><option value="orta">Ortaöğretim · KPSS P94</option><option value="onlisans">Ön lisans · KPSS P93</option><option value="lisans">Lisans · KPSS P3</option></select></div>
+<div class="calc-fields">
+<div class="calc-field"><strong>Genel Yetenek · 60 soru</strong><label for="kpssGyD">Doğru sayısı</label><input class="calc-input" id="kpssGyD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGyY">Yanlış sayısı</label><input class="calc-input" id="kpssGyY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGyNet">Net: 0</div></div>
+<div class="calc-field"><strong>Genel Kültür · 60 soru</strong><label for="kpssGkD">Doğru sayısı</label><input class="calc-input" id="kpssGkD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGkY">Yanlış sayısı</label><input class="calc-input" id="kpssGkY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGkNet">Net: 0</div></div>
+</div>
+<div class="calc-result" aria-live="polite"><strong id="kpssScoreType">KPSS P94</strong><div class="calc-number" id="kpssNetTotal">Toplam net: 0,00</div><div class="calc-small" id="kpssOutput">Genel Yetenek neti: 0,00 · Genel Kültür neti: 0,00</div><div class="calc-small" id="kpssIndicator">Net göstergesi: 0 / 120</div></div>
+<div class="calc-warning">Bu araç doğru-yanlış sayılarından neti kesin olarak hesaplar. ÖSYM KPSS puanı; aday grubunun standart puanları ve sınav yılına ait istatistiklerle belirlendiğinden burada resmî P94/P93/P3 puanı üretilmez. Sonuç belgenizdeki puan geçerlidir.</div>
+</div>
+<div class="calc-panel calc-hidden" id="dhbtCalc">
+<h3>KPSS + DHBT Net ve Puan Türü Hesaplama</h3><p>DHBT puanı, aynı öğrenim düzeyindeki KPSS Genel Yetenek-Genel Kültür sonuçlarıyla birlikte hesaplanır. KPSS ve DHBT testlerinin doğru-yanlış sayılarını girin.</p>
+<div class="calc-level"><label for="dhbtLevel">DHBT öğrenim düzeyi / mezuniyet seviyesi</label><select id="dhbtLevel" class="calc-input"><option value="orta">Ortaöğretim · KPSSP122</option><option value="onlisans">Ön lisans · KPSSP123</option><option value="lisans">Lisans · KPSSP124</option></select></div>
+<div class="guide-callout" id="dhbtCurriculum">DHBT-2 kapsamı: İmam Hatip Okulları müfredatı. DHBT-1 tüm öğrenim düzeylerinde ortak temel din bilgisi konularıdır.</div>
+<div class="calc-fields" style="margin-top:14px">
+<div class="calc-field"><strong>KPSS Genel Yetenek · 60 soru</strong><label for="dhbtGyD">Doğru</label><input class="calc-input" id="dhbtGyD" type="number" min="0" max="60" value="0"><label for="dhbtGyY">Yanlış</label><input class="calc-input" id="dhbtGyY" type="number" min="0" max="60" value="0"><div class="calc-small" id="dhbtGyNet">Net: 0</div></div>
+<div class="calc-field"><strong>KPSS Genel Kültür · 60 soru</strong><label for="dhbtGkD">Doğru</label><input class="calc-input" id="dhbtGkD" type="number" min="0" max="60" value="0"><label for="dhbtGkY">Yanlış</label><input class="calc-input" id="dhbtGkY" type="number" min="0" max="60" value="0"><div class="calc-small" id="dhbtGkNet">Net: 0</div></div>
+<div class="calc-field"><strong>DHBT-1 · 20 soru</strong><label for="dhbt1D">Doğru</label><input class="calc-input" id="dhbt1D" type="number" min="0" max="20" value="0"><label for="dhbt1Y">Yanlış</label><input class="calc-input" id="dhbt1Y" type="number" min="0" max="20" value="0"><div class="calc-small" id="dhbt1Net">Net: 0</div></div>
+<div class="calc-field"><strong>DHBT-2 · 20 soru</strong><label for="dhbt2D">Doğru</label><input class="calc-input" id="dhbt2D" type="number" min="0" max="20" value="0"><label for="dhbt2Y">Yanlış</label><input class="calc-input" id="dhbt2Y" type="number" min="0" max="20" value="0"><div class="calc-small" id="dhbt2Net">Net: 0</div></div>
+</div>
+<div class="calc-result" aria-live="polite"><strong id="dhbtScoreType">KPSSP122 · Ortaöğretim</strong><div class="calc-number" id="dhbtWeighted">Ağırlıklı net göstergesi: 0,00</div><div class="calc-output" id="dhbtOutput">GY %15 · GK %15 · DHBT-1 %30 · DHBT-2 %40</div><div class="calc-small" id="dhbtNets">Netler burada görüntülenecek.</div></div>
+<div class="calc-warning">DHBT netleri ayrı ayrı hesaplanır. Puan ağırlıkları GY %15, GK %15, DHBT-1 %30 ve DHBT-2 %40'tır. Ekrandaki ağırlıklı net göstergesi ÖSYM puanı değildir; standart puan ve sınav grubu istatistikleri olmadan kesin KPSSP122/P123/P124 hesaplanamaz. ÖSYM, ilgili puanın hesaplanması için aynı öğrenim düzeyinde KPSS ve DHBT'ye girilmesini ve puan türünü oluşturan testlerde gerekli asgari net koşullarının sağlanmasını ister.</div>
+</div>
+<p class="guide-updated">Hesaplama kuralı: Net = Doğru − (Yanlış ÷ 4). DHBT-1 ve DHBT-2 20'şer sorudur; KPSS Genel Yetenek ve Genel Kültür 60'ar sorudur. Resmî kılavuzlar için <a href="https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-kilavuzlar-ve-basvuru-bilgileri" target="_blank" rel="noopener">ÖSYM 2026 DHBT sayfasını ↗</a> inceleyin.</p>
+</section>
+
 <section id="unvanlar" style="margin-top:42px">
 <div class="section-head"><div><h2>Diyanet personel unvanları ve görev grupları</h2><p>Bu liste rehber kapsamını gösterir. Her unvanın alım yöntemi, öğrenim koşulu ve sınavı aynı değildir.</p></div><span class="tiny">UNVAN REHBERİ</span></div>
 <div class="guide-grid">
@@ -167,4 +201,59 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
  load();
 })();
 </script>
+
+<script>
+(function(){
+ const tabs=document.querySelectorAll("[data-calc-tab]");
+ tabs.forEach(btn=>btn.addEventListener("click",()=>{
+  tabs.forEach(t=>t.classList.toggle("active",t===btn));
+  document.getElementById("kpssCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="kpss");
+  document.getElementById("dhbtCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="dhbt");
+ }));
+ const $=id=>document.getElementById(id);
+ const num=id=>Math.max(0,Math.floor(Number($(id).value)||0));
+ const fmt=n=>n.toFixed(2).replace(".",",");
+ function readPair(prefix,max){
+  const d=num(prefix+"D"),y=num(prefix+"Y");
+  if(d>max||y>max||d+y>max)return {valid:false,d,y,net:0};
+  return {valid:true,d,y,net:d-y/4};
+ }
+ function showPair(prefix,max,out){
+  const p=readPair(prefix,max);
+  $(out).textContent=p.valid?"Net: "+fmt(p.net):"Hata: doğru + yanlış en fazla "+max+" olabilir.";
+  return p;
+ }
+ function kpss(){
+  const gy=showPair("kpssGy",60,"kpssGyNet"),gk=showPair("kpssGk",60,"kpssGkNet");
+  const level=$("kpssLevel").value,types={orta:"KPSS P94 · Ortaöğretim",onlisans:"KPSS P93 · Ön lisans",lisans:"KPSS P3 · Lisans"};
+  $("kpssScoreType").textContent=types[level];
+  if(!gy.valid||!gk.valid){$("kpssNetTotal").textContent="Girdi hatalı";$("kpssOutput").textContent="Her testte doğru ve yanlış toplamı 60'ı geçemez.";return}
+  const total=gy.net+gk.net;
+  $("kpssNetTotal").textContent="Toplam net: "+fmt(total);
+  $("kpssOutput").textContent="Genel Yetenek: "+fmt(gy.net)+" net · Genel Kültür: "+fmt(gk.net)+" net";
+  $("kpssIndicator").textContent="Net oranı göstergesi: "+fmt(Math.max(0,total)/120*100)+" / 100 (ÖSYM puanı değildir)";
+ }
+ const dhbtLevels={
+  orta:{title:"KPSSP122 · Ortaöğretim",curr:"DHBT-2 kapsamı: İmam Hatip Okulları müfredatı."},
+  onlisans:{title:"KPSSP123 · Ön lisans",curr:"DHBT-2 kapsamı: İlahiyat ön lisans programı müfredatı."},
+  lisans:{title:"KPSSP124 · Lisans",curr:"DHBT-2 kapsamı: İlahiyat Fakültesi müfredatı."}
+ };
+ function dhbt(){
+  const gy=showPair("dhbtGy",60,"dhbtGyNet"),gk=showPair("dhbtGk",60,"dhbtGkNet"),d1=showPair("dhbt1",20,"dhbt1Net"),d2=showPair("dhbt2",20,"dhbt2Net");
+  const level=$("dhbtLevel").value,info=dhbtLevels[level];
+  $("dhbtScoreType").textContent=info.title;
+  $("dhbtCurriculum").textContent=info.curr+" DHBT-1 tüm düzeylerde ortak temel din bilgisi konularını kapsar. Seçim, sınava girdiğiniz öğrenim düzeyine göre yapılır; yalnızca bölüm adını seçmek yeterli değildir.";
+  if(!gy.valid||!gk.valid||!d1.valid||!d2.valid){$("dhbtWeighted").textContent="Girdi hatalı";$("dhbtOutput").textContent="KPSS testlerinde doğru + yanlış en fazla 60, DHBT testlerinde en fazla 20 olabilir.";return}
+  const weighted=gy.net*.15+gk.net*.15+d1.net*.30+d2.net*.40;
+  const percent=Math.max(0,weighted)/((60*.15)+(60*.15)+(20*.30)+(20*.40))*100;
+  $("dhbtWeighted").textContent="Ağırlıklı net göstergesi: "+fmt(weighted);
+  $("dhbtOutput").textContent="Ağırlıklı net oranı: "+fmt(percent)+" / 100 · GY %15 · GK %15 · DHBT-1 %30 · DHBT-2 %40";
+  $("dhbtNets").textContent="GY "+fmt(gy.net)+" · GK "+fmt(gk.net)+" · DHBT-1 "+fmt(d1.net)+" · DHBT-2 "+fmt(d2.net);
+ }
+ ["kpssGyD","kpssGyY","kpssGkD","kpssGkY","kpssLevel"].forEach(id=>$(id).addEventListener("input",kpss));
+ ["dhbtGyD","dhbtGyY","dhbtGkD","dhbtGkY","dhbt1D","dhbt1Y","dhbt2D","dhbt2Y","dhbtLevel"].forEach(id=>$(id).addEventListener("input",dhbt));
+ kpss();dhbt();
+})();
+</script>
+
 </body></html>
