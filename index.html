@@ -154,7 +154,9 @@ section{padding:60px 6%}
 <div class="member-info">
 <strong>Ad Soyad:</strong> <span id="memberName">-</span><br>
 <strong>E-posta:</strong> <span id="memberEmail">-</span><br>
-<strong>Telefon:</strong> <span id="memberPhone">-</span>
+<strong>Telefon:</strong> <span id="memberPhone">-</span><br>
+<strong>Üyelik:</strong> <span id="memberTier">Ücretsiz</span><br>
+<strong>Durum:</strong> <span id="memberStatus">Aktif</span>
 </div>
 <button onclick="logout()">Güvenli Çıkış Yap</button>
 <p id="memberMessage"></p>
@@ -302,8 +304,47 @@ async function showMember(user){
   el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
   el("memberEmail").textContent = user.email || "-";
   el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
+  el("memberTier").textContent = "Bilgiler yükleniyor...";
+  el("memberStatus").textContent = "Kontrol ediliyor...";
 
-  el("memberMessage").textContent = "Hesabınız başarıyla açıldı.";
+  try{
+    let {data: membership, error} = await db
+      .from("member_profiles")
+      .select("membership_tier,membership_status")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if(error) throw error;
+
+    if(!membership){
+      const {data: created, error: createError} = await db
+        .from("member_profiles")
+        .insert({
+          id: user.id,
+          display_name: user.user_metadata?.full_name || null,
+          phone: user.user_metadata?.phone || null
+        })
+        .select("membership_tier,membership_status")
+        .single();
+
+      if(createError) throw createError;
+      membership = created;
+    }
+
+    el("memberTier").textContent =
+      membership.membership_tier === "premium" ? "Premium" : "Ücretsiz";
+    el("memberStatus").textContent =
+      membership.membership_status === "active" ? "Aktif" :
+      membership.membership_status === "expired" ? "Süresi dolmuş" :
+      membership.membership_status === "cancelled" ? "İptal edilmiş" : "Pasif";
+    el("memberMessage").textContent = "Hesabınız başarıyla açıldı.";
+  }catch(error){
+    el("memberTier").textContent = "Şu an alınamadı";
+    el("memberStatus").textContent = "Kontrol gerekli";
+    el("memberMessage").textContent =
+      "Üyelik bilgileri yüklenemedi. Lütfen daha sonra tekrar deneyin.";
+    console.error("Membership profile error:", error);
+  }
 }
 
 async function logout(){
