@@ -25,7 +25,7 @@ jobs:
         run: |
           for i in $(seq 1 18); do
             if curl -fsS https://teknombsoft.github.io/diyanet-atama.html -o /tmp/diyanet-atama.html; then
-              if grep -q 'KPSS ve DHBT Puan Hesaplama Merkezi' /tmp/diyanet-atama.html; then
+              if grep -q 'KPSS ve DHBT Puan Hesaplama Merkezi' /tmp/diyanet-atama.html && grep -q 'supabase-js@2' /tmp/diyanet-atama.html; then
                 break
               fi
             fi
