@@ -1,0 +1,67 @@
+name: Calculator browser smoke test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'diyanet-atama.html'
+      - '.github/workflows/calculator-browser-test.yml'
+  workflow_dispatch:
+
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Wait for GitHub Pages deployment
+        run: |
+          for i in $(seq 1 18); do
+            if curl -fsS https://teknombsoft.github.io/diyanet-atama.html -o /tmp/diyanet-atama.html; then
+              if grep -q 'KPSS ve DHBT Puan Hesaplama Merkezi' /tmp/diyanet-atama.html; then
+                break
+              fi
+            fi
+            sleep 10
+          done
+          grep -q 'KPSS ve DHBT Puan Hesaplama Merkezi' /tmp/diyanet-atama.html
+      - name: Test calculator in Chromium
+        run: |
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({ headless: true });
+          const page = await browser.newPage();
+          const failures = [];
+          page.on('pageerror', error => failures.push(error.message));
+          await page.goto('https://teknombsoft.github.io/diyanet-atama.html#puan-hesaplama', { waitUntil: 'networkidle', timeout: 90000 });
+          await page.locator('#kpssCalc').waitFor();
+          if (!(await page.locator('#kpssYear').inputValue() === '2026')) throw new Error('KPSS default year is not 2026');
+          await page.locator('#kpssGyD').fill('20');
+          const kpssResponse = page.waitForResponse(r => r.url().includes('/functions/v1/kpss-calculate') && r.request().method() === 'POST', { timeout: 30000 });
+          await page.locator('#kpssGkD').fill('20');
+          const kr = await kpssResponse;
+          if (!kr.ok()) throw new Error('KPSS Edge Function returned HTTP ' + kr.status());
+          await page.waitForFunction(() => document.querySelector('#kpssScoreRange')?.textContent.includes('Standartlaştırılmış gösterge:'), null, { timeout: 30000 });
+          if (document.querySelector('#kpssScoreRange').textContent.includes('—')) throw new Error('KPSS indicator did not render');
+          await page.locator('[data-calc-tab="dhbt"]').click();
+          await page.locator('#dhbtYear').selectOption('2018');
+          const dhbtResponse = page.waitForResponse(r => r.url().includes('/functions/v1/kpss-calculate') && r.request().method() === 'POST', { timeout: 30000 });
+          await page.locator('#dhbtGyD').fill('10');
+          await page.locator('#dhbtGkD').fill('10');
+          await page.locator('#dhbt1D').fill('10');
+          await page.locator('#dhbt2D').fill('10');
+          const dr = await dhbtResponse;
+          if (!dr.ok()) throw new Error('DHBT Edge Function returned HTTP ' + dr.status());
+          await page.waitForFunction(() => document.querySelector('#dhbtScoreRange')?.textContent.includes('Ağırlıklı standartlaştırılmış gösterge:'), null, { timeout: 30000 });
+          if (document.querySelector('#dhbtScoreRange').textContent.includes('—')) throw new Error('DHBT indicator did not render');
+          if (failures.length) throw new Error('Browser JavaScript errors: ' + failures.join(' | '));
+          console.log('PASS: KPSS 2026 Lisans and DHBT 2018 Lisans calculations rendered in Chromium.');
+          await browser.close();
+          NODE
