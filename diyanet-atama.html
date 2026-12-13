@@ -87,7 +87,7 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 <div class="calc-tabs" role="tablist"><button type="button" class="calc-tab active" data-calc-tab="kpss">KPSS P94 / P93 / P3</button><button type="button" class="calc-tab" data-calc-tab="dhbt">DHBT P122 / P123 / P124</button></div>
 <div class="calc-panel" id="kpssCalc">
 <h3>KPSS puan tahmini</h3><p>Öğrenim düzeyinizi ve sınav yılını seçin. Doğru ve yanlış sayılarını girin.</p>
-<div class="calc-level"><label for="kpssLevel">Öğrenim düzeyi</label><select id="kpssLevel" class="calc-input"><option value="lisans">Lisans · P3 · 2026 istatistikleri</option><option value="onlisans">Ön lisans · P93 · 2018 tarihsel istatistikleri</option><option value="orta">Ortaöğretim · P94 · 2018 tarihsel istatistikleri</option></select></div>
+<div class="calc-level"><label for="kpssLevel">Öğrenim düzeyi</label><select id="kpssLevel" class="calc-input"><option value="lisans">Lisans · P3</option><option value="onlisans">Ön lisans · P93</option><option value="ortaogretim">Ortaöğretim · P94</option></select><label for="kpssYear">Sınav yılı</label><select id="kpssYear" class="calc-input"><option>2006</option><option>2008</option><option>2012</option><option>2014</option><option>2016</option><option>2018</option><option>2020</option><option>2022</option><option>2024</option><option selected>2026</option></select></div>
 <div class="calc-fields">
 <div class="calc-field"><strong>Genel Yetenek · 60 soru</strong><label for="kpssGyD">Doğru</label><input class="calc-input" id="kpssGyD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGyY">Yanlış</label><input class="calc-input" id="kpssGyY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGyNet">Net: 0,00</div></div>
 <div class="calc-field"><strong>Genel Kültür · 60 soru</strong><label for="kpssGkD">Doğru</label><input class="calc-input" id="kpssGkD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGkY">Yanlış</label><input class="calc-input" id="kpssGkY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGkNet">Net: 0,00</div></div>
@@ -97,7 +97,7 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 </div>
 <div class="calc-panel calc-hidden" id="dhbtCalc">
 <h3>KPSS + DHBT puan tahmini</h3><p>KPSS ve DHBT testlerini aynı öğrenim düzeyinde değerlendirin.</p>
-<div class="calc-level"><label for="dhbtLevel">Öğrenim düzeyi</label><select id="dhbtLevel" class="calc-input"><option value="orta">Ortaöğretim · KPSSP122</option><option value="onlisans">Ön lisans · KPSSP123</option><option value="lisans">Lisans · KPSSP124</option></select></div>
+<div class="calc-level"><label for="dhbtLevel">Öğrenim düzeyi</label><select id="dhbtLevel" class="calc-input"><option value="ortaogretim">Ortaöğretim · KPSSP122</option><option value="onlisans">Ön lisans · KPSSP123</option><option value="lisans">Lisans · KPSSP124</option></select><label for="dhbtYear">Sınav yılı</label><select id="dhbtYear" class="calc-input"><option>2014</option><option>2018</option><option>2022</option><option selected>2026</option></select></div>
 <div class="guide-callout" id="dhbtCurriculum">DHBT-2: İmam Hatip Okulları müfredatı.</div>
 <div class="calc-fields" style="margin-top:14px">
 <div class="calc-field"><strong>Genel Yetenek · 60</strong><label for="dhbtGyD">Doğru</label><input class="calc-input" id="dhbtGyD" type="number" min="0" max="60" value="0"><label for="dhbtGyY">Yanlış</label><input class="calc-input" id="dhbtGyY" type="number" min="0" max="60" value="0"><div class="calc-small" id="dhbtGyNet">Net: 0,00</div></div>
@@ -202,7 +202,68 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 })();
 </script>
 
-<script src="kpss-istatistikleri.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const key="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
+ const endpoint="https://ebzjskccvyzpvcgwugqg.supabase.co/functions/v1/kpss-calculate";
+ const fmt=n=>Number(n).toFixed(2).replace(".",",");
+ document.querySelectorAll("[data-calc-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-calc-tab]").forEach(t=>t.classList.toggle("active",t===btn));
+  $("kpssCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="kpss");
+  $("dhbtCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="dhbt");
+ }));
+ function pair(prefix,max,out){
+  const d=Math.max(0,Math.floor(Number($(prefix+"D").value)||0));
+  const y=Math.max(0,Math.floor(Number($(prefix+"Y").value)||0));
+  const ok=d<=max&&y<=max&&d+y<=max,net=ok?d-y/4:0;
+  $(out).textContent=ok?"Net: "+fmt(net):"Hata: doğru + yanlış toplamı "+max+" soruyu aşamaz.";
+  return {ok,net};
+ }
+ async function request(payload){
+  const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify(payload)});
+  const data=await res.json(); if(!res.ok)throw new Error(data.error||"Sunucuya ulaşılamadı."); return data;
+ }
+ let kseq=0,dseq=0;
+ async function kpss(){
+  const seq=++kseq,year=Number($("kpssYear").value),level=$("kpssLevel").value,max=year===2008?75:60;
+  ["kpssGyD","kpssGyY","kpssGkD","kpssGkY"].forEach(id=>$(id).max=String(max));
+  $("kpssScoreType").textContent=level==="lisans"?"KPSS P3 · Lisans":level==="onlisans"?"KPSS P93 · Ön lisans":"KPSS P94 · Ortaöğretim";
+  const a=pair("kpssGy",max,"kpssGyNet"),b=pair("kpssGk",max,"kpssGkNet");
+  if(!a.ok||!b.ok){$("kpssScoreRange").textContent="Girdileri kontrol edin";$("kpssRank").textContent="";return;}
+  if(a.net<1||b.net<1){$("kpssScoreRange").textContent="Hesaplama koşulu sağlanmıyor";$("kpssRank").textContent="Her iki testten de en az 1 net gerekir.";return;}
+  $("kpssScoreRange").textContent="ÖSYM verileri kontrol ediliyor…";$("kpssRank").textContent="";
+  try{
+   const x=await request({year,exam:"KPSS",level,nets:{GY:a.net,GK:b.net}}); if(seq!==kseq)return;
+   if(!x.available){$("kpssScoreRange").textContent="Bu seçim için hesap yapılamıyor";$("kpssRank").textContent=x.message;return;}
+   $("kpssScoreRange").textContent="Standartlaştırılmış gösterge: "+fmt(x.weighted_standard_index);
+   $("kpssRank").textContent="Sıralama hesaplanmıyor: ÖSYM'nin aynı yıl ve puan türüne ait puan-sıra dağılımı gerekir.";
+   $("kpssNets").textContent="GY: "+fmt(a.net)+" net · GK: "+fmt(b.net)+" net";
+   $("kpssDataNote").textContent=year+" yılı doğrulanmış ÖSYM test istatistikleri kullanıldı. Bu değer 100 üzerinden KPSS puanı değildir.";
+  }catch(e){if(seq===kseq){$("kpssScoreRange").textContent="Hesaplama sunucusuna ulaşılamadı";$("kpssRank").textContent=e.message;}}
+ }
+ async function dhbt(){
+  const seq=++dseq,year=Number($("dhbtYear").value),level=$("dhbtLevel").value;
+  const p=[pair("dhbtGy",60,"dhbtGyNet"),pair("dhbtGk",60,"dhbtGkNet"),pair("dhbt1",20,"dhbt1Net"),pair("dhbt2",20,"dhbt2Net")];
+  $("dhbtScoreType").textContent=level==="lisans"?"KPSSP124 · Lisans":level==="onlisans"?"KPSSP123 · Ön lisans":"KPSSP122 · Ortaöğretim";
+  $("dhbtCurriculum").textContent=level==="lisans"?"DHBT-2: İlahiyat Fakültesi müfredatı.":level==="onlisans"?"DHBT-2: İlahiyat ön lisans programı müfredatı.":"DHBT-2: İmam Hatip Okulları müfredatı.";
+  if(p.some(v=>!v.ok)){$("dhbtScoreRange").textContent="Girdileri kontrol edin";$("dhbtRank").textContent="KPSS testleri 60, DHBT testleri 20 soru ile sınırlıdır.";return;}
+  if(p.some(v=>v.net<1)){$("dhbtScoreRange").textContent="Hesaplama koşulu sağlanmıyor";$("dhbtRank").textContent="Her testten en az 1 net gerekir.";return;}
+  $("dhbtScoreRange").textContent="ÖSYM verileri kontrol ediliyor…";$("dhbtRank").textContent="";
+  try{
+   const x=await request({year,exam:"DHBT",level,nets:{GY:p[0].net,GK:p[1].net,DHBT1:p[2].net,DHBT2:p[3].net}});if(seq!==dseq)return;
+   if(!x.available){$("dhbtScoreRange").textContent="Bu seçim için hesap yapılamıyor";$("dhbtRank").textContent=x.message;return;}
+   $("dhbtScoreRange").textContent="Ağırlıklı standartlaştırılmış gösterge: "+fmt(x.weighted_standard_index);
+   $("dhbtRank").textContent="Sıralama hesaplanmıyor: ÖSYM'nin puan-sıra dağılımı gerekir.";
+   $("dhbtNets").textContent="GY "+fmt(p[0].net)+" · GK "+fmt(p[1].net)+" · DHBT-1 "+fmt(p[2].net)+" · DHBT-2 "+fmt(p[3].net);
+   $("dhbtDataNote").textContent=year+" yılı ve seçilen öğrenim düzeyinin doğrulanmış verileri kullanıldı. Bu değer resmî KPSSP puanı değildir.";
+  }catch(e){if(seq===dseq){$("dhbtScoreRange").textContent="Hesaplama sunucusuna ulaşılamadı";$("dhbtRank").textContent=e.message;}}
+ }
+ ["kpssGyD","kpssGyY","kpssGkD","kpssGkY","kpssLevel","kpssYear"].forEach(id=>$(id).addEventListener("input",kpss));
+ ["dhbtGyD","dhbtGyY","dhbtGkD","dhbtGkY","dhbt1D","dhbt1Y","dhbt2D","dhbt2Y","dhbtLevel","dhbtYear"].forEach(id=>$(id).addEventListener("input",dhbt));
+ kpss();dhbt();
+})();
+</script>
 <script>
 (function(){
  const tabs=document.querySelectorAll("[data-calc-tab]");
