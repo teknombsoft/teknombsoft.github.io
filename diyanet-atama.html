@@ -88,6 +88,7 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 <div class="calc-panel" id="kpssCalc">
 <h3>KPSS standart puan göstergesi</h3><p>Öğrenim düzeyinizi ve sınav yılını seçin. Doğru ve yanlış sayılarını girin.</p>
 <div class="calc-level"><label for="kpssLevel">Öğrenim düzeyi</label><select id="kpssLevel" class="calc-input"><option value="lisans">Lisans · P3</option><option value="onlisans">Ön lisans · P93</option><option value="ortaogretim">Ortaöğretim · P94</option></select><label for="kpssYear">Sınav yılı</label><select id="kpssYear" class="calc-input"><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option selected>2026</option></select></div>
+<div class="guide-callout" id="kpssYearNote">Doğru ve yanlış sayılarını seçilen sınav yılının soru sayısını aşmadan girin.</div>
 <div class="calc-fields">
 <div class="calc-field"><strong>Genel Yetenek · 60 soru</strong><label for="kpssGyD">Doğru</label><input class="calc-input" id="kpssGyD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGyY">Yanlış</label><input class="calc-input" id="kpssGyY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGyNet">Net: 0,00</div></div>
 <div class="calc-field"><strong>Genel Kültür · 60 soru</strong><label for="kpssGkD">Doğru</label><input class="calc-input" id="kpssGkD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGkY">Yanlış</label><input class="calc-input" id="kpssGkY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGkNet">Net: 0,00</div></div>
@@ -213,11 +214,11 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
   $("kpssCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="kpss");
   $("dhbtCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="dhbt");
  }));
- function pair(prefix,max,out){
+ function pair(prefix,max,out,bonus=0){
   const d=Math.max(0,Math.floor(Number($(prefix+"D").value)||0));
   const y=Math.max(0,Math.floor(Number($(prefix+"Y").value)||0));
-  const ok=d<=max&&y<=max&&d+y<=max,net=ok?d-y/4:0;
-  $(out).textContent=ok?"Net: "+fmt(net):"Hata: doğru + yanlış toplamı "+max+" soruyu aşamaz.";
+  const ok=d<=max&&y<=max&&d+y<=max,net=ok?d-y/4+bonus:0;
+  $(out).textContent=ok?"Net: "+fmt(net)+(bonus?" (iptal sorular dahil)":""):"Hata: doğru + yanlış toplamı "+max+" soruyu aşamaz.";
   return {ok,net};
  }
  async function request(payload){
@@ -226,10 +227,11 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
  }
  let kseq=0,dseq=0;
  async function kpss(){
-  const seq=++kseq,year=Number($("kpssYear").value),level=$("kpssLevel").value,max=(year===2008 && level!=="lisans")?75:60;
+  const seq=++kseq,year=Number($("kpssYear").value),level=$("kpssLevel").value,bonus=(year===2024 && level==="lisans")?2:0,max=(year===2008 && level!=="lisans")?75:(bonus?58:60);
   ["kpssGyD","kpssGyY","kpssGkD","kpssGkY"].forEach(id=>$(id).max=String(max));
   $("kpssScoreType").textContent=level==="lisans"?"KPSS P3 · Lisans":level==="onlisans"?"KPSS P93 · Ön lisans":"KPSS P94 · Ortaöğretim";
-  const a=pair("kpssGy",max,"kpssGyNet"),b=pair("kpssGk",max,"kpssGkNet");
+  $("kpssYearNote").textContent=bonus?"2024 KPSS Lisans’ta GY ve GK testlerinde ikişer soru iptal edildi. Her testte iptal edilen soruları hariç tutarak 58 sorunun doğru/yanlışını gir; sistem nete 2 ekler.":(year===2008 && level!=="lisans"?"2008 P93/P94 testleri 75 sorudur.":"Doğru ve yanlış sayılarını seçilen sınav yılının soru sayısını aşmadan girin.");
+  const a=pair("kpssGy",max,"kpssGyNet",bonus),b=pair("kpssGk",max,"kpssGkNet",bonus);
   if(!a.ok||!b.ok){$("kpssScoreRange").textContent="Girdileri kontrol edin";$("kpssRank").textContent="";return;}
   if(a.net<1||b.net<1){$("kpssScoreRange").textContent="Hesaplama koşulu sağlanmıyor";$("kpssRank").textContent="Her iki testten de en az 1 net gerekir.";return;}
   $("kpssScoreRange").textContent="ÖSYM verileri kontrol ediliyor…";$("kpssRank").textContent="";
