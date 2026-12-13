@@ -226,7 +226,7 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
  }
  let kseq=0,dseq=0;
  async function kpss(){
-  const seq=++kseq,year=Number($("kpssYear").value),level=$("kpssLevel").value,max=60;
+  const seq=++kseq,year=Number($("kpssYear").value),level=$("kpssLevel").value,max=(year===2008 && level!=="lisans")?75:60;
   ["kpssGyD","kpssGyY","kpssGkD","kpssGkY"].forEach(id=>$(id).max=String(max));
   $("kpssScoreType").textContent=level==="lisans"?"KPSS P3 · Lisans":level==="onlisans"?"KPSS P93 · Ön lisans":"KPSS P94 · Ortaöğretim";
   const a=pair("kpssGy",max,"kpssGyNet"),b=pair("kpssGk",max,"kpssGkNet");
