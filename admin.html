@@ -22,6 +22,7 @@ button:disabled{opacity:.55;cursor:wait}.stats{display:grid;grid-template-column
 td select{min-width:120px}.msg{color:#70d8ff;line-height:1.6}.muted{color:var(--muted);font-size:13px;line-height:1.7}
 #dashboard{display:none}#login{max-width:460px;margin:60px auto}
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.card{padding:18px}}
+.auth-link{display:inline-block;margin-top:14px;background:none;border:0;padding:4px 0;color:#58caff;text-decoration:underline;font-weight:normal}.auth-note{font-size:13px;color:var(--muted);line-height:1.6}
 
 textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8px;padding:12px;width:100%;min-height:92px;font:inherit;resize:vertical}
 .cms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.cms-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.cms-actions button.secondary{background:#35516d}.cms-actions button.danger{background:#9d3947}.cms-table{min-width:900px}.cms-table td{vertical-align:top}.cms-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#294967;font-size:12px}.cms-status.published{background:#155c4d}.cms-status.archived{background:#654d2b}
@@ -38,6 +39,16 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 <label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" style="width:100%;margin-top:18px">Giriş yap</button>
 <p id="loginMsg" class="msg" role="status"></p>
+<button id="forgotBtn" class="auth-link" type="button">Şifremi unuttum</button>
+<p class="auth-note">Şifre yenileme bağlantısı yalnızca kayıtlı ana yönetici e-posta adresine gönderilir.</p>
+</section>
+<section id="recovery" class="card" style="display:none;max-width:460px;margin:60px auto">
+<h1>Yeni Yönetici Şifresi</h1>
+<p class="muted">E-posta bağlantısını doğruladıktan sonra yeni şifreni belirle.</p>
+<label for="newPassword">Yeni şifre</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8">
+<label for="confirmPassword">Yeni şifre (tekrar)</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8">
+<button id="savePasswordBtn" type="button" style="width:100%;margin-top:18px">Şifreyi güncelle</button>
+<p id="recoveryMsg" class="msg" role="status"></p>
 </section>
 <section id="dashboard">
 <div class="card">
@@ -252,12 +263,44 @@ $("announcementForm").addEventListener("submit",async e=>{
 });
 $("annCancel").addEventListener("click",clearAnnouncementForm);
 
+async function requestAdminPasswordReset(){
+ const btn=$("forgotBtn");btn.disabled=true;message("loginMsg","Şifre yenileme bağlantısı gönderiliyor...");
+ try{
+  const {error}=await db.auth.resetPasswordForEmail("teknombsoft@gmail.com",{redirectTo:"https://teknombsoft.github.io/admin.html"});
+  if(error)throw error;
+  message("loginMsg","İşlem tamamlandı. Yönetici e-posta adresinin gelen kutusunu ve spam klasörünü kontrol et.");
+ }catch(e){message("loginMsg","Bağlantı gönderilemedi: "+e.message)}
+ finally{btn.disabled=false}
+}
+async function saveNewAdminPassword(){
+ const btn=$("savePasswordBtn"),password=$("newPassword").value,confirmPassword=$("confirmPassword").value;
+ if(password.length<8){message("recoveryMsg","Şifre en az 8 karakter olmalıdır.");return}
+ if(password!==confirmPassword){message("recoveryMsg","Şifreler birbiriyle eşleşmiyor.");return}
+ btn.disabled=true;message("recoveryMsg","Şifre güncelleniyor...");
+ try{
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  message("recoveryMsg","Şifren güncellendi. Güvenli çıkış yapılıyor...");
+  await db.auth.signOut();
+  $("recovery").style.display="none";$("login").style.display="block";
+  $("password").value="";message("loginMsg","Yeni şifrenle giriş yapabilirsin.");
+ }catch(e){message("recoveryMsg","Şifre güncellenemedi: "+e.message)}
+ finally{btn.disabled=false}
+}
 $("loginBtn").addEventListener("click",login);
+$("forgotBtn").addEventListener("click",requestAdminPasswordReset);
+$("savePasswordBtn").addEventListener("click",saveNewAdminPassword);
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("search").addEventListener("input",render);
-$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("dashboard").style.display="none";$("login").style.display="block";$("password").value=""});
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("dashboard").style.display="none";$("recovery").style.display="none";$("login").style.display="block";$("password").value=""});
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  $("login").style.display="none";$("dashboard").style.display="none";$("recovery").style.display="block";
+ }else if(event==="SIGNED_OUT"){
+  $("dashboard").style.display="none";$("recovery").style.display="none";$("login").style.display="block";
+ }
+});
 (async()=>{const {data}=await db.auth.getSession();if(data.session)await enter(data.session.user)})();
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){$("dashboard").style.display="none";$("login").style.display="block"}});
 </script>
 </body>
 </html>
