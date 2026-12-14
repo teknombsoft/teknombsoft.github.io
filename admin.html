@@ -201,38 +201,54 @@ function editAnnouncement(id){
  $("annSave").textContent="Değişiklikleri kaydet";annMessage("Düzenleme modu açık.");$("diyanetCms").scrollIntoView({behavior:"smooth"});
 }
 async function changeAnnouncementStatus(id,status){
- const payload={status,updated_at:new Date().toISOString()};
- if(status==="published")payload.published_at=new Date().toISOString();
- const {error}=await db.from("diyanet_announcements").update(payload).eq("id",id);
- if(error){annMessage("Durum değiştirilemedi: "+error.message);return}
- annMessage("İlan durumu güncellendi.");await loadAnnouncements();
+ try{
+  const payload={status,updated_at:new Date().toISOString()};
+  if(status==="published")payload.published_at=new Date().toISOString();
+  const {data,error}=await db.from("diyanet_announcements").update(payload).eq("id",id).select("id").maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("Kayıt bulunamadı veya işlem yetkisi yok.");
+  annMessage("İlan durumu güncellendi.");await loadAnnouncements();
+ }catch(e){annMessage("Durum değiştirilemedi: "+e.message)}
 }
 async function deleteAnnouncement(id){
  if(!confirm("Bu ilan kalıcı olarak silinsin mi?"))return;
- const {error}=await db.from("diyanet_announcements").delete().eq("id",id);
- if(error){annMessage("İlan silinemedi: "+error.message);return}
- annMessage("İlan silindi.");await loadAnnouncements();
+ try{
+  const {data,error}=await db.from("diyanet_announcements").delete().eq("id",id).select("id").maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("Kayıt bulunamadı veya işlem yetkisi yok.");
+  annMessage("İlan silindi.");await loadAnnouncements();
+ }catch(e){annMessage("İlan silinemedi: "+e.message)}
 }
 $("announcementForm").addEventListener("submit",async e=>{
  e.preventDefault();const btn=$("annSave");btn.disabled=true;annMessage("Kaydediliyor...");
- const status=$("annStatus").value;
- const payload={
-  title:$("annTitle").value.trim(),category:$("annCategory").value,
-  employment_type:$("annType").value.trim()||"Belirtilmedi",
-  quota:$("annQuota").value===""?null:Number($("annQuota").value),
-  application_start:$("annStart").value||null,application_end:$("annEnd").value||null,
-  status,summary:$("annSummary").value.trim(),details:$("annDetails").value.trim()||null,
-  official_url:$("annUrl").value.trim(),source_checked_at:$("annChecked").value,
-  updated_at:new Date().toISOString()
- };
- if(status==="published")payload.published_at=new Date().toISOString();
- const id=$("announcementId").value;
- let result;
- if(id)result=await db.from("diyanet_announcements").update(payload).eq("id",id);
- else result=await db.from("diyanet_announcements").insert({...payload,created_by:currentAdminId});
- if(result.error)annMessage("Kaydedilemedi: "+result.error.message);
- else{annMessage(status==="published"?"İlan yayımlandı.":"İlan kaydedildi.");clearAnnouncementForm();await loadAnnouncements()}
- btn.disabled=false;
+ try{
+  const status=$("annStatus").value;
+  const start=$("annStart").value||null,end=$("annEnd").value||null;
+  const officialUrl=$("annUrl").value.trim();
+  const quotaValue=$("annQuota").value;
+  if(!/^https:\/\//i.test(officialUrl))throw new Error("Resmî bağlantı https:// ile başlamalıdır.");
+  if(start&&end&&end<start)throw new Error("Son başvuru tarihi başlangıç tarihinden önce olamaz.");
+  if(quotaValue!==""&&(!Number.isSafeInteger(Number(quotaValue))||Number(quotaValue)<0))throw new Error("Kontenjan sıfır veya daha büyük tam sayı olmalıdır.");
+  const payload={
+   title:$("annTitle").value.trim(),category:$("annCategory").value,
+   employment_type:$("annType").value.trim()||"Belirtilmedi",
+   quota:quotaValue===""?null:Number(quotaValue),
+   application_start:start,application_end:end,
+   status,summary:$("annSummary").value.trim(),details:$("annDetails").value.trim()||null,
+   official_url:officialUrl,source_checked_at:$("annChecked").value,
+   updated_at:new Date().toISOString()
+  };
+  if(status==="published")payload.published_at=new Date().toISOString();
+  const id=$("announcementId").value;
+  let result;
+  if(id)result=await db.from("diyanet_announcements").update(payload).eq("id",id).select("id").maybeSingle();
+  else result=await db.from("diyanet_announcements").insert({...payload,created_by:currentAdminId}).select("id").single();
+  if(result.error)throw result.error;
+  if(!result.data)throw new Error("Kayıt yapılamadı veya işlem yetkisi yok.");
+  annMessage(status==="published"?"İlan yayımlandı.":"İlan kaydedildi.");
+  clearAnnouncementForm();await loadAnnouncements();
+ }catch(e){annMessage("Kaydedilemedi: "+e.message)}
+ finally{btn.disabled=false}
 });
 $("annCancel").addEventListener("click",clearAnnouncementForm);
 
