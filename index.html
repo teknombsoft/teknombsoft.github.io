@@ -502,7 +502,7 @@ db.auth.onAuthStateChange((event,session)=>{
   if(session?.user){
     showMember(session.user);
     if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
-      completeMemberTransfer(true);
+      setTimeout(()=>completeMemberTransfer(true),0);
     }
   }else{
     el("memberPanel").style.display = "none";
