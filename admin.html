@@ -56,11 +56,14 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 <p class="muted">Ana yönetici: teknombsoft@gmail.com · Tek yönetici yetkisi</p>
 <button id="logoutBtn">Güvenli çıkış</button>
 <div class="stats">
-<div class="stat"><small>Toplam üye profili</small><strong id="total">—</strong></div>
+<div class="stat"><small>Toplam tekil ziyaretçi</small><strong id="visitors">—</strong></div>
+<div class="stat"><small>Toplam üye olan</small><strong id="total">—</strong></div>
+<div class="stat"><small>Üyelikten ayrılan</small><strong id="departed">—</strong></div>
 <div class="stat"><small>Aktif üyeler</small><strong id="active">—</strong></div>
 <div class="stat"><small>Premium üyeler</small><strong id="premium">—</strong></div>
 <div class="stat"><small>Aktif olmayanlar</small><strong id="inactive">—</strong></div>
 </div>
+<p class="muted">Ziyaretçi sayısı tarayıcı bazında tekil olarak tutulur. Üyelikten ayrılanlar, iptal durumuna geçen ve hesabı silinen üyeleri kapsar.</p>
 </div>
 <div class="card">
 <h2>Üye Analitiği</h2>
@@ -131,7 +134,15 @@ async function loadMembers(){
  const {data,error}=await db.from("member_profiles").select("id,display_name,phone,membership_tier,membership_status,created_at").order("created_at",{ascending:false});
  if(error){$("members").innerHTML="<tr><td colspan='5'>Üye listesi alınamadı.</td></tr>";message("adminMsg","Veri erişimi reddedildi: "+error.message);return}
  members=data||[];
- $("total").textContent=members.length;
+ const analyticsResult=await db.rpc("get_admin_analytics");
+ if(analyticsResult.error){
+  message("adminMsg","İstatistikler alınamadı: "+analyticsResult.error.message);
+ }else{
+  const stats=analyticsResult.data||{};
+  $("visitors").textContent=Number(stats.total_visitors||0).toLocaleString("tr-TR");
+  $("total").textContent=Number(stats.total_members||members.length).toLocaleString("tr-TR");
+  $("departed").textContent=Number(stats.departed_members||0).toLocaleString("tr-TR");
+ }
  $("active").textContent=members.filter(x=>x.membership_status==="active").length;
  $("premium").textContent=members.filter(x=>x.membership_tier==="premium").length;
  $("inactive").textContent=members.filter(x=>x.membership_status!=="active").length;
