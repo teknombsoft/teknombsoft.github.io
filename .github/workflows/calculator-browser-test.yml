@@ -51,6 +51,8 @@ jobs:
           await page.setViewportSize({ width: 390, height: 844 });
           await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
           if (!(await page.locator('body').isVisible())) throw new Error('Mobile page did not render');
+          const guideOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+          if (guideOverflow) throw new Error('Mobile guide has horizontal page overflow');
           if (failures.length) throw new Error('Browser JavaScript errors: ' + failures.join(' | '));
           console.log('PASS: guide sections, navigation, calculator removal, desktop and mobile rendering.');
           await browser.close();
@@ -68,6 +70,8 @@ jobs:
           await page.locator('#email').waitFor();
           await page.locator('#password').waitFor();
           if (await page.locator('#dashboard').isVisible()) throw new Error('Admin dashboard is visible before authentication');
+          const adminOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+          if (adminOverflow) throw new Error('Mobile admin login has horizontal page overflow');
           if (failures.length) throw new Error('Admin page JavaScript errors: ' + failures.join(' | '));
           console.log('PASS: admin login UI renders; dashboard remains protected before sign-in.');
           await browser.close();
