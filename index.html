@@ -154,6 +154,15 @@ section{padding:60px 6%}
 <h2 class="section-title">Üyelik ve Hesap İşlemleri</h2>
 <p class="section-desc">TeknoMB Soft hesabınızı oluşturabilir, daha önce kayıt olduysanız e-posta adresinizle giriş yapabilirsiniz. Kayıt sırasında e-posta doğrulaması istenebilir. Şifre sıfırlama bağlantısı kayıtlı e-posta adresinize gönderilir.</p>
 
+<div class="auth-card" id="accountRecoveryChoices" style="margin-bottom:20px">
+<h2>Hesap Seçenekleri</h2>
+<p style="color:#b9c9db;line-height:1.8">Daha önce TeknoMB Soft hesabınız varsa iki yolunuz bulunur. Geçmiş üyelik kayıtlarınız korunur; eski iptal ve ayrılma kayıtları değiştirilmez.</p>
+<button type="button" id="useOldAccountButton" onclick="chooseExistingAccount()">Eski hesabımı kullan</button>
+<button type="button" class="alt" id="transferAccountButton" onclick="requestAccountTransfer()">Yeni hesaba aktarım talep et</button>
+<p class="auth-links" style="line-height:1.7">Aktarım talepleri, hesap sahipliği doğrulandıktan sonra yönetici tarafından incelenir. Eski hesabınız silinmişse aynı hesapla giriş yapılamayabilir; bu durumda yeni hesaba aktarım süreci uygulanır.</p>
+<p id="recoveryChoiceMessage" role="status" style="color:#65d5ff;line-height:1.6"></p>
+</div>
+
 <div class="auth-card" id="authForm">
 <h2 id="authTitle">Üye Ol</h2>
 
@@ -266,6 +275,26 @@ function message(text){
 
 function setBusy(busy){
   el("mainAuthButton").disabled = busy;
+}
+
+function chooseExistingAccount(){
+  showLogin();
+  el("recoveryChoiceMessage").textContent = "Eski hesabınızın e-posta adresi ve şifresiyle giriş yapın. Hesabınız silinmediyse aynı hesap ve kullanıcı kimliğiyle devam edersiniz.";
+  el("email").focus();
+  el("authForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function requestAccountTransfer(){
+  const email = el("email").value.trim();
+  if(!email){
+    el("recoveryChoiceMessage").textContent = "Lütfen aktarım yapılacak eski hesabın e-posta adresini yukarıdaki E-posta alanına yazın.";
+    el("email").focus();
+    return;
+  }
+  const subject = "TeknoMB Soft hesap aktarım talebi";
+  const body = "Merhaba TeknoMB Soft,\n\nEski üyelik bilgilerimin ve geçmiş kayıtlarımın yeni hesabımla ilişkilendirilmesini talep ediyorum. Hesap sahipliğimi doğrulamak için gerekli adımları tamamlamaya hazırım.\n\nEski hesap e-posta adresim: " + email + "\n\nLütfen güvenli doğrulama ve aktarım süreci hakkında bilgi verin.";
+  window.location.href = "mailto:teknombsoft@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  el("recoveryChoiceMessage").textContent = "E-posta uygulamanız açılacaktır. Talebiniz yönetici tarafından hesap sahipliği doğrulandıktan sonra değerlendirilir.";
 }
 
 function showRegister(){
