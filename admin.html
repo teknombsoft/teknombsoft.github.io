@@ -57,13 +57,15 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 <button id="logoutBtn">Güvenli çıkış</button>
 <div class="stats">
 <div class="stat"><small>Toplam tekil ziyaretçi</small><strong id="visitors">—</strong></div>
+<div class="stat"><small>Bugünkü tekil ziyaretçi</small><strong id="visitsToday">—</strong></div>
 <div class="stat"><small>Toplam üye olan</small><strong id="total">—</strong></div>
 <div class="stat"><small>Üyelikten ayrılan</small><strong id="departed">—</strong></div>
 <div class="stat"><small>Aktif üyeler</small><strong id="active">—</strong></div>
 <div class="stat"><small>Premium üyeler</small><strong id="premium">—</strong></div>
 <div class="stat"><small>Aktif olmayanlar</small><strong id="inactive">—</strong></div>
 </div>
-<p class="muted">Ziyaretçi sayısı tarayıcı bazında tekil olarak tutulur. Üyelikten ayrılanlar, iptal durumuna geçen ve hesabı silinen üyeleri kapsar.</p>
+<p class="muted">Ziyaretçi sayısı tarayıcı bazında tekil tutulur; farklı cihaz veya tarayıcılar ayrı sayılabilir. Ayrılanlar, iptal edilen ve hesabı silinen üyeleri kapsar.</p>
+<button id="refreshStatsBtn" type="button">İstatistikleri yenile</button>
 </div>
 <div class="card">
 <h2>Üye Analitiği</h2>
@@ -134,19 +136,18 @@ async function loadMembers(){
  const {data,error}=await db.from("member_profiles").select("id,display_name,phone,membership_tier,membership_status,created_at").order("created_at",{ascending:false});
  if(error){$("members").innerHTML="<tr><td colspan='5'>Üye listesi alınamadı.</td></tr>";message("adminMsg","Veri erişimi reddedildi: "+error.message);return}
  members=data||[];
- const [visitsResult,departuresResult]=await Promise.all([
-  db.from("site_visits").select("visitor_id",{count:"exact",head:true}),
-  db.from("member_departures").select("user_id")
- ]);
- if(visitsResult.error||departuresResult.error){
-  message("adminMsg","Ziyaret/ayrılma istatistikleri alınamadı: "+(visitsResult.error?.message||departuresResult.error?.message));
+ const analyticsResult=await db.rpc("get_admin_site_stats");
+ if(analyticsResult.error){
+  message("adminMsg","İstatistikler alınamadı: "+analyticsResult.error.message);
  }else{
-  const deletedIds=(departuresResult.data||[]).map(x=>x.user_id);
-  const allMemberIds=new Set([...members.map(x=>x.id),...deletedIds]);
-  const departedIds=new Set([...members.filter(x=>x.membership_status==="cancelled").map(x=>x.id),...deletedIds]);
-  $("visitors").textContent=Number(visitsResult.count||0).toLocaleString("tr-TR");
-  $("total").textContent=allMemberIds.size.toLocaleString("tr-TR");
-  $("departed").textContent=departedIds.size.toLocaleString("tr-TR");
+  const stats=Array.isArray(analyticsResult.data)?analyticsResult.data[0]:(analyticsResult.data||{});
+  $("visitors").textContent=Number(stats.total_visits||0).toLocaleString("tr-TR");
+  $("visitsToday").textContent=Number(stats.visits_today||0).toLocaleString("tr-TR");
+  $("total").textContent=Number(stats.total_members||0).toLocaleString("tr-TR");
+  $("departed").textContent=Number(stats.left_members||0).toLocaleString("tr-TR");
+  $("active").textContent=Number(stats.active_members||0).toLocaleString("tr-TR");
+  $("premium").textContent=Number(stats.premium_members||0).toLocaleString("tr-TR");
+  $("inactive").textContent=Math.max(0,members.length-Number(stats.active_members||0)).toLocaleString("tr-TR");
  }
  $("active").textContent=members.filter(x=>x.membership_status==="active").length;
  $("premium").textContent=members.filter(x=>x.membership_tier==="premium").length;
@@ -303,6 +304,7 @@ async function saveNewAdminPassword(){
  }catch(e){message("recoveryMsg","Şifre güncellenemedi: "+e.message)}
  finally{btn.disabled=false}
 }
+$("refreshStatsBtn").addEventListener("click",loadMembers);
 $("loginBtn").addEventListener("click",login);
 $("forgotBtn").addEventListener("click",requestAdminPasswordReset);
 $("savePasswordBtn").addEventListener("click",saveNewAdminPassword);
