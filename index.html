@@ -239,8 +239,8 @@ try{
     visitorId = crypto.randomUUID();
     localStorage.setItem("teknombsoft_visitor_id", visitorId);
   }
-  db.rpc("record_site_visit", { p_visitor_id: visitorId }).then(({error})=>{
-    if(error) console.warn("Ziyaret kaydı oluşturulamadı:", error.message);
+  db.from("site_visits").insert({ visitor_id: visitorId }).then(({error})=>{
+    if(error && error.code !== "23505") console.warn("Ziyaret kaydı oluşturulamadı:", error.message);
   });
 }catch(error){
   console.warn("Ziyaret sayacı bu tarayıcıda çalıştırılamadı:", error);
