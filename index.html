@@ -42,6 +42,11 @@ section{padding:75px 8%;text-align:center}
 footer{padding:30px 7%;text-align:center;background:#07101e;color:#aebfd2;font-size:13px;line-height:2}
 footer strong{color:#45c2f6}
 .auth-section{background:linear-gradient(135deg,#102b49,#091426)}
+.premium-section{background:linear-gradient(135deg,#101f38,#091426)}
+.premium-card{max-width:760px;margin:auto;text-align:center;border:1px solid #39749a;background:linear-gradient(145deg,#142d4a,#0d1c31)}
+.premium-label{display:inline-block;padding:7px 13px;border:1px solid #3aaee2;border-radius:20px;color:#67d3ff;font-size:12px;letter-spacing:1px;font-weight:bold}
+.premium-list{list-style:none;padding:0;margin:22px auto;max-width:440px;text-align:left;color:#d1dfef;line-height:2}
+.premium-list li::before{content:"✓";color:#52caff;font-weight:bold;margin-right:10px}
 .auth-card{max-width:480px;margin:auto;background:#11223b;border:1px solid #294967;border-radius:17px;padding:28px;text-align:left;box-shadow:0 15px 40px #0004}
 .auth-card h2{text-align:center;color:#53c9ff;margin-top:0}
 .auth-card label{display:block;margin:15px 0 7px;color:#d9e7f5;font-size:14px}
@@ -78,6 +83,7 @@ section{padding:60px 6%}
 <a href="#hizmetler">Çözümler</a>
 <a href="#projeler">Projeler</a>
 <a href="#iletisim">İletişim</a>
+<a href="#premium">Premium Üyelik</a>
 <a class="nav-button" href="#uyelik">Üye Girişi</a>
 <a class="nav-button" href="/admin.html">Yönetici</a>
 </nav>
@@ -176,6 +182,22 @@ section{padding:60px 6%}
 </div>
 <button onclick="logout()">Güvenli Çıkış Yap</button>
 <p id="memberMessage"></p>
+</div>
+</section>
+
+<section class="premium-section" id="premium">
+<h2 class="section-title">TeknoMB Soft Premium</h2>
+<p class="section-desc">Daha kapsamlı dijital deneyimler için Premium Üyelik alanımız. Üyelik kapsamı ve avantajları netleştirildiğinde bu bölümden duyurulacaktır.</p>
+<div class="card premium-card">
+<span class="premium-label">PREMIUM ÜYELİK</span>
+<h2 style="color:#55caff;font-size:28px;margin:20px 0 10px">Yakında Sizlerle</h2>
+<p style="color:#b9c9db;line-height:1.8">Premium üyelik sistemi hazırlanıyor. Ücret, ödeme yöntemi ve sunulacak özellikler kesinleşmeden herhangi bir satış veya ödeme alınmayacaktır.</p>
+<ul class="premium-list">
+<li>Premium özellikler ve üyelik kapsamı duyurulacak</li>
+<li>Üyelik koşulları ve fiyatlandırma açıkça paylaşılacak</li>
+<li>Güvenli üyelik ve ödeme altyapısı hazır olduğunda açılacak</li>
+</ul>
+<a class="btn" href="#iletisim">Bilgi Almak İçin İletişime Geçin</a>
 </div>
 </section>
 
