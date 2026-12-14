@@ -198,6 +198,11 @@ section{padding:60px 6%}
 <strong>E-posta:</strong> <span id="memberEmail">-</span><br>
 <strong>Telefon:</strong> <span id="memberPhone">-</span>
 </div>
+<label for="oldAccountEmail">Eski hesabınızın e-posta adresi</label>
+<input id="oldAccountEmail" type="email" autocomplete="email" placeholder="eski-hesap@email.com">
+<button type="button" onclick="requestAccountTransfer()">Eski hesabı doğrula ve aktar</button>
+<button type="button" class="alt" onclick="completeMemberTransfer(false)">E-posta doğrulamasını tamamla</button>
+<p class="access-small">Önce eski hesabınızın e-posta adresine gönderilen bağlantıyı açın. Bağlantı başka cihazda açılırsa eski hesabınızla giriş yaptıktan sonra doğrulamayı tamamlayın.</p>
 <button onclick="logout()">Güvenli Çıkış Yap</button>
 <p id="memberMessage"></p>
 </div>
@@ -284,17 +289,67 @@ function chooseExistingAccount(){
   el("authForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function requestAccountTransfer(){
-  const email = el("email").value.trim();
-  if(!email){
-    el("recoveryChoiceMessage").textContent = "Lütfen aktarım yapılacak eski hesabın e-posta adresini yukarıdaki E-posta alanına yazın.";
-    el("email").focus();
+async function requestAccountTransfer(){
+  if(!activeUser){
+    el("recoveryChoiceMessage").textContent = "Önce aktarım yapılacak yeni hesabınıza giriş yapın veya yeni hesap oluşturun. Ardından üye panelinden eski hesabınızı doğrulayabilirsiniz.";
+    showLogin();
+    el("authForm").scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
-  const subject = "TeknoMB Soft hesap aktarım talebi";
-  const body = "Merhaba TeknoMB Soft,\n\nEski üyelik bilgilerimin ve geçmiş kayıtlarımın yeni hesabımla ilişkilendirilmesini talep ediyorum. Hesap sahipliğimi doğrulamak için gerekli adımları tamamlamaya hazırım.\n\nEski hesap e-posta adresim: " + email + "\n\nLütfen güvenli doğrulama ve aktarım süreci hakkında bilgi verin.";
-  window.location.href = "mailto:teknombsoft@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  el("recoveryChoiceMessage").textContent = "E-posta uygulamanız açılacaktır. Talebiniz yönetici tarafından hesap sahipliği doğrulandıktan sonra değerlendirilir.";
+  const email = el("oldAccountEmail")?.value.trim().toLowerCase();
+  if(!email){
+    el("memberMessage").textContent = "Lütfen eski hesabınızın e-posta adresini yazın.";
+    el("oldAccountEmail")?.focus();
+    return;
+  }
+  const button = document.querySelector('#memberPanel button[onclick="requestAccountTransfer()"]');
+  if(button){button.disabled=true;button.textContent="Doğrulama hazırlanıyor...";}
+  el("memberMessage").textContent = "Eski hesap kontrol ediliyor...";
+  try{
+    const {data,error} = await db.functions.invoke("member-account-transfer",{
+      body:{action:"start",old_email:email}
+    });
+    if(error) throw error;
+    if(data?.error) throw new Error(data.error);
+    localStorage.setItem("teknomb_transfer_pending","1");
+    const {error:otpError} = await db.auth.signInWithOtp({
+      email,
+      options:{
+        shouldCreateUser:false,
+        emailRedirectTo:window.location.origin
+      }
+    });
+    if(otpError){
+      localStorage.removeItem("teknomb_transfer_pending");
+      throw otpError;
+    }
+    el("memberMessage").textContent = "Doğrulama bağlantısı eski hesabınızın e-posta adresine gönderildi. Bağlantıyı açtığınızda aktarım otomatik tamamlanacaktır. Bağlantı başka cihazda açılırsa eski hesapla giriş yapıp “E-posta doğrulamasını tamamla” düğmesine basın.";
+  }catch(error){
+    el("memberMessage").textContent = "Aktarım başlatılamadı: " + (error.message||"Bilinmeyen hata");
+  }finally{
+    if(button){button.disabled=false;button.textContent="Eski hesabı doğrula ve aktar";}
+  }
+}
+
+let transferCompletionRunning = false;
+async function completeMemberTransfer(silent){
+  if(!activeUser || transferCompletionRunning) return;
+  transferCompletionRunning = true;
+  try{
+    const {data,error} = await db.functions.invoke("member-account-transfer",{
+      body:{action:"complete"}
+    });
+    if(error || data?.error){
+      if(!silent) el("memberMessage").textContent = "Aktarım doğrulanamadı. Eski hesabınızın e-posta bağlantısını açtığınızdan ve bu oturumun eski hesaba ait olduğundan emin olun.";
+      return;
+    }
+    localStorage.removeItem("teknomb_transfer_pending");
+    el("memberMessage").textContent = data?.message || "Üyelik geçmişiniz yeni hesabınıza bağlandı. Şimdi güvenli çıkış yapıp yeni hesabınızla giriş yapabilirsiniz.";
+  }catch(error){
+    if(!silent) el("memberMessage").textContent = "Aktarım tamamlanamadı: " + (error.message||"Bilinmeyen hata");
+  }finally{
+    transferCompletionRunning = false;
+  }
 }
 
 function showRegister(){
@@ -446,6 +501,9 @@ db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!session?.user;
   if(session?.user){
     showMember(session.user);
+    if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
+      completeMemberTransfer(true);
+    }
   }else{
     el("memberPanel").style.display = "none";
     el("authForm").classList.remove("hidden");
@@ -457,6 +515,9 @@ db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!data.session?.user;
   if(!error && data.session){
     showMember(data.session.user);
+    if(localStorage.getItem("teknomb_transfer_pending") === "1"){
+      completeMemberTransfer(true);
+    }
   }
 })();
 </script>
