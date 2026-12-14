@@ -82,37 +82,6 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 </div><div class="guide-callout guide-warning"><strong>2026 DHBT:</strong> Sınav 1 Kasım 2026’da yapıldı ve sonuçlar 25 Kasım 2026’da açıklandı. Sonraki dönem tarihleri için yeni ÖSYM takvimi beklenmelidir.</div>
 </section>
 
-<section class="calc-section" id="puan-hesaplama">
-<div class="section-head"><div><h2>KPSS ve DHBT Puan Hesaplama Merkezi</h2><p>Doğru-yanlış sayılarından net ve doğrulanmış yıl verisi varsa standartlaştırılmış gösterge.</p></div><span class="tiny">GELİŞMİŞ HESAPLAMA</span></div>
-<div class="calc-tabs" role="tablist"><button type="button" class="calc-tab active" data-calc-tab="kpss">KPSS P94 / P93 / P3</button><button type="button" class="calc-tab" data-calc-tab="dhbt">DHBT P122 / P123 / P124</button></div>
-<div class="calc-panel" id="kpssCalc">
-<h3>KPSS standart puan göstergesi</h3><p>Öğrenim düzeyinizi ve sınav yılını seçin. Doğru ve yanlış sayılarını girin.</p>
-<div class="calc-level"><label for="kpssLevel">Öğrenim düzeyi</label><select id="kpssLevel" class="calc-input"><option value="lisans">Lisans · P3</option><option value="onlisans">Ön lisans · P93</option><option value="ortaogretim">Ortaöğretim · P94</option></select><label for="kpssYear">Sınav yılı</label><select id="kpssYear" class="calc-input"><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option selected>2026</option></select></div>
-<div class="guide-callout" id="kpssYearNote">Doğru ve yanlış sayılarını seçilen sınav yılının soru sayısını aşmadan girin.</div>
-<div class="guide-callout">Veri kapsamı: Lisans KPSS P3 için 2006–2026 yıllarının doğrulanmış GY/GK istatistikleri kayıtlıdır. Ön lisans P93 ve ortaöğretim P94 için doğrulanmış net ortalaması ve standart sapma tabloları 2008, 2012, 2014, 2016 ve 2018 yıllarıyla sınırlıdır. 2010 ÖSYM sonuç duyurusunda aday sayıları ve puan hesaplama örneği bulunmakta, fakat test ortalaması/standart sapması yayımlanmamaktadır; bu nedenle 2010 için endeks üretilmez. <a href="https://www.osym.gov.tr/2010kpss-ortaogretim-onlisans-sonuclarin-aciklanmasi" target="_blank" rel="noopener">2010 ÖSYM duyurusu ↗</a> Diğer eksik yıllar için doğrulanmamış değerler tahmin edilmez.</div>
-<div class="calc-fields">
-<div class="calc-field"><strong id="kpssGyQuestionLabel">Genel Yetenek · 60 soru</strong><label for="kpssGyD">Doğru</label><input class="calc-input" id="kpssGyD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGyY">Yanlış</label><input class="calc-input" id="kpssGyY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGyNet">Net: 0,00</div></div>
-<div class="calc-field"><strong id="kpssGkQuestionLabel">Genel Kültür · 60 soru</strong><label for="kpssGkD">Doğru</label><input class="calc-input" id="kpssGkD" type="number" min="0" max="60" step="1" value="0"><label for="kpssGkY">Yanlış</label><input class="calc-input" id="kpssGkY" type="number" min="0" max="60" step="1" value="0"><div class="calc-small" id="kpssGkNet">Net: 0,00</div></div>
-</div>
-<div class="calc-result" aria-live="polite"><strong id="kpssScoreType">KPSS P3 · Lisans</strong><div class="calc-number" id="kpssScoreRange">Standartlaştırılmış gösterge: —</div><div class="calc-output" id="kpssRank">Sıralama verisi: —</div><div class="calc-small" id="kpssNets">Netler: —</div><div class="calc-small" id="kpssDataNote">Veri dönemi: —</div></div>
-<div class="calc-warning">Gösterilen standartlaştırılmış endeks, 100 üzerinden KPSS puanı değildir. ÖSYM’nin yayımlamadığı ağırlıklı standart puan dağılımı parametreleri olmadan kesin P3/P93/P94 puanı ve başarı sırası hesaplanamaz. Sistem yalnızca seçilen yıl ve öğrenim düzeyine ait doğrulanmış test verisi varsa endeks üretir.</div>
-</div>
-<div class="calc-panel calc-hidden" id="dhbtCalc">
-<h3>KPSS + DHBT ağırlıklı standart puan göstergesi</h3><p>KPSS ve DHBT testlerini aynı öğrenim düzeyinde değerlendirin.</p>
-<div class="calc-level"><label for="dhbtLevel">Öğrenim düzeyi</label><select id="dhbtLevel" class="calc-input"><option value="ortaogretim">Ortaöğretim · KPSSP122</option><option value="onlisans">Ön lisans · KPSSP123</option><option value="lisans">Lisans · KPSSP124</option></select><label for="dhbtYear">Sınav yılı</label><select id="dhbtYear" class="calc-input"><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option selected>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div>
-<div class="guide-callout" id="dhbtCurriculum">DHBT-2: İmam Hatip Okulları müfredatı.</div>
-<div class="calc-fields" style="margin-top:14px">
-<div class="calc-field"><strong>Genel Yetenek · 60</strong><label for="dhbtGyD">Doğru</label><input class="calc-input" id="dhbtGyD" type="number" min="0" max="60" value="0"><label for="dhbtGyY">Yanlış</label><input class="calc-input" id="dhbtGyY" type="number" min="0" max="60" value="0"><div class="calc-small" id="dhbtGyNet">Net: 0,00</div></div>
-<div class="calc-field"><strong>Genel Kültür · 60</strong><label for="dhbtGkD">Doğru</label><input class="calc-input" id="dhbtGkD" type="number" min="0" max="60" value="0"><label for="dhbtGkY">Yanlış</label><input class="calc-input" id="dhbtGkY" type="number" min="0" max="60" value="0"><div class="calc-small" id="dhbtGkNet">Net: 0,00</div></div>
-<div class="calc-field"><strong>DHBT-1 · 20</strong><label for="dhbt1D">Doğru</label><input class="calc-input" id="dhbt1D" type="number" min="0" max="20" value="0"><label for="dhbt1Y">Yanlış</label><input class="calc-input" id="dhbt1Y" type="number" min="0" max="20" value="0"><div class="calc-small" id="dhbt1Net">Net: 0,00</div></div>
-<div class="calc-field"><strong>DHBT-2 · 20</strong><label for="dhbt2D">Doğru</label><input class="calc-input" id="dhbt2D" type="number" min="0" max="20" value="0"><label for="dhbt2Y">Yanlış</label><input class="calc-input" id="dhbt2Y" type="number" min="0" max="20" value="0"><div class="calc-small" id="dhbt2Net">Net: 0,00</div></div>
-</div>
-<div class="calc-result" aria-live="polite"><strong id="dhbtScoreType">KPSSP122 · Ortaöğretim</strong><div class="calc-number" id="dhbtScoreRange">Ağırlıklı standartlaştırılmış gösterge: —</div><div class="calc-output" id="dhbtRank">Sıralama verisi: —</div><div class="calc-small" id="dhbtNets">Netler: —</div><div class="calc-small" id="dhbtDataNote">Veri dönemi: —</div></div>
-<div class="calc-warning">DHBT 2014, 2016, 2018, 2020, 2022, 2024 ve 2026 yıllarında uygulanmıştır. Ancak ÖSYM’nin kamuya açık arşivinde öğrenim düzeyine göre DHBT-1/DHBT-2 net ortalaması ve standart sapmasını birlikte veren doğrulanabilir sayısal tablolar yalnızca 2014 ve 2018 için bulunabildi. Bu nedenle gösterge sadece bu iki yılda hesaplanır; 2016, 2020, 2022, 2024 ve 2026 için sonuç duyuruları bulunmasına rağmen eksik istatistikler tahmin edilmez. Gösterge, 100 üzerinden resmî KPSSP122/P123/P124 puanı veya başarı sırası değildir. <a href="https://www.osym.gov.tr/2016kpss-din-hizmetleri-alan-bilgisi-testi-dhbt-sinav-sonuclarinin-aciklanmasi" target="_blank" rel="noopener">2016 sonuç duyurusu</a> · <a href="https://www.osym.gov.tr/2020kpss-din-hizmetleri-alan-bilgisi-dhbt-sonuclari-aciklandi" target="_blank" rel="noopener">2020 sonuç duyurusu</a> · <a href="https://www.osym.gov.tr/2022kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi" target="_blank" rel="noopener">2022 sonuç duyurusu</a> · <a href="https://www.osym.gov.tr/2024kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi" target="_blank" rel="noopener">2024 sonuç duyurusu</a> · <a href="https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi" target="_blank" rel="noopener">2026 sonuç duyurusu</a></div>
-</div>
-<p class="guide-updated">Net = Doğru − (Yanlış ÷ 4). Standart puan göstergesi, seçilen yılın test ortalaması ve standart sapmasıyla hesaplanır; nihai 100’lük KPSS puanı ve sıralama değildir. DHBT’de doğrulanabilir test net ortalaması ve standart sapma tabloları 2014 ve 2018 için bulunabilmiştir; diğer uygulama yıllarının sonuç duyuruları mevcut olsa da bu hesap için gereken toplu test istatistikleri bulunamadı. <a href="https://www.osym.gov.tr/2024kpss-lisans-yeniden-degerlendirme-sonuclari" target="_blank" rel="noopener">2024 KPSS iptal soru ve yeniden değerlendirme duyurusu ↗</a> · <a href="https://dokuman.osym.gov.tr/pdfdokuman/2014/KPSSDHBT/2014-DHBTSayisalBilgiler28102014.pdf" target="_blank" rel="noopener">2014 DHBT resmî sayısal tablosu ↗</a> · <a href="https://www.osym.gov.tr/2018kpss-din-hizmetleri-alan-bilgisi-dhbt-sinav-sonuclari-aciklandi" target="_blank" rel="noopener">2018 DHBT sonuç ve sayısal bilgiler duyurusu ↗</a> · <a href="https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-kilavuzlar-ve-basvuru-bilgileri" target="_blank" rel="noopener">2026 KPSS-DHBT kılavuzları ↗</a></p>
-</section>
-
 <section id="unvanlar" style="margin-top:42px">
 <div class="section-head"><div><h2>Diyanet personel unvanları ve görev grupları</h2><p>Bu liste rehber kapsamını gösterir. Her unvanın alım yöntemi, öğrenim koşulu ve sınavı aynı değildir.</p></div><span class="tiny">UNVAN REHBERİ</span></div>
 <div class="guide-grid">
@@ -205,73 +174,6 @@ footer{background:#0b2035;color:#b9cbd8;padding:28px 22px;text-align:center;font
 })();
 </script>
 
-<script>
-(function(){
- const $=id=>document.getElementById(id);
- const key="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
- const endpoint="https://ebzjskccvyzpvcgwugqg.supabase.co/functions/v1/kpss-calculate";
- const fmt=n=>Number(n).toFixed(2).replace(".",",");
- document.querySelectorAll("[data-calc-tab]").forEach(btn=>btn.addEventListener("click",()=>{
-  document.querySelectorAll("[data-calc-tab]").forEach(t=>t.classList.toggle("active",t===btn));
-  $("kpssCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="kpss");
-  $("dhbtCalc").classList.toggle("calc-hidden",btn.dataset.calcTab!=="dhbt");
- }));
- function pair(prefix,max,out,bonus=0){
-  const d=Math.max(0,Math.floor(Number($(prefix+"D").value)||0));
-  const y=Math.max(0,Math.floor(Number($(prefix+"Y").value)||0));
-  const ok=d<=max&&y<=max&&d+y<=max,net=ok?d-y/4+bonus:0;
-  $(out).textContent=ok?"Net: "+fmt(net)+(bonus?" (iptal sorular dahil)":""):"Hata: doğru + yanlış toplamı "+max+" soruyu aşamaz.";
-  return {ok,net};
- }
- async function request(payload){
-  const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify(payload)});
-  const data=await res.json(); if(!res.ok)throw new Error(data.error||"Sunucuya ulaşılamadı."); return data;
- }
- let kseq=0,dseq=0;
- async function kpss(){
-  const seq=++kseq,year=Number($("kpssYear").value),level=$("kpssLevel").value,bonus=(year===2024 && level==="lisans")?2:0,max=(year===2008 && level!=="lisans")?75:(bonus?58:60);
-  ["kpssGyD","kpssGyY","kpssGkD","kpssGkY"].forEach(id=>$(id).max=String(max));
-  $("kpssGyQuestionLabel").textContent=bonus?"Genel Yetenek · 58 geçerli + 2 iptal":`Genel Yetenek · ${max} soru`;
-  $("kpssGkQuestionLabel").textContent=bonus?"Genel Kültür · 58 geçerli + 2 iptal":`Genel Kültür · ${max} soru`;
-  $("kpssScoreType").textContent=level==="lisans"?"KPSS P3 · Lisans":level==="onlisans"?"KPSS P93 · Ön lisans":"KPSS P94 · Ortaöğretim";
-  $("kpssYearNote").textContent=bonus?"2024 KPSS Lisans’ta GY ve GK testlerinde ikişer soru iptal edildi. Her testte iptal edilen soruları hariç tutarak 58 sorunun doğru/yanlışını gir; sistem nete 2 ekler.":(year===2008 && level!=="lisans"?"2008 P93/P94 testleri 75 sorudur.":"Doğru ve yanlış sayılarını seçilen sınav yılının soru sayısını aşmadan girin.");
-  const a=pair("kpssGy",max,"kpssGyNet",bonus),b=pair("kpssGk",max,"kpssGkNet",bonus);
-  if(!a.ok||!b.ok){$("kpssScoreRange").textContent="Girdileri kontrol edin";$("kpssRank").textContent="";return;}
-  if(a.net<1||b.net<1){$("kpssScoreRange").textContent="Hesaplama koşulu sağlanmıyor";$("kpssRank").textContent="Her iki testten de en az 1 net gerekir.";return;}
-  $("kpssScoreRange").textContent="ÖSYM verileri kontrol ediliyor…";$("kpssRank").textContent="";
-  try{
-   const x=await request({year,exam:"KPSS",level,nets:{GY:a.net,GK:b.net}}); if(seq!==kseq)return;
-   if(!x.available){$("kpssScoreRange").textContent="Bu seçim için hesap yapılamıyor";$("kpssRank").textContent=x.message;return;}
-   $("kpssScoreRange").textContent="Standartlaştırılmış gösterge: "+fmt(x.weighted_standard_index);
-   $("kpssRank").textContent="Sıralama hesaplanmıyor: ÖSYM'nin aynı yıl ve puan türüne ait puan-sıra dağılımı gerekir.";
-   $("kpssNets").textContent="GY: "+fmt(a.net)+" net · GK: "+fmt(b.net)+" net";
-   $("kpssDataNote").textContent=year+" yılı doğrulanmış ÖSYM test istatistikleri kullanıldı. Bu değer 100 üzerinden KPSS puanı değildir.";
-  }catch(e){if(seq===kseq){$("kpssScoreRange").textContent="Hesaplama sunucusuna ulaşılamadı";$("kpssRank").textContent=e.message;}}
- }
- async function dhbt(){
-  const seq=++dseq,year=Number($("dhbtYear").value),level=$("dhbtLevel").value;
-  const p=[pair("dhbtGy",60,"dhbtGyNet"),pair("dhbtGk",60,"dhbtGkNet"),pair("dhbt1",20,"dhbt1Net"),pair("dhbt2",20,"dhbt2Net")];
-  $("dhbtScoreType").textContent=level==="lisans"?"KPSSP124 · Lisans":level==="onlisans"?"KPSSP123 · Ön lisans":"KPSSP122 · Ortaöğretim";
-  $("dhbtCurriculum").textContent=level==="lisans"?"DHBT-2: İlahiyat Fakültesi müfredatı.":level==="onlisans"?"DHBT-2: İlahiyat ön lisans programı müfredatı.":"DHBT-2: İmam Hatip Okulları müfredatı.";
-  if(p.some(v=>!v.ok)){$("dhbtScoreRange").textContent="Girdileri kontrol edin";$("dhbtRank").textContent="KPSS testleri 60, DHBT testleri 20 soru ile sınırlıdır.";return;}
-  if(p.some(v=>v.net<1)){$("dhbtScoreRange").textContent="Hesaplama koşulu sağlanmıyor";$("dhbtRank").textContent="Her testten en az 1 net gerekir.";return;}
-  $("dhbtScoreRange").textContent="ÖSYM verileri kontrol ediliyor…";$("dhbtRank").textContent="";
-  try{
-   const x=await request({year,exam:"DHBT",level,nets:{GY:p[0].net,GK:p[1].net,DHBT1:p[2].net,DHBT2:p[3].net}});if(seq!==dseq)return;
-   if(!x.available){$("dhbtScoreRange").textContent="Bu seçim için hesap yapılamıyor";$("dhbtRank").textContent=x.message;return;}
-   $("dhbtScoreRange").textContent="Ağırlıklı standartlaştırılmış gösterge: "+fmt(x.weighted_standard_index);
-   $("dhbtRank").textContent="Sıralama hesaplanmıyor: ÖSYM'nin puan-sıra dağılımı gerekir.";
-   $("dhbtNets").textContent="GY "+fmt(p[0].net)+" · GK "+fmt(p[1].net)+" · DHBT-1 "+fmt(p[2].net)+" · DHBT-2 "+fmt(p[3].net);
-   $("dhbtDataNote").textContent=year+" yılı ve seçilen öğrenim düzeyinin doğrulanmış verileri kullanıldı. Bu değer resmî KPSSP puanı değildir.";
-  }catch(e){if(seq===dseq){$("dhbtScoreRange").textContent="Hesaplama sunucusuna ulaşılamadı";$("dhbtRank").textContent=e.message;}}
- }
- ["kpssGyD","kpssGyY","kpssGkD","kpssGkY","kpssYear"].forEach(id=>$(id).addEventListener("input",kpss));
- $("kpssLevel").addEventListener("change",()=>{if($("kpssLevel").value!=="lisans" && $("kpssYear").value==="2026") $("kpssYear").value="2018";kpss();});
- ["dhbtGyD","dhbtGyY","dhbtGkD","dhbtGkY","dhbt1D","dhbt1Y","dhbt2D","dhbt2Y","dhbtYear"].forEach(id=>$(id).addEventListener("input",dhbt));
- $("dhbtLevel").addEventListener("change",dhbt);
- kpss();dhbt();
-})();
-</script>
 
 
 </body></html>
