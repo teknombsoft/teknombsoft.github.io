@@ -43,6 +43,8 @@ footer{padding:30px 7%;text-align:center;background:#07101e;color:#aebfd2;font-s
 footer strong{color:#45c2f6}
 .auth-section{background:linear-gradient(135deg,#102b49,#091426)}
 .premium-section{background:linear-gradient(135deg,#101f38,#091426)}
+.access-note{background:#0d2038;border-top:1px solid #244765;border-bottom:1px solid #244765}
+.access-small{color:#8faec8;font-size:13px;margin-top:18px}
 .premium-card{max-width:760px;margin:auto;text-align:center;border:1px solid #39749a;background:linear-gradient(145deg,#142d4a,#0d1c31)}
 .premium-label{display:inline-block;padding:7px 13px;border:1px solid #3aaee2;border-radius:20px;color:#67d3ff;font-size:12px;letter-spacing:1px;font-weight:bold}
 .premium-list{list-style:none;padding:0;margin:22px auto;max-width:440px;text-align:left;color:#d1dfef;line-height:2}
@@ -98,6 +100,13 @@ section{padding:60px 6%}
 <a class="btn secondary" href="#iletisim">Bize Ulaşın</a>
 </div>
 
+<section class="access-note" id="erisim-bilgisi">
+<h2 class="section-title">TeknoMB Soft Üyelik Sistemi</h2>
+<p class="section-desc">Sistemimizde yapay zekâ araçları, mobil uygulamalar, web çözümleri, dijital rehberler ve kullanıcıya özel çalışma alanları bulunur. Ziyaretçiler bu alanların tanıtımını ve açıklamalarını üye olmadan inceleyebilir. Ancak sistem özelliklerini kullanmak için ücretsiz üyelik oluşturup giriş yapmanız gerekir. Premium özellikler ise ayrıca Premium üyelik kapsamına alınacaktır.</p>
+<a class="btn" href="#uyelik">Ücretsiz Üye Ol / Giriş Yap</a>
+<p class="access-small">Üye olmadan özellikler çalıştırılamaz; yalnızca bilgilendirme içerikleri görüntülenir.</p>
+</section>
+
 <section class="about" id="hakkimizda">
 <h2 class="section-title">Hakkımızda</h2>
 <p class="section-desc">TeknoMB Soft; yazılım, yapay zekâ ve dijital ürün geliştirme alanlarına odaklanan bağımsız bir teknoloji girişimidir. Fikirleri anlaşılır, erişilebilir ve günlük hayatta işe yarayan dijital çözümlere dönüştürmek için çalışıyoruz.</p>
@@ -123,7 +132,7 @@ section{padding:60px 6%}
 <h2 class="section-title">Projelerimiz</h2>
 <p class="section-desc">Yayında olan çalışmamızı inceleyebilir, geliştirme gündemimizdeki ürün fikirlerini takip edebilirsiniz. Planlanan projeler tamamlanmadan kullanıma açık ürün olarak sunulmaz.</p>
 <div class="cards">
-<a class="card" href="/diyanet-atama.html" style="display:block;color:inherit;text-decoration:none"><div class="symbol">▤</div><h3>Diyanet Atama Rehberi</h3><p>Diyanet personel alımları, sınavlar, başvuru şartları, tercih ve atama süreçleri hakkında düzenli içerik sunmayı amaçlayan çevrim içi rehber.</p><span class="tag">YAYINDA · REHBERİ AÇ →</span></a>
+<a class="card" href="/diyanet-atama.html" data-members-only="true" onclick="return requireMember(event)" style="display:block;color:inherit;text-decoration:none"><div class="symbol">▤</div><h3>Diyanet Atama Rehberi</h3><p>Diyanet personel alımları, sınavlar, başvuru şartları, tercih ve atama süreçleri hakkında düzenli içerik sunmayı amaçlayan çevrim içi rehber.</p><span class="tag">YAYINDA · REHBERİ AÇ →</span></a>
 <div class="card"><div class="symbol">♫</div><h3>Kur'an-ı Kerim Ses Stüdyosu</h3><p>Kur'an-ı Kerim tilaveti ve meal seslendirmelerine yönelik dijital bir çalışma alanı fikri. İçerik ve teknik geliştirme süreci planlama aşamasındadır.</p><span class="tag">PROJE FİKRİ</span></div>
 <div class="card"><div class="symbol">▣</div><h3>Dijital Kitap ve Okuma Uygulaması</h3><p>Kitapları dijital ortamda düzenlemeyi ve okuma deneyimini kolaylaştırmayı hedefleyen mobil uygulama fikri.</p><span class="tag">PLANLANAN</span></div>
 <div class="card"><div class="symbol">✧</div><h3>Yapay Zekâ Destekli Araçlar</h3><p>Günlük görevleri kolaylaştıran, anlaşılır arayüzlere sahip yapay zekâ destekli araçlar geliştirme hedefi.</p><span class="tag">ARAŞTIRMA VE PLANLAMA</span></div>
@@ -224,6 +233,16 @@ const SUPABASE_KEY = "sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentMode = "register";
+let activeUser = false;
+
+function requireMember(event){
+  if(activeUser) return true;
+  if(event) event.preventDefault();
+  location.hash = "uyelik";
+  message("Bu özelliği kullanmak için önce ücretsiz üye olun veya hesabınıza giriş yapın.");
+  showLogin();
+  return false;
+}
 
 const el = id => document.getElementById(id);
 
@@ -336,6 +355,7 @@ async function login(){
 
 async function showMember(user){
   if(!user) return;
+  activeUser = true;
 
   el("authForm").classList.add("hidden");
   el("memberPanel").style.display = "block";
@@ -355,6 +375,7 @@ async function logout(){
     return;
   }
 
+  activeUser = false;
   el("memberPanel").style.display = "none";
   el("authForm").classList.remove("hidden");
   showLogin();
@@ -379,6 +400,7 @@ async function resetPassword(){
 }
 
 db.auth.onAuthStateChange((event,session)=>{
+  activeUser = !!session?.user;
   if(session?.user){
     showMember(session.user);
   }else{
@@ -389,6 +411,7 @@ db.auth.onAuthStateChange((event,session)=>{
 
 (async function checkSession(){
   const {data,error} = await db.auth.getSession();
+  activeUser = !!data.session?.user;
   if(!error && data.session){
     showMember(data.session.user);
   }
