@@ -349,7 +349,6 @@ async function requestAccountTransfer(){
   if(!activeUser){
     el("recoveryChoiceMessage").textContent = "Önce aktarım yapılacak yeni hesabınıza giriş yapın veya yeni hesap oluşturun. Ardından üye panelinden eski hesabınızı doğrulayabilirsiniz.";
     showLogin();
-    el("authForm").scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
   const email = el("oldAccountEmail")?.value.trim().toLowerCase();
