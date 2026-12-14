@@ -63,6 +63,22 @@ footer strong{color:#45c2f6}
 #memberPanel{display:none}
 .member-info{background:#091426;padding:18px;border-radius:10px;line-height:1.9;overflow-wrap:anywhere}
 .hidden{display:none!important}
+.auth-section.modal-open{
+ position:fixed;inset:0;z-index:1000;display:block;overflow-y:auto;
+ min-height:100vh;padding:34px 18px 50px;
+ background:rgba(3,10,22,.94);backdrop-filter:blur(12px);
+}
+.auth-section.modal-open>.section-title,
+.auth-section.modal-open>.section-desc{max-width:720px;margin-left:auto;margin-right:auto}
+.auth-section.modal-open .auth-card{max-width:520px;margin:18px auto;text-align:left}
+.auth-section.modal-open .auth-card h2{text-align:center}
+.auth-modal-close{
+ position:fixed;top:14px;right:16px;z-index:1002;width:44px;height:44px;
+ border:1px solid #4a91bd;border-radius:50%;background:#11223b;color:#fff;
+ font-size:25px;cursor:pointer
+}
+body.auth-modal-active{overflow:hidden}
+
 @media(max-width:700px){
 header{padding:15px 5%;flex-direction:column;gap:16px}
 nav{gap:13px;justify-content:center;font-size:12px}
@@ -86,7 +102,7 @@ section{padding:60px 6%}
 <a href="#projeler">Projeler</a>
 <a href="#iletisim">İletişim</a>
 <a href="#premium">Premium Üyelik</a>
-<a class="nav-button" href="#uyelik">Üye Girişi</a>
+<a class="nav-button" href="#uye-giris" onclick="openMemberLogin(event)">Üye Girişi</a>
 <a class="nav-button" href="/admin.html">Yönetici</a>
 </nav>
 </header>
@@ -103,7 +119,7 @@ section{padding:60px 6%}
 <section class="access-note" id="erisim-bilgisi">
 <h2 class="section-title">TeknoMB Soft Üyelik Sistemi</h2>
 <p class="section-desc">Sistemimizde yapay zekâ araçları, mobil uygulamalar, web çözümleri, dijital rehberler ve kullanıcıya özel çalışma alanları bulunur. Ziyaretçiler bu alanların tanıtımını ve açıklamalarını üye olmadan inceleyebilir. Ancak sistem özelliklerini kullanmak için ücretsiz üyelik oluşturup giriş yapmanız gerekir. Premium özellikler ise ayrıca Premium üyelik kapsamına alınacaktır.</p>
-<a class="btn" href="#uyelik">Ücretsiz Üye Ol / Giriş Yap</a>
+<a class="btn" href="#uye-giris" onclick="openMemberLogin(event)">Ücretsiz Üye Ol / Giriş Yap</a>
 <p class="access-small">Üye olmadan özellikler çalıştırılamaz; yalnızca bilgilendirme içerikleri görüntülenir.</p>
 </section>
 
@@ -150,7 +166,7 @@ section{padding:60px 6%}
 </div>
 </section>
 
-<section class="auth-section" id="uyelik">
+<section class="auth-section" id="uyelik" aria-hidden="true"><button class="auth-modal-close" type="button" aria-label="Kapat" onclick="closeMemberLogin()">×</button>
 <h2 class="section-title">Üyelik ve Hesap İşlemleri</h2>
 <p class="section-desc">TeknoMB Soft hesabınızı oluşturabilir, daha önce kayıt olduysanız e-posta adresinizle giriş yapabilirsiniz. Kayıt sırasında e-posta doğrulaması istenebilir. Şifre sıfırlama bağlantısı kayıtlı e-posta adresinize gönderilir.</p>
 
@@ -274,6 +290,29 @@ function requireMember(event){
 
 const el = id => document.getElementById(id);
 
+function openMemberLogin(event){
+  if(event) event.preventDefault();
+  const section=el("uyelik");
+  section.classList.add("modal-open");
+  section.setAttribute("aria-hidden","false");
+  document.body.classList.add("auth-modal-active");
+  if(activeUser){
+    section.querySelector(".section-title").textContent="Üye Alanı";
+  }else{
+    section.querySelector(".section-title").textContent="Üyelik ve Hesap İşlemleri";
+    showLogin();
+  }
+  history.replaceState(null,"",location.pathname+location.search);
+}
+
+function closeMemberLogin(){
+  const section=el("uyelik");
+  section.classList.remove("modal-open");
+  section.setAttribute("aria-hidden","true");
+  document.body.classList.remove("auth-modal-active");
+  section.querySelector(".section-title").textContent="Üyelik ve Hesap İşlemleri";
+}
+
 function message(text){
   el("authMessage").textContent = text;
 }
@@ -286,7 +325,6 @@ function chooseExistingAccount(){
   showLogin();
   el("recoveryChoiceMessage").textContent = "Eski hesabınızın e-posta adresi ve şifresiyle giriş yapın. Hesabınız silinmediyse aynı hesap ve kullanıcı kimliğiyle devam edersiniz.";
   el("email").focus();
-  el("authForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
 async function invokeMemberTransfer(payload){
@@ -462,8 +500,14 @@ async function showMember(user){
   if(!user) return;
   activeUser = true;
 
+  el("accountRecoveryChoices").classList.add("hidden");
   el("authForm").classList.add("hidden");
   el("memberPanel").style.display = "block";
+  el("memberPanel").classList.remove("hidden");
+  el("uyelik").classList.add("modal-open");
+  el("uyelik").setAttribute("aria-hidden","false");
+  document.body.classList.add("auth-modal-active");
+  el("uyelik").querySelector(".section-title").textContent="Üye Ana Sayfası";
 
   el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
   el("memberEmail").textContent = user.email || "-";
@@ -482,10 +526,12 @@ async function logout(){
 
   activeUser = false;
   el("memberPanel").style.display = "none";
+  el("memberPanel").classList.add("hidden");
+  el("accountRecoveryChoices").classList.remove("hidden");
   el("authForm").classList.remove("hidden");
   showLogin();
+  closeMemberLogin();
   message("Güvenli çıkış yapıldı.");
-  location.hash = "uyelik";
 }
 
 async function resetPassword(){
@@ -513,6 +559,8 @@ db.auth.onAuthStateChange((event,session)=>{
     }
   }else{
     el("memberPanel").style.display = "none";
+    el("memberPanel").classList.add("hidden");
+    el("accountRecoveryChoices").classList.remove("hidden");
     el("authForm").classList.remove("hidden");
   }
 });
