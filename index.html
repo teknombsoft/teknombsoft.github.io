@@ -18,6 +18,32 @@ header{min-height:76px;padding:15px 7%;display:flex;align-items:center;justify-c
 .symbol{height:42px;width:42px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#37c8ff,#1163a7);display:grid;place-items:center;font-size:24px}
 .logo span:last-child{color:#42c5ff}
 nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:#d9e7f5;align-items:center}
+nav a.home-tab{background:#173b5b;border:1px solid #3289b8;padding:9px 12px;border-radius:7px}
+.content-modal:not(.modal-open){display:none}
+.content-modal.modal-open{position:fixed;inset:0;z-index:1000;display:block;overflow-y:auto;min-height:100vh;padding:82px 7% 55px;background:rgba(3,10,22,.97);backdrop-filter:blur(12px)}
+.modal-home-actions{position:fixed;top:12px;left:12px;z-index:1003;display:flex;gap:8px;flex-wrap:wrap}
+.modal-home-actions button{border:1px solid #4a91bd;border-radius:8px;background:#112d49;color:#fff;padding:10px 13px;font-weight:bold;cursor:pointer}
+.modal-close-button{position:fixed;top:12px;right:12px;z-index:1004;width:42px;height:42px;border:1px solid #4a91bd;border-radius:50%;background:#11223b;color:#fff;font-size:24px;cursor:pointer}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto 30px}
+.hero-actions .btn{margin:0}
+.home-dashboard{max-width:1050px;margin:35px auto 0;display:grid;grid-template-columns:1fr 1.4fr;gap:18px;text-align:left}
+.home-member-box,.site-map-box{background:#10243d;border:1px solid #2c5274;border-radius:16px;padding:22px}
+.home-member-box h2,.site-map-box h2{margin:0 0 14px;color:#58caff;font-size:20px}
+.home-member-box p{color:#b9c9db;line-height:1.7;font-size:14px}
+.site-map-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.site-map-links button{padding:12px;text-align:left;border-radius:9px;border:1px solid #315777;background:#0b1a2e;color:#e7f4ff;cursor:pointer}
+.site-map-links button:hover{border-color:#43c7ff;background:#143657}
+.animated-showcase{max-width:900px;margin:34px auto 0;padding:20px;border:1px solid #28618a;border-radius:18px;background:linear-gradient(120deg,#0c1e35,#143e62,#0c1e35);background-size:200% 200%;animation:glowShift 8s ease infinite;overflow:hidden}
+.animated-orbit{height:125px;position:relative;display:flex;align-items:center;justify-content:center;gap:18px}
+.orbit-node{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;background:#153c5c;border:1px solid #49caff;color:#7cdbff;font-size:26px;box-shadow:0 0 22px #29b8f255;animation:floatNode 3s ease-in-out infinite}
+.orbit-node:nth-child(2){animation-delay:.35s}.orbit-node:nth-child(3){animation-delay:.7s}.orbit-node:nth-child(4){animation-delay:1.05s}
+.orbit-line{height:2px;width:35px;background:linear-gradient(90deg,transparent,#53d2ff,transparent);animation:pulseLine 1.8s ease-in-out infinite}
+.animated-showcase p{margin:6px 0 0;color:#d1e8fa;font-size:14px}
+@keyframes floatNode{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulseLine{0%,100%{opacity:.35;transform:scaleX(.65)}50%{opacity:1;transform:scaleX(1.15)}}
+@keyframes glowShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body.auth-modal-active{overflow:hidden}
+@media(max-width:700px){.home-dashboard{grid-template-columns:1fr}.content-modal.modal-open{padding:78px 5% 40px}.site-map-links{grid-template-columns:1fr 1fr}.modal-home-actions button{font-size:12px;padding:9px}.animated-orbit{gap:8px}.orbit-node{width:52px;height:52px}.orbit-line{width:15px}}
 nav a:hover{color:var(--blue)}
 nav .nav-button{background:#138cc9;padding:10px 14px;border-radius:7px;color:white}
 .hero{text-align:center;padding:105px 20px 90px;background:radial-gradient(ellipse at 50% 10%,#174b76 0%,#102743 40%,#091426 80%)}
@@ -97,13 +123,13 @@ section{padding:60px 6%}
 <span>TEKNOMB <span>SOFT</span></span>
 </a>
 <nav>
-<a href="#anasayfa">Ana Sayfa</a>
-<a href="#hakkimizda">Hakkımızda</a>
-<a href="#hizmetler">Çözümler</a>
-<a href="#projeler">Projeler</a>
-<a href="#iletisim">İletişim</a>
-<a href="#premium">Premium Üyelik</a>
-<a class="nav-button" href="#uye-giris" onclick="openMemberLogin(event)">Üye Girişi</a>
+<a class="home-tab" href="#anasayfa" onclick="goHome(event)">Ana Sayfa</a>
+<a href="#hakkimizda" onclick="openSectionModal('hakkimizda',event)">Hakkımızda</a>
+<a href="#hizmetler" onclick="openSectionModal('hizmetler',event)">Çözümler</a>
+<a href="#projeler" onclick="openSectionModal('projeler',event)">Projeler</a>
+<a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
+<a href="#premium" onclick="openSectionModal('premium',event)">Premium Üyelik</a>
+<a class="nav-button" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
 <a class="nav-button" href="/admin.html">Yönetici</a>
 </nav>
 </header>
@@ -113,18 +139,23 @@ section{padding:60px 6%}
 <div class="tag">YAZILIM • TEKNOLOJİ • İNOVASYON</div>
 <h1>Geleceği <span>Kodluyoruz.</span></h1>
 <p>Yapay zekâ, mobil uygulamalar ve web teknolojileriyle dijital dünyanın ihtiyaçlarına yenilikçi çözümler geliştiriyoruz.</p>
-<a class="btn" href="#hizmetler">Çözümlerimizi Keşfedin</a>
-<a class="btn secondary" href="#iletisim">Bize Ulaşın</a>
+<div class="home-dashboard">
+ <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openMemberRegister()">Üye Ol</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
+ <div class="site-map-box"><h2>Site Şeması</h2><div class="site-map-links">
+ <button onclick="openSectionModal('hakkimizda')">Hakkımızda</button><button onclick="openSectionModal('hizmetler')">Çözümler</button><button onclick="openSectionModal('projeler')">Projeler</button><button onclick="openSectionModal('premium')">Premium Üyelik</button><button onclick="openSectionModal('iletisim')">İletişim</button><button onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
+ </div></div>
+</div>
+<div class="animated-showcase" aria-label="TeknoMB Soft teknoloji tanıtım animasyonu"><div class="animated-orbit"><div class="orbit-node">AI</div><div class="orbit-line"></div><div class="orbit-node">⌘</div><div class="orbit-line"></div><div class="orbit-node">▣</div><div class="orbit-line"></div><div class="orbit-node">✦</div></div><p>Yapay Zekâ · Yazılım · Mobil Teknoloji · Dijital Çözümler</p></div>
 </div>
 
-<section class="access-note" id="erisim-bilgisi">
+<section class="access-note content-modal" id="erisim-bilgisi">
 <h2 class="section-title">TeknoMB Soft Üyelik Sistemi</h2>
 <p class="section-desc">Sistemimizde yapay zekâ araçları, mobil uygulamalar, web çözümleri, dijital rehberler ve kullanıcıya özel çalışma alanları bulunur. Ziyaretçiler bu alanların tanıtımını ve açıklamalarını üye olmadan inceleyebilir. Ancak sistem özelliklerini kullanmak için ücretsiz üyelik oluşturup giriş yapmanız gerekir. Premium özellikler ise ayrıca Premium üyelik kapsamına alınacaktır.</p>
 <a class="btn" href="#uye-giris" onclick="openMemberLogin(event)">Ücretsiz Üye Ol / Giriş Yap</a>
 <p class="access-small">Üye olmadan özellikler çalıştırılamaz; yalnızca bilgilendirme içerikleri görüntülenir.</p>
 </section>
 
-<section class="about" id="hakkimizda">
+<section class="about content-modal" id="hakkimizda">
 <h2 class="section-title">Hakkımızda</h2>
 <p class="section-desc">TeknoMB Soft; yazılım, yapay zekâ ve dijital ürün geliştirme alanlarına odaklanan bağımsız bir teknoloji girişimidir. Fikirleri anlaşılır, erişilebilir ve günlük hayatta işe yarayan dijital çözümlere dönüştürmek için çalışıyoruz.</p>
 <div class="cards">
@@ -134,7 +165,7 @@ section{padding:60px 6%}
 </div>
 </section>
 
-<section id="hizmetler">
+<section class="content-modal" id="hizmetler">
 <h2 class="section-title">Çözümler ve Çalışma Alanlarımız</h2>
 <p class="section-desc">TeknoMB Soft'un odaklandığı alanlar; fikir aşamasından tasarım ve geliştirmeye, testten yayıma hazırlığa uzanan bir çalışma yaklaşımıyla ele alınır.</p>
 <div class="cards">
@@ -145,7 +176,7 @@ section{padding:60px 6%}
 </div>
 </section>
 
-<section class="about" id="projeler">
+<section class="about content-modal" id="projeler">
 <h2 class="section-title">Projelerimiz</h2>
 <p class="section-desc">Yayında olan çalışmamızı inceleyebilir, geliştirme gündemimizdeki ürün fikirlerini takip edebilirsiniz. Planlanan projeler tamamlanmadan kullanıma açık ürün olarak sunulmaz.</p>
 <div class="cards">
@@ -156,7 +187,7 @@ section{padding:60px 6%}
 </div>
 </section>
 
-<section>
+<section class="content-modal" id="calisma-sureci">
 <h2 class="section-title">Nasıl Çalışıyoruz?</h2>
 <p class="section-desc">Her projede anlaşılır hedefler, kontrollü geliştirme ve kullanıcı deneyimi önceliğiyle ilerliyoruz.</p>
 <div class="cards">
@@ -225,7 +256,7 @@ section{padding:60px 6%}
 </div>
 </section>
 
-<section class="premium-section" id="premium">
+<section class="premium-section content-modal" id="premium">
 <h2 class="section-title">TeknoMB Soft Premium</h2>
 <p class="section-desc">Daha kapsamlı dijital deneyimler için Premium Üyelik alanımız. Üyelik kapsamı ve avantajları netleştirildiğinde bu bölümden duyurulacaktır.</p>
 <div class="card premium-card">
@@ -237,11 +268,11 @@ section{padding:60px 6%}
 <li>Üyelik koşulları ve fiyatlandırma açıkça paylaşılacak</li>
 <li>Güvenli üyelik ve ödeme altyapısı hazır olduğunda açılacak</li>
 </ul>
-<a class="btn" href="#iletisim">Bilgi Almak İçin İletişime Geçin</a>
+<a class="btn" href="#iletisim" onclick="openSectionModal('iletisim',event)">Bilgi Almak İçin İletişime Geçin</a>
 </div>
 </section>
 
-<section class="contact" id="iletisim">
+<section class="contact content-modal" id="iletisim">
 <h2 class="section-title">İletişime Geçin</h2>
 <p class="section-desc">Proje önerileri, geri bildirimler, teknik konular ve iş birliği talepleriniz için bize e-posta gönderebilirsiniz. Mesajınızda konuyu ve varsa ilgili proje bağlantısını belirtmeniz, talebinizi daha iyi değerlendirmemize yardımcı olur.</p>
 <a class="btn" href="mailto:teknombsoft@gmail.com?subject=TeknoMB%20Soft%20%C4%B0leti%C5%9Fim">E-posta Gönder</a>
@@ -283,14 +314,44 @@ let activeUser = false;
 function requireMember(event){
   if(activeUser) return true;
   if(event) event.preventDefault();
-  location.hash = "uyelik";
+  openMemberLogin();
   message("Bu özelliği kullanmak için önce ücretsiz üye olun veya hesabınıza giriş yapın.");
-  showLogin();
   return false;
 }
 
 const el = id => document.getElementById(id);
 
+function goHome(event){
+  if(event) event.preventDefault();
+  document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
+    s.classList.remove("modal-open");
+    s.setAttribute("aria-hidden","true");
+  });
+  document.body.classList.remove("auth-modal-active");
+  history.replaceState(null,"",location.pathname+location.search);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openSectionModal(id,event){
+  if(event) event.preventDefault();
+  const section=el(id);
+  if(!section) return;
+  document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
+    s.classList.remove("modal-open");
+    s.setAttribute("aria-hidden","true");
+  });
+  section.classList.add("modal-open");
+  section.setAttribute("aria-hidden","false");
+  document.body.classList.add("auth-modal-active");
+  history.replaceState(null,"",location.pathname+location.search);
+}
+function openMemberRegister(){
+  openSectionModal("uyelik");
+  el("uyelik").querySelector(".section-title").textContent="Ücretsiz Üyelik";
+  el("accountRecoveryChoices").classList.add("hidden");
+  el("memberPanel").classList.add("hidden");
+  el("authForm").classList.remove("hidden");
+  showRegister();
+}
 function openMemberLogin(event){
   if(event) event.preventDefault();
   const section=el("uyelik");
@@ -306,13 +367,7 @@ function openMemberLogin(event){
   history.replaceState(null,"",location.pathname+location.search);
 }
 
-function closeMemberLogin(){
-  const section=el("uyelik");
-  section.classList.remove("modal-open");
-  section.setAttribute("aria-hidden","true");
-  document.body.classList.remove("auth-modal-active");
-  section.querySelector(".section-title").textContent="Üyelik ve Hesap İşlemleri";
-}
+function closeMemberLogin(){ goHome(); }
 
 function message(text){
   el("authMessage").textContent = text;
