@@ -289,6 +289,23 @@ function chooseExistingAccount(){
   el("authForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
 
+async function invokeMemberTransfer(payload){
+  const {data,error} = await db.functions.invoke("member-account-transfer",{body:payload});
+  if(error){
+    let detail = "";
+    try{
+      const response = error.context;
+      if(response && typeof response.clone === "function"){
+        const body = await response.clone().json();
+        detail = body?.error || body?.message || "";
+      }
+    }catch(_){}
+    throw new Error(detail || error.message || "Aktarım sunucusuna ulaşılamadı.");
+  }
+  if(data?.error) throw new Error(data.error);
+  return data;
+}
+
 async function requestAccountTransfer(){
   if(!activeUser){
     el("recoveryChoiceMessage").textContent = "Önce aktarım yapılacak yeni hesabınıza giriş yapın veya yeni hesap oluşturun. Ardından üye panelinden eski hesabınızı doğrulayabilirsiniz.";
@@ -306,11 +323,7 @@ async function requestAccountTransfer(){
   if(button){button.disabled=true;button.textContent="Doğrulama hazırlanıyor...";}
   el("memberMessage").textContent = "Eski hesap kontrol ediliyor...";
   try{
-    const {data,error} = await db.functions.invoke("member-account-transfer",{
-      body:{action:"start",old_email:email}
-    });
-    if(error) throw error;
-    if(data?.error) throw new Error(data.error);
+    const data = await invokeMemberTransfer({action:"start",old_email:email});
     localStorage.setItem("teknomb_transfer_pending","1");
     const {error:otpError} = await db.auth.signInWithOtp({
       email,
@@ -336,13 +349,7 @@ async function completeMemberTransfer(silent){
   if(!activeUser || transferCompletionRunning) return;
   transferCompletionRunning = true;
   try{
-    const {data,error} = await db.functions.invoke("member-account-transfer",{
-      body:{action:"complete"}
-    });
-    if(error || data?.error){
-      if(!silent) el("memberMessage").textContent = "Aktarım doğrulanamadı. Eski hesabınızın e-posta bağlantısını açtığınızdan ve bu oturumun eski hesaba ait olduğundan emin olun.";
-      return;
-    }
+    const data = await invokeMemberTransfer({action:"complete"});
     localStorage.removeItem("teknomb_transfer_pending");
     el("memberMessage").textContent = data?.message || "Üyelik geçmişiniz yeni hesabınıza bağlandı. Şimdi güvenli çıkış yapıp yeni hesabınızla giriş yapabilirsiniz.";
   }catch(error){
