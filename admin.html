@@ -84,6 +84,14 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 <p id="adminMsg" class="msg" role="status"></p>
 </div>
 
+<div class="card" id="deletedMembersSection">
+<h2>Silinen Üyeler</h2>
+<p class="muted">Silinen hesapların kayıtları yalnızca ana yöneticiye gösterilir. Üyeyle iletişim kurup hesabın kendisine ait olduğunu doğruladıktan sonra yeniden davet gönderebilirsin. Üye, e-posta davetindeki bağlantıyla hesabını yeniden açar ve yeni şifre belirler.</p>
+<div class="table-wrap"><table><thead><tr><th>Üye</th><th>E-posta</th><th>Telefon</th><th>Silinme tarihi</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="deletedMembers"><tr><td colspan="6">Kayıtlar yükleniyor...</td></tr></tbody></table></div>
+<p id="deletedMembersMsg" class="msg" role="status"></p>
+<button id="refreshDeletedBtn" type="button" class="secondary">Silinen üyeleri yenile</button>
+</div>
+
 <div class="card" id="diyanetCms">
 <h2>Diyanet Atama Rehberi · İlan Yönetimi</h2>
 <p class="muted">Buradan yeni ilan ekleyebilir, taslak olarak kaydedebilir, yayımlayabilir, arşivleyebilir veya silebilirsin. Yalnızca ana yönetici yetkilidir.</p>
@@ -122,7 +130,7 @@ function message(id,text){$(id).textContent=text}
 function isAdmin(user){return !!user&&String(user.email||"").toLowerCase()==="teknombsoft@gmail.com"&&!!user.email_confirmed_at}
 async function enter(user){
  if(!isAdmin(user)){await db.auth.signOut();message("loginMsg","Bu hesap ana yönetici olarak yetkilendirilmemiş veya e-posta doğrulanmamış.");return}
- currentAdminId=user.id;$("login").style.display="none";$("dashboard").style.display="block";await loadMembers();clearAnnouncementForm();await loadAnnouncements()
+ currentAdminId=user.id; $("login").style.display="none"; $("dashboard").style.display="block"; await loadMembers(); await loadDeletedMembers(); clearAnnouncementForm(); await loadAnnouncements()
 }
 async function login(){
  const btn=$("loginBtn");btn.disabled=true;message("loginMsg","Giriş yapılıyor...");
@@ -154,6 +162,64 @@ async function loadMembers(){
  $("inactive").textContent=members.filter(x=>x.membership_status!=="active").length;
  render();renderCharts()
 }
+
+async function loadDeletedMembers(){
+ const body=$("deletedMembers");body.replaceChildren();
+ $("deletedMembersMsg").textContent="Silinen üye kayıtları yükleniyor...";
+ const {data,error}=await db.rpc("get_admin_deleted_members");
+ if(error){
+  const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Silinen üye kayıtları alınamadı: "+error.message;tr.append(td);body.append(tr);
+  $("deletedMembersMsg").textContent="";return;
+ }
+ const rows=data||[];
+ if(!rows.length){
+  const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Henüz silinen üye kaydı bulunmuyor.";tr.append(td);body.append(tr);
+  $("deletedMembersMsg").textContent="";return;
+ }
+ rows.forEach(m=>{
+  const tr=document.createElement("tr");
+  const name=document.createElement("td");name.textContent=(m.display_name||"İsimsiz üye")+" · "+String(m.user_id).slice(0,8);
+  const email=document.createElement("td");email.textContent=m.email||"Eski kayıt: e-posta yok";
+  const phone=document.createElement("td");phone.textContent=m.phone||"—";
+  const deleted=document.createElement("td");deleted.textContent=m.deleted_at?new Date(m.deleted_at).toLocaleString("tr-TR"):"—";
+  const status=document.createElement("td");
+  const action=document.createElement("td");
+  if(m.reactivated_at){
+   status.textContent="Yeniden etkinleştirildi · "+new Date(m.reactivated_at).toLocaleString("tr-TR");
+   action.textContent="İşlem tamamlandı";
+  }else{
+   status.textContent="Silinmiş";
+   const btn=document.createElement("button");
+   btn.textContent="Yeniden etkinleştir";
+   btn.disabled=!m.email;
+   btn.title=m.email?"Üyeye davet bağlantısı gönderir.":"Bu eski kayıtta e-posta adresi bulunmuyor.";
+   btn.addEventListener("click",()=>reactivateDeletedMember(m,btn));
+   action.append(btn);
+  }
+  tr.append(name,email,phone,deleted,status,action);body.append(tr);
+ });
+ $("deletedMembersMsg").textContent=rows.some(x=>!x.email&&!x.reactivated_at)
+  ?"Not: Önceki dönemden kalan bazı silinmiş kayıtlarda e-posta adresi tutulmadığı için bu hesaplar panelden yeniden davet edilemez.": "";
+}
+async function reactivateDeletedMember(member,button){
+ const who=member.display_name||member.email||String(member.user_id).slice(0,8);
+ const ok=confirm(who+" hesabını yeniden etkinleştirmek için üyeyle iletişime geçtiğinizi ve e-posta adresinin kendisine ait olduğunu doğruladığınızı onaylıyor musunuz?\n\nOnaylanırsa bu adrese yeni hesap daveti gönderilir.");
+ if(!ok)return;
+ button.disabled=true;button.textContent="İşleniyor...";
+ $("deletedMembersMsg").textContent="Davet hazırlanıyor...";
+ try{
+  const {data,error}=await db.functions.invoke("reactivate-deleted-member",{body:{user_id:member.user_id}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  $("deletedMembersMsg").textContent=data?.message||"Davet e-postası gönderildi.";
+  await loadDeletedMembers();
+  await loadMembers();
+ }catch(e){
+  $("deletedMembersMsg").textContent="Yeniden etkinleştirilemedi: "+e.message;
+  button.disabled=false;button.textContent="Yeniden etkinleştir";
+ }
+}
+
 function renderCharts(){
  if(typeof Chart==="undefined")return;
  const colors={blue:"#29b8f2",cyan:"#58caff",green:"#36c98f",orange:"#f3ad55",red:"#ed6b78",purple:"#a78bfa",muted:"#9fb2c8"};
@@ -304,7 +370,8 @@ async function saveNewAdminPassword(){
  }catch(e){message("recoveryMsg","Şifre güncellenemedi: "+e.message)}
  finally{btn.disabled=false}
 }
-$("refreshStatsBtn").addEventListener("click",loadMembers);
+$("refreshStatsBtn").addEventListener("click",async()=>{await loadMembers();await loadDeletedMembers()});
+$("refreshDeletedBtn").addEventListener("click",loadDeletedMembers);
 $("loginBtn").addEventListener("click",login);
 $("forgotBtn").addEventListener("click",requestAdminPasswordReset);
 $("savePasswordBtn").addEventListener("click",saveNewAdminPassword);
