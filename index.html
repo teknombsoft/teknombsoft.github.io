@@ -321,6 +321,35 @@ function requireMember(event){
 
 const el = id => document.getElementById(id);
 
+// Her içerik penceresine aynı sekmede ana sayfaya dönüş kontrolleri ekle.
+document.querySelectorAll("section.content-modal, section.auth-section").forEach(section=>{
+  if(!section.querySelector(".modal-home-actions")){
+    const actions=document.createElement("div");
+    actions.className="modal-home-actions";
+    actions.innerHTML='<button type="button" onclick="goHome()">Ana Sayfa</button><button type="button" onclick="goHome()">Ana Sayfaya Dön</button>';
+    section.prepend(actions);
+  }
+  if(!section.querySelector(".modal-close-button") && !section.classList.contains("auth-section")){
+    const close=document.createElement("button");
+    close.type="button";
+    close.className="modal-close-button";
+    close.setAttribute("aria-label","Kapat");
+    close.textContent="×";
+    close.onclick=goHome;
+    section.append(close);
+  }
+});
+document.addEventListener("click",event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link) return;
+  const id=link.getAttribute("href").slice(1);
+  const target=el(id);
+  if(id==="anasayfa"){goHome(event);return;}
+  if(target && target.classList.contains("content-modal")){
+    openSectionModal(id,event);
+  }
+});
+
 function goHome(event){
   if(event) event.preventDefault();
   document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
