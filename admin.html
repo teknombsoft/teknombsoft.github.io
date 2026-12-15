@@ -161,11 +161,11 @@ async function loadMembers(){
  const {data,error}=await db.from("member_profiles").select("id,display_name,phone,membership_tier,membership_status,created_at").order("created_at",{ascending:false});
  if(error){$("members").innerHTML="<tr><td colspan='5'>Üye listesi alınamadı.</td></tr>";message("adminMsg","Veri erişimi reddedildi: "+error.message);return}
  members=data||[];
- const analyticsResult=await db.rpc("get_admin_site_stats");
+ const analyticsResult=await db.functions.invoke("admin-data",{body:{action:"stats"}});
  if(analyticsResult.error){
   message("adminMsg","İstatistikler alınamadı: "+analyticsResult.error.message);
  }else{
-  const stats=Array.isArray(analyticsResult.data)?analyticsResult.data[0]:(analyticsResult.data||{});
+  const payload=analyticsResult.data||{};const stats=Array.isArray(payload.data)?(payload.data[0]||{}):(payload.data||{});
   $("visitors").textContent=Number(stats.total_visits||0).toLocaleString("tr-TR");
   $("visitsToday").textContent=Number(stats.visits_today||0).toLocaleString("tr-TR");
   $("total").textContent=Number(stats.total_members||0).toLocaleString("tr-TR");
@@ -183,7 +183,7 @@ async function loadMembers(){
 async function loadDeletedMembers(){
  const body=$("deletedMembers");body.replaceChildren();
  $("deletedMembersMsg").textContent="Silinen üye kayıtları yükleniyor...";
- const {data,error}=await db.rpc("get_admin_deleted_members");
+ const result=await db.functions.invoke("admin-data",{body:{action:"deleted-members"}});const data=result.data?.data;const error=result.error;
  if(error){
   const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=7;td.textContent="Silinen üye kayıtları alınamadı: "+error.message;tr.append(td);body.append(tr);
   $("deletedMembersMsg").textContent="";return;
@@ -222,7 +222,7 @@ async function loadDeletedMembers(){
 async function loadMemberTransfers(){
  const body=$("memberTransferRows");body.replaceChildren();
  $("memberTransferMsg").textContent="Aktarım kayıtları yükleniyor...";
- const {data,error}=await db.rpc("get_admin_member_transfer_requests");
+ const result=await db.functions.invoke("admin-data",{body:{action:"member-transfers"}});const data=result.data?.data;const error=result.error;
  if(error){
   const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="Aktarım kayıtları alınamadı: "+error.message;tr.append(td);body.append(tr);
   $("memberTransferMsg").textContent="";return;
