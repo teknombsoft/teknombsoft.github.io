@@ -13,7 +13,10 @@
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
-header{min-height:76px;padding:15px 7%;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#0c1a30;position:sticky;top:0;z-index:10;border-bottom:1px solid #203652}
+header{min-height:76px;padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(8,23,41,.97);position:sticky;top:0;z-index:100;border-bottom:1px solid #2b5272;backdrop-filter:blur(18px);box-shadow:0 8px 28px #0003}
+.site-header{flex-wrap:wrap}.site-header .logo{flex:0 0 auto}.header-clock{display:flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid #2c6689;border-radius:14px;background:linear-gradient(135deg,#102d49,#0b1d32);box-shadow:inset 0 1px #b3edff18}.header-clock svg{width:54px;height:54px;flex:0 0 54px;filter:drop-shadow(0 0 9px #29b8f244)}.header-clock-text{display:flex;flex-direction:column;gap:3px;min-width:104px}.header-clock-text strong{font-size:19px;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#f2fbff}.header-clock-text small{font-size:10px;color:#b7d0e4;text-transform:capitalize;white-space:nowrap}.header-clock-text span{font-size:9px;color:#73dfb7;letter-spacing:.6px}.header-clock-text i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#65e5b0;margin-right:4px;box-shadow:0 0 8px #65e5b0}
+.site-header nav{flex:1;justify-content:flex-end;gap:9px}.site-header nav a{white-space:nowrap}.site-header nav .nav-button{padding:10px 12px;border-radius:9px;box-shadow:0 5px 15px #0002}
+.site-header nav #headerMemberLink{background:linear-gradient(100deg,#138cc9,#37bff3)}.site-header nav a[href="/admin.html"]{background:#183b5b;border:1px solid #4a91bd}
 .logo{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:1px}
 .symbol{height:42px;width:42px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#37c8ff,#1163a7);display:grid;place-items:center;font-size:24px}
 .logo span:last-child{color:#42c5ff}
@@ -149,7 +152,7 @@ body.auth-modal-active{overflow:hidden}
 body.auth-modal-active{overflow:hidden}
 
 @media(max-width:700px){
-header{padding:15px 5%;flex-direction:column;gap:16px}
+.site-header{padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:9px;position:sticky;top:0}.site-header .logo{font-size:16px}.site-header .logo .symbol{width:36px;height:36px}.header-clock{grid-column:2;grid-row:1;padding:4px 7px;gap:6px}.header-clock svg{width:43px;height:43px;flex-basis:43px}.header-clock-text{min-width:83px}.header-clock-text strong{font-size:15px}.header-clock-text small{font-size:9px;max-width:100px;overflow:hidden;text-overflow:ellipsis}.site-header nav{grid-column:1/-1;grid-row:2;flex:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:2px 0 5px;scrollbar-width:thin}.site-header nav a{font-size:11px;padding:8px 10px!important}
 nav{gap:13px;justify-content:center;font-size:12px}
 .hero{padding:80px 18px}
 section{padding:60px 6%}
@@ -159,11 +162,22 @@ section{padding:60px 6%}
 </head>
 <body>
 
-<header>
-<a class="logo" href="#anasayfa">
+<header class="site-header">
+<a class="logo" href="#anasayfa" onclick="goHome(event)">
 <span class="symbol">T</span>
 <span>TEKNOMB <span>SOFT</span></span>
 </a>
+<div class="header-clock" aria-label="Canlı saat">
+<svg viewBox="0 0 100 100" role="img" aria-label="Analog saat">
+<circle cx="50" cy="50" r="46" fill="#0a1c30" stroke="#55cfff" stroke-width="2"/>
+<g id="headerClockTicks" stroke="#bcefff" stroke-width="1.5" stroke-linecap="round"></g>
+<path id="headerHourHand" d="M50 50 L50 29" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<path id="headerMinuteHand" d="M50 50 L50 17" stroke="#8cddff" stroke-width="2.5" stroke-linecap="round"/>
+<path id="headerSecondHand" d="M50 54 L50 12" stroke="#ffbd78" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="3" fill="#e8fbff"/>
+</svg>
+<div class="header-clock-text"><strong id="headerClockDigital">00:00:00</strong><small id="headerClockDate">Tarih yükleniyor...</small><span><i></i> Canlı saat</span></div>
+</div>
 <nav>
 <a class="home-tab" href="#anasayfa" onclick="goHome(event)">Ana Sayfa</a>
 <a href="#hakkimizda" onclick="openSectionModal('hakkimizda',event)">Hakkımızda</a>
@@ -828,18 +842,20 @@ async function sendMemberAiMessage(){
 }
 
 function initHomeClock(){
-  const ticks=el("clockTicks");
-  if(ticks&&!ticks.childElementCount){
-    for(let i=0;i<60;i++){
-      const major=i%5===0;
-      const line=document.createElementNS("http://www.w3.org/2000/svg","line");
-      line.setAttribute("x1","200");line.setAttribute("y1",major?"25":"29");
-      line.setAttribute("x2","200");line.setAttribute("y2",major?"44":"38");
-      line.setAttribute("transform","rotate("+i*6+" 200 200)");
-      line.setAttribute("stroke-width",major?"3.2":"1.7");
-      line.setAttribute("opacity",major?"1":"0.78");ticks.append(line);
+  [el("clockTicks"),el("headerClockTicks")].forEach((ticks,index)=>{
+    if(ticks&&!ticks.childElementCount){
+      const center=index===0?200:50, outer=index===0?25:7, inner=index===0?29:11, end=index===0?44:17;
+      for(let i=0;i<60;i++){
+        const major=i%5===0;
+        const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+        line.setAttribute("x1",String(center));line.setAttribute("y1",String(major?outer:inner));
+        line.setAttribute("x2",String(center));line.setAttribute("y2",String(major?end:(index===0?38:14)));
+        line.setAttribute("transform","rotate("+i*6+" "+center+" "+center+")");
+        line.setAttribute("stroke-width",major?"1.8":"0.8");line.setAttribute("opacity",major?"1":"0.75");ticks.append(line);
+      }
     }
-  }
+  });
+  const legacyTicks=el("clockTicks");
   const numbers=el("clockNumbers");
   if(numbers&&!numbers.childElementCount){
     for(let i=1;i<=12;i++){
@@ -854,19 +870,21 @@ function initHomeClock(){
   function setHand(id,angle,backLength,frontLength){
     const hand=el(id),path=hand?.querySelector("path");
     if(!path)return;
+    const isHeader=id.startsWith("header"),center=isHeader?50:200,scale=isHeader?0.25:1;
     const rad=angle*Math.PI/180,s=Math.sin(rad),co=Math.cos(rad);
-    const x1=200-s*backLength,y1=200+co*backLength;
-    const x2=200+s*frontLength,y2=200-co*frontLength;
+    const x1=center-s*backLength*scale,y1=center+co*backLength*scale;
+    const x2=center+s*frontLength*scale,y2=center-co*frontLength*scale;
     path.setAttribute("d","M "+x1.toFixed(2)+" "+y1.toFixed(2)+" L "+x2.toFixed(2)+" "+y2.toFixed(2));
   }
   function update(){
     const now=new Date(),seconds=now.getSeconds()+now.getMilliseconds()/1000;
     const minutes=now.getMinutes()+seconds/60,hours=(now.getHours()%12)+minutes/60;
-    setHand("clockSecondHand",seconds*6,28,128);
-    setHand("clockMinuteHand",minutes*6,18,109);
-    setHand("clockHourHand",hours*30,18,68);
-    el("homeClockDigital").textContent=new Intl.DateTimeFormat("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
-    el("homeClockDate").textContent=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    [["clockSecondHand",28,128],["clockMinuteHand",18,109],["clockHourHand",18,68]].forEach(([id,back,front])=>setHand(id,({clockSecondHand:seconds*6,clockMinuteHand:minutes*6,clockHourHand:hours*30})[id],back,front));
+    [["headerSecondHand",7,32],["headerMinuteHand",4.5,27],["headerHourHand",4.5,17]].forEach(([id,back,front])=>setHand(id,({headerSecondHand:seconds*6,headerMinuteHand:minutes*6,headerHourHand:hours*30})[id],back,front));
+    const timeText=new Intl.DateTimeFormat("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+    const dateText=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    ["homeClockDigital","headerClockDigital"].forEach(id=>{if(el(id))el(id).textContent=timeText;});
+    ["homeClockDate","headerClockDate"].forEach(id=>{if(el(id))el(id).textContent=dateText;});
   }
   update();if(!window.teknombClockTimer)window.teknombClockTimer=setInterval(update,250);
 }
