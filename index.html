@@ -118,6 +118,20 @@ body.auth-modal-active{overflow:hidden}
 .member-topbar>div{flex:1}.member-topbar strong,.member-topbar small{display:block}.member-topbar small{font-size:11px;color:#9db5cc;margin-top:4px}
 .member-menu-toggle{width:42px;height:42px;border:1px solid #3c7196;border-radius:9px;background:#112d49;color:#fff;font-size:22px;cursor:pointer}
 .member-home-link{border:1px solid #3c7196;border-radius:8px;background:#112d49;color:#dff4ff;padding:9px 12px;cursor:pointer;font-size:12px}
+.member-profile-menu{position:relative;flex:0 0 auto}
+.member-profile-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #3c7196;border-radius:30px;background:#112d49;color:#eaf7ff;cursor:pointer;font-size:12px}
+.member-profile-trigger img,.member-profile-trigger>span:first-of-type{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#168fc9;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.member-profile-trigger img[hidden]{display:none}
+.member-profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);z-index:1000;width:220px;padding:9px;border:1px solid #345a78;border-radius:12px;background:#0c1d31;box-shadow:0 14px 35px #0008}
+.member-profile-dropdown[hidden]{display:none}
+.member-profile-summary{padding:9px 10px 12px;border-bottom:1px solid #29435f;margin-bottom:6px;overflow:hidden}
+.member-profile-summary strong,.member-profile-summary small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-profile-summary small{color:#9db5cc;font-size:11px;margin-top:4px}
+.member-profile-dropdown button{display:block;width:100%;padding:11px 10px;border:0;border-radius:7px;background:transparent;color:#e5f4ff;text-align:left;cursor:pointer;font-size:13px}
+.member-profile-dropdown button:hover{background:#153653}
+.member-profile-dropdown button.member-profile-logout{color:#ffb7b7}
+@media(max-width:700px){.member-topbar{gap:8px}.member-home-link{display:none}.member-profile-trigger-label{display:none}.member-profile-trigger{gap:5px;padding:4px}.member-profile-dropdown{right:0;width:205px}}
+
 .member-view{display:none;max-width:850px;margin:0 auto}.member-view.active{display:block}.member-view h2{color:#61ceff;margin:0 0 12px;font-size:26px}
 .member-welcome{padding:26px;border:1px solid #28577a;border-radius:15px;background:linear-gradient(120deg,#123451,#10243d);margin-bottom:20px}
 .member-welcome h2{font-size:clamp(24px,4vw,34px);margin:12px 0}.member-welcome h2 span{color:#5acbff}.member-welcome p,.member-muted{color:#b9c9db;line-height:1.8;font-size:14px}
@@ -282,6 +296,22 @@ section{padding:60px 6%}
       <button type="button" class="member-menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" onclick="toggleMemberMenu()">☰</button>
       <div><strong>TeknoMB Soft</strong><small>Kişisel çalışma alanın</small></div>
       <button type="button" class="member-home-link" onclick="goHome()">Site Ana Sayfası</button>
+      <div class="member-profile-menu" id="memberProfileMenu">
+        <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
+          <img id="memberAvatarImage" alt="" hidden>
+          <span id="memberAvatarInitials">Ü</span>
+          <span class="member-profile-trigger-label">Hesabım</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
+          <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
+          <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
+          <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
+          <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
+          <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
+        </div>
+        <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
+      </div>
     </div>
     <div class="member-view active" id="memberView-dashboard">
       <div class="member-welcome"><span class="tag">TEKNOMB SOFT ÜYELİK ALANI</span><h2>Hoş geldin, <span id="memberWelcomeName">Üyemiz</span>!</h2><p>Kişisel alanına hoş geldin. Sol üstteki üç çizgili menüden bölümler arasında geçiş yapabilirsin.</p></div>
@@ -655,6 +685,38 @@ function toggleMemberMenu(){
   button?.setAttribute("aria-expanded",String(!collapsed));
   el("memberSidebar")?.setAttribute("aria-hidden",String(collapsed));
 }
+function toggleMemberProfileMenu(force){
+  const menu=el("memberProfileDropdown"),trigger=el("memberProfileMenu")?.querySelector(".member-profile-trigger");
+  if(!menu||!trigger)return;
+  const open=typeof force==="boolean"?force:menu.hidden;
+  menu.hidden=!open;trigger.setAttribute("aria-expanded",String(open));
+}
+function renderMemberAvatar(user){
+  const image=el("memberAvatarImage"),initials=el("memberAvatarInitials");
+  const name=user?.user_metadata?.full_name||user?.email?.split("@")[0]||"Üye";
+  const avatar=user?.user_metadata?.avatar_url||user?.user_metadata?.picture||"";
+  el("memberMenuName").textContent=name;el("memberMenuEmail").textContent=user?.email||"";
+  initials.textContent=name.trim().split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toLocaleUpperCase("tr-TR")||"Ü";
+  if(avatar){image.src=avatar;image.hidden=false;initials.hidden=true;image.onerror=()=>{image.hidden=true;initials.hidden=false;};}
+  else{image.removeAttribute("src");image.hidden=true;initials.hidden=false;}
+}
+async function uploadMemberAvatar(event){
+  const file=event.target.files?.[0];event.target.value="";
+  if(!file||!activeUser)return;
+  const allowed=["image/jpeg","image/png","image/webp"];
+  if(!allowed.includes(file.type)){el("profileMessage").textContent="Yalnızca JPG, PNG veya WEBP fotoğraf yükleyebilirsin.";return;}
+  if(file.size>2*1024*1024){el("profileMessage").textContent="Fotoğraf en fazla 2 MB olabilir.";return;}
+  const user=(await db.auth.getUser()).data.user;
+  if(!user){el("profileMessage").textContent="Oturum bulunamadı. Yeniden giriş yap.";return;}
+  el("profileMessage").textContent="Profil fotoğrafı yükleniyor...";
+  const {error:uploadError}=await db.storage.from("avatars").upload(user.id+"/avatar",file,{upsert:true,contentType:file.type,cacheControl:"3600"});
+  if(uploadError){el("profileMessage").textContent="Fotoğraf yüklenemedi: "+uploadError.message;return;}
+  const {data}=db.storage.from("avatars").getPublicUrl(user.id+"/avatar");
+  const avatarUrl=data.publicUrl+(data.publicUrl.includes("?")?"&":"?")+"v="+Date.now();
+  const {data:updated,error}=await db.auth.updateUser({data:{avatar_url:avatarUrl}});
+  if(error){el("profileMessage").textContent="Fotoğraf kaydedilemedi: "+error.message;return;}
+  renderMemberAvatar(updated.user);el("profileMessage").textContent="Profil fotoğrafın güncellendi.";
+}
 function memberNavigate(view,button){
   document.querySelectorAll("#memberPanel .member-view").forEach(item=>item.classList.remove("active"));
   const target=el("memberView-"+view);
@@ -690,6 +752,7 @@ async function saveMemberProfile(){
   el("memberName").textContent=data.user.user_metadata?.full_name||fullName;
   el("memberPhone").textContent=data.user.user_metadata?.phone||phone||"Belirtilmedi";
   el("memberWelcomeName").textContent=fullName.split(" ")[0]||"Üyemiz";
+  renderMemberAvatar(data.user);
   el("profileMessage").textContent="Profil bilgilerin güncellendi.";
 }
 async function changeMemberPassword(){
@@ -757,6 +820,8 @@ async function showMember(user){
   el("memberEmail").textContent = user.email || "-";
   el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
   el("memberWelcomeName").textContent = (user.user_metadata?.full_name || user.email?.split("@")[0] || "Üyemiz").split(" ")[0];
+  renderMemberAvatar(user);
+  toggleMemberProfileMenu(false);
   el("profileNameInput").value = user.user_metadata?.full_name || "";
   el("profilePhoneInput").value = user.user_metadata?.phone || "";
   loadMemberMembership(user.id);
@@ -777,6 +842,7 @@ async function logout(){
   }
 
   activeUser = false;
+  toggleMemberProfileMenu(false);
   el("memberPanel").style.display = "none";
   el("memberPanel").classList.add("hidden");
   el("accountRecoveryChoices").classList.remove("hidden");
