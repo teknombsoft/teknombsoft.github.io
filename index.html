@@ -303,7 +303,7 @@ section{padding:60px 6%}
     <div class="member-view" id="memberView-solutions"><h2>Çözümler</h2><p class="member-muted">TeknoMB Soft çalışma alanları.</p><div class="member-quick-grid"><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>Türkçe AI sohbet alanını aç</small></button><button type="button" onclick="window.open('diyanet-atama.html','_blank','noopener')"><b>▤</b><strong>Diyanet Atama Rehberi</strong><small>Başvuru ve atama rehberini aç</small></button></div></div>
     <div class="member-view" id="memberView-ai"><h2>Yapay Zekâ Asistanı</h2><p class="member-muted">TeknoMB Soft AI asistanına sorunu yaz.</p><div class="member-ai-chat"><div id="memberAiMessages" class="member-ai-messages" aria-live="polite"><div class="member-ai-bubble assistant">Merhaba! Ben TeknoMB Soft yapay zekâ asistanıyım. Sana nasıl yardımcı olabilirim?</div></div><div class="member-ai-compose"><textarea id="memberAiInput" rows="3" maxlength="3000" placeholder="Mesajını yaz..."></textarea><button id="memberAiSend" type="button" onclick="sendMemberAiMessage()">Gönder</button></div><p id="memberAiStatus" class="member-muted" role="status"></p></div></div>
     <div class="member-view" id="memberView-projects"><h2>Projeler</h2><p class="member-muted">Yayındaki proje ve rehberleri buradan açabilirsin.</p><div class="member-quick-grid"><button type="button" onclick="window.open('diyanet-atama.html','_blank','noopener')"><b>▤</b><strong>Diyanet Atama Rehberi</strong><small>Yayındaki rehberi aç</small></button><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>TeknoMB AI</strong><small>Yapay zekâ asistanına geç</small></button></div></div>
-    <div class="member-view" id="memberView-premium"><h2>Premium Üyelik</h2><p class="member-muted">Premium üyelik kapsamı ve fiyatlandırması kesinleştiğinde burada duyurulacaktır. Şu anda ödeme alınmamaktadır.</p></div>
+    <div class="member-view" id="memberView-premium"><h2>Üyelik Durumum</h2><p class="member-muted">Hesabının güncel üyelik bilgileri.</p><div class="member-info"><strong>Üyelik seviyesi:</strong> <span id="memberTierValue">Ücretsiz</span><br><strong>Durum:</strong> <span id="memberStatusValue">Aktif</span></div><p class="member-muted" style="margin-top:18px">Premium paket ve güvenli ödeme sistemi henüz satışa açılmadı. Ödeme alınmadığı için bu bölümden ücretli üyelik satın alma işlemi yapılamaz.</p></div>
     <div class="member-view" id="memberView-announcements"><h2>Duyurular</h2><p class="member-muted">Yayımlanmış duyurular burada listelenir.</p><div id="memberAnnouncements" class="member-announcements"><p class="member-muted">Duyurular yükleniyor...</p></div></div>
     <div class="member-view" id="memberView-account">
       <h2>Hesap İşlemleri</h2><p class="member-muted">Şifreni güncelleyebilir veya eski üyelik hesabını doğrulayarak aktarabilirsin.</p>
@@ -672,6 +672,14 @@ function memberNavigate(view,button){
   }
 }
 
+async function loadMemberMembership(userId){
+  const {data,error}=await db.from("member_profiles").select("membership_tier,membership_status").eq("id",userId).maybeSingle();
+  if(error){el("memberTierValue").textContent="Bilgi alınamadı";el("memberStatusValue").textContent="Bilgi alınamadı";return;}
+  const tier=data?.membership_tier==="premium"?"Premium":"Ücretsiz";
+  const statuses={active:"Aktif",inactive:"Pasif",cancelled:"İptal edildi",expired:"Süresi doldu"};
+  el("memberTierValue").textContent=tier;
+  el("memberStatusValue").textContent=statuses[data?.membership_status]||"Belirtilmedi";
+}
 async function saveMemberProfile(){
   if(!activeUser) return;
   const fullName=el("profileNameInput").value.trim();
@@ -751,6 +759,7 @@ async function showMember(user){
   el("memberWelcomeName").textContent = (user.user_metadata?.full_name || user.email?.split("@")[0] || "Üyemiz").split(" ")[0];
   el("profileNameInput").value = user.user_metadata?.full_name || "";
   el("profilePhoneInput").value = user.user_metadata?.phone || "";
+  loadMemberMembership(user.id);
   el("memberPanel").classList.add("menu-collapsed");
   el("memberSidebar").setAttribute("aria-hidden","true");
   el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
