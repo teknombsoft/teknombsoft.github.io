@@ -868,7 +868,7 @@ function initHomeClock(){
     }
   }
   function setHand(id,angle,backLength,frontLength){
-    const hand=el(id),path=hand?.querySelector("path");
+    const hand=el(id),path=hand?.querySelector("path")||(hand?.tagName?.toLowerCase()==="path"?hand:null);
     if(!path)return;
     const isHeader=id.startsWith("header"),center=isHeader?50:200,scale=isHeader?0.25:1;
     const rad=angle*Math.PI/180,s=Math.sin(rad),co=Math.cos(rad);
