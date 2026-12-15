@@ -668,6 +668,7 @@ async function showMember(user){
   el("authForm").classList.add("hidden");
   el("memberPanel").style.display = "block";
   el("memberPanel").classList.remove("hidden");
+  el("memberPanel").style.display = "flex";
   el("uyelik").classList.add("modal-open");
   el("uyelik").setAttribute("aria-hidden","false");
   document.body.classList.add("auth-modal-active");
