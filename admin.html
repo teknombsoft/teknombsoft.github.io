@@ -416,7 +416,8 @@ async function saveNewAdminPassword(){
  finally{btn.disabled=false}
 }
 $("refreshStatsBtn").addEventListener("click",async()=>{await loadMembers();await loadDeletedMembers();await loadMemberTransfers()});
-$("refreshDeletedBtn").addEventListener("click",loadDeletedMembers);\n$("refreshTransfersBtn").addEventListener("click",loadMemberTransfers);
+$("refreshDeletedBtn").addEventListener("click",loadDeletedMembers);
+$("refreshTransfersBtn").addEventListener("click",loadMemberTransfers);
 $("loginBtn").addEventListener("click",login);
 $("forgotBtn").addEventListener("click",requestAdminPasswordReset);
 $("savePasswordBtn").addEventListener("click",saveNewAdminPassword);
