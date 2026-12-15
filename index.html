@@ -199,8 +199,10 @@ section{padding:60px 6%}
 </section>
 
 <section class="auth-section" id="uyelik" aria-hidden="true"><button class="auth-modal-close" type="button" aria-label="Kapat" onclick="closeMemberLogin()">×</button>
-<h2 class="section-title">Üyelik ve Hesap İşlemleri</h2>
-<p class="section-desc">TeknoMB Soft hesabınızı oluşturabilir, daha önce kayıt olduysanız e-posta adresinizle giriş yapabilirsiniz. Kayıt sırasında e-posta doğrulaması istenebilir. Şifre sıfırlama bağlantısı kayıtlı e-posta adresinize gönderilir.</p>
+<h2 class="section-title">Ücretsiz Üyelik</h2>
+<p class="section-desc" id="selectedSectionHeading" style="color:#58caff;font-weight:bold;margin-bottom:10px">TeknoMB Soft</p>
+<p class="section-desc">Bu alanın ayrıntılarını görüntülemek ve kullanmak için ücretsiz üyeliğinizi oluşturun.</p>
+<p class="access-small" style="text-align:center;margin:0 auto 22px">Üyelik oluşturduktan sonra hesabınızla giriş yaparak devam edebilirsiniz.</p>
 
 <div class="auth-card" id="accountRecoveryChoices" style="margin-bottom:20px">
 <h2>Hesap Seçenekleri</h2>
@@ -364,18 +366,20 @@ function openSectionModal(id,event){
   if(event) event.preventDefault();
   const section=el(id);
   if(!section) return;
+  const heading=section.querySelector(".section-title")?.textContent?.trim() || section.getAttribute("aria-label") || "TeknoMB Soft";
+  openMemberRegister(heading);
+}
+function openMemberRegister(selectedHeading="TeknoMB Soft"){
   document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
     s.classList.remove("modal-open");
     s.setAttribute("aria-hidden","true");
   });
-  section.classList.add("modal-open");
-  section.setAttribute("aria-hidden","false");
+  const membership=el("uyelik");
+  membership.classList.add("modal-open");
+  membership.setAttribute("aria-hidden","false");
   document.body.classList.add("auth-modal-active");
-  history.replaceState(null,"",location.pathname+location.search);
-}
-function openMemberRegister(){
-  openSectionModal("uyelik");
-  el("uyelik").querySelector(".section-title").textContent="Ücretsiz Üyelik";
+  el("selectedSectionHeading").textContent=selectedHeading;
+  membership.querySelector(".section-title").textContent="Ücretsiz Üyelik";
   el("accountRecoveryChoices").classList.add("hidden");
   el("memberPanel").classList.add("hidden");
   el("authForm").classList.remove("hidden");
