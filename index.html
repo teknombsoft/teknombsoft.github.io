@@ -857,7 +857,7 @@ function initHomeClock(){
     const rad=angle*Math.PI/180,s=Math.sin(rad),co=Math.cos(rad);
     const x1=200-s*backLength,y1=200+co*backLength;
     const x2=200+s*frontLength,y2=200-co*frontLength;
-    path.setAttribute("d",\`M ${x1.toFixed(2)} ${y1.toFixed(2)} L ${x2.toFixed(2)} ${y2.toFixed(2)}\`);
+    path.setAttribute("d","M "+x1.toFixed(2)+" "+y1.toFixed(2)+" L "+x2.toFixed(2)+" "+y2.toFixed(2));
   }
   function update(){
     const now=new Date(),seconds=now.getSeconds()+now.getMilliseconds()/1000;
