@@ -126,6 +126,7 @@ body.auth-modal-active{overflow:hidden}
 .member-quick-grid button:hover{border-color:#42c5ff}.member-quick-grid b,.member-quick-grid strong,.member-quick-grid small{display:block}.member-quick-grid b{font-size:23px;color:#5acbff;margin-bottom:9px}.member-quick-grid small{font-size:12px;color:#a9bfd4;margin-top:6px}
 .member-view .member-info{margin-top:20px}.member-view label{display:block;margin:18px 0 7px;color:#d9e7f5;font-size:14px}.member-view input{width:100%;max-width:480px;padding:14px;border-radius:8px;border:1px solid #34516e;background:#091426;color:white;font-size:15px}.member-view button:not(.member-nav-item){padding:12px 16px;border:0;border-radius:8px;background:#168fc9;color:#fff;font-weight:bold;cursor:pointer;margin:10px 8px 0 0}.member-view button.alt{background:#29425f}.member-logout-button{background:#783d4a!important}
 #memberPanel.menu-collapsed .member-sidebar{display:none}
+.member-ai-chat{border:1px solid #294967;border-radius:13px;background:#0b1a2e;padding:14px}.member-ai-messages{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:5px}.member-ai-bubble{max-width:88%;padding:11px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.member-ai-bubble.assistant{align-self:flex-start;background:#153653;color:#e7f4ff;border:1px solid #2a587a}.member-ai-bubble.user{align-self:flex-end;background:#116b9b;color:#fff}.member-ai-compose{display:flex;gap:10px;align-items:flex-end;margin-top:12px}.member-ai-compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:140px;padding:12px;border-radius:9px;border:1px solid #34516e;background:#091426;color:white;font:inherit}.member-ai-compose button{margin:0!important;min-width:88px}.member-announcement{padding:15px;margin:12px 0;border:1px solid #294967;border-radius:11px;background:#10243d}.member-announcement h3{margin:0 0 7px;color:#62cfff;font-size:16px}.member-announcement p{margin:0;color:#c1d1e1;font-size:13px;line-height:1.7}.member-announcement a{display:inline-block;margin-top:10px;color:#62cfff;font-size:13px}
 @media(max-width:700px){#memberPanel.member-workspace:not(.hidden){min-height:calc(100vh - 100px)}.member-sidebar{position:absolute;z-index:20;top:68px;bottom:0;left:0;width:min(280px,85vw);box-shadow:12px 0 30px #0008}.member-main{padding:0 14px 24px}.member-topbar{margin-bottom:18px}.member-quick-grid{grid-template-columns:1fr 1fr}.member-home-link{padding:8px;font-size:11px}.member-welcome{padding:20px}}
 body.auth-modal-active{overflow:hidden}
 
@@ -269,6 +270,7 @@ section{padding:60px 6%}
     <button type="button" class="member-nav-item active" onclick="memberNavigate('dashboard',this)">⌂ <span>Ana Sayfa</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('profile',this)">◉ <span>Profilim</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('solutions',this)">✧ <span>Çözümler</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('ai',this)">✦ <span>Yapay Zekâ Asistanı</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('projects',this)">▣ <span>Projeler</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('premium',this)">◆ <span>Premium</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('announcements',this)">▤ <span>Duyurular</span></button>
@@ -286,20 +288,29 @@ section{padding:60px 6%}
       <div class="member-quick-grid">
         <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
         <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
+        <button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>AI ile sohbet et</small></button>
         <button type="button" onclick="memberNavigate('projects')"><b>▣</b><strong>Projeler</strong><small>Proje alanını incele</small></button>
         <button type="button" onclick="memberNavigate('premium')"><b>◆</b><strong>Premium</strong><small>Premium üyelik bilgileri</small></button>
       </div>
     </div>
     <div class="member-view" id="memberView-profile">
-      <h2>Profilim</h2><p class="member-muted">Hesabına ait kayıtlı bilgiler.</p>
+      <h2>Profilim</h2><p class="member-muted">Ad ve telefon bilgilerini buradan güncelleyebilirsin.</p>
       <div class="member-info"><strong>Ad Soyad:</strong> <span id="memberName">-</span><br><strong>E-posta:</strong> <span id="memberEmail">-</span><br><strong>Telefon:</strong> <span id="memberPhone">-</span></div>
+      <label for="profileNameInput">Ad Soyad</label><input id="profileNameInput" type="text" maxlength="100" autocomplete="name">
+      <label for="profilePhoneInput">Telefon</label><input id="profilePhoneInput" type="tel" maxlength="30" autocomplete="tel">
+      <button type="button" onclick="saveMemberProfile()">Bilgilerimi Kaydet</button><p id="profileMessage" class="member-muted" role="status"></p>
     </div>
-    <div class="member-view" id="memberView-solutions"><h2>Çözümler</h2><p class="member-muted">Yapay zekâ, mobil uygulama ve web teknolojileri çalışma alanları burada sunulacak. Henüz kullanıma açılmamış özellikler aktifmiş gibi gösterilmez.</p></div>
-    <div class="member-view" id="memberView-projects"><h2>Projeler</h2><p class="member-muted">TeknoMB Soft projeleri ve üyelere açılan çalışma alanları bu bölümde listelenecek.</p></div>
+    <div class="member-view" id="memberView-solutions"><h2>Çözümler</h2><p class="member-muted">TeknoMB Soft çalışma alanları.</p><div class="member-quick-grid"><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>Türkçe AI sohbet alanını aç</small></button><button type="button" onclick="window.open('diyanet-atama.html','_blank','noopener')"><b>▤</b><strong>Diyanet Atama Rehberi</strong><small>Başvuru ve atama rehberini aç</small></button></div></div>
+    <div class="member-view" id="memberView-ai"><h2>Yapay Zekâ Asistanı</h2><p class="member-muted">TeknoMB Soft AI asistanına sorunu yaz.</p><div class="member-ai-chat"><div id="memberAiMessages" class="member-ai-messages" aria-live="polite"><div class="member-ai-bubble assistant">Merhaba! Ben TeknoMB Soft yapay zekâ asistanıyım. Sana nasıl yardımcı olabilirim?</div></div><div class="member-ai-compose"><textarea id="memberAiInput" rows="3" maxlength="3000" placeholder="Mesajını yaz..."></textarea><button id="memberAiSend" type="button" onclick="sendMemberAiMessage()">Gönder</button></div><p id="memberAiStatus" class="member-muted" role="status"></p></div></div>
+    <div class="member-view" id="memberView-projects"><h2>Projeler</h2><p class="member-muted">Yayındaki proje ve rehberleri buradan açabilirsin.</p><div class="member-quick-grid"><button type="button" onclick="window.open('diyanet-atama.html','_blank','noopener')"><b>▤</b><strong>Diyanet Atama Rehberi</strong><small>Yayındaki rehberi aç</small></button><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>TeknoMB AI</strong><small>Yapay zekâ asistanına geç</small></button></div></div>
     <div class="member-view" id="memberView-premium"><h2>Premium Üyelik</h2><p class="member-muted">Premium üyelik kapsamı ve fiyatlandırması kesinleştiğinde burada duyurulacaktır. Şu anda ödeme alınmamaktadır.</p></div>
-    <div class="member-view" id="memberView-announcements"><h2>Duyurular</h2><p class="member-muted">TeknoMB Soft yenilikleri ve önemli bilgilendirmeler bu alanda gösterilecek.</p></div>
+    <div class="member-view" id="memberView-announcements"><h2>Duyurular</h2><p class="member-muted">Yayımlanmış duyurular burada listelenir.</p><div id="memberAnnouncements" class="member-announcements"><p class="member-muted">Duyurular yükleniyor...</p></div></div>
     <div class="member-view" id="memberView-account">
-      <h2>Hesap İşlemleri</h2><p class="member-muted">Eski üyelik hesabını yeni hesabına doğrulayarak aktarmak için bu alanı kullan.</p>
+      <h2>Hesap İşlemleri</h2><p class="member-muted">Şifreni güncelleyebilir veya eski üyelik hesabını doğrulayarak aktarabilirsin.</p>
+      <label for="newMemberPassword">Yeni şifre</label><input id="newMemberPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter">
+      <label for="confirmMemberPassword">Yeni şifre (tekrar)</label><input id="confirmMemberPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Şifreni tekrar yaz">
+      <button type="button" onclick="changeMemberPassword()">Şifremi Güncelle</button><p id="passwordChangeMessage" class="member-muted" role="status"></p>
+      <hr style="border:0;border-top:1px solid #294967;margin:24px 0"><p class="member-muted">Eski hesabını yeni hesabına doğrulayarak aktarmak için:</p>
       <label for="oldAccountEmail">Eski hesabınızın e-posta adresi</label><input id="oldAccountEmail" type="email" autocomplete="email" placeholder="eski-hesap@email.com">
       <button type="button" onclick="requestAccountTransfer()">Eski hesabı doğrula ve aktar</button>
       <button type="button" class="alt" onclick="completeMemberTransfer(false)">E-posta doğrulamasını tamamla</button>
@@ -650,14 +661,74 @@ function memberNavigate(view,button){
   if(target) target.classList.add("active");
   document.querySelectorAll("#memberPanel .member-nav-item").forEach(item=>item.classList.remove("active"));
   if(button) button.classList.add("active");
-  const titles={dashboard:"Ana Sayfa",profile:"Profilim",solutions:"Çözümler",projects:"Projeler",premium:"Premium Üyelik",announcements:"Duyurular",account:"Hesap İşlemleri"};
+  const titles={dashboard:"Ana Sayfa",profile:"Profilim",solutions:"Çözümler",ai:"Yapay Zekâ Asistanı",projects:"Projeler",premium:"Premium Üyelik",announcements:"Duyurular",account:"Hesap İşlemleri"};
   const title=el("memberPanel").querySelector(".member-topbar strong");
   if(title) title.textContent=titles[view]||"TeknoMB Soft";
+  if(view==="announcements") loadMemberAnnouncements();
   if(window.matchMedia("(max-width:700px)").matches){
     el("memberPanel").classList.add("menu-collapsed");
     el("memberSidebar").setAttribute("aria-hidden","true");
     el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
   }
+}
+
+async function saveMemberProfile(){
+  if(!activeUser) return;
+  const fullName=el("profileNameInput").value.trim();
+  const phone=el("profilePhoneInput").value.trim();
+  if(!fullName){el("profileMessage").textContent="Ad soyad alanı boş bırakılamaz.";return;}
+  const {data,error}=await db.auth.updateUser({data:{full_name:fullName,phone}});
+  if(error){el("profileMessage").textContent="Kaydedilemedi: "+error.message;return;}
+  el("memberName").textContent=data.user.user_metadata?.full_name||fullName;
+  el("memberPhone").textContent=data.user.user_metadata?.phone||phone||"Belirtilmedi";
+  el("memberWelcomeName").textContent=fullName.split(" ")[0]||"Üyemiz";
+  el("profileMessage").textContent="Profil bilgilerin güncellendi.";
+}
+async function changeMemberPassword(){
+  const password=el("newMemberPassword").value;
+  const confirm=el("confirmMemberPassword").value;
+  if(password.length<8){el("passwordChangeMessage").textContent="Şifre en az 8 karakter olmalıdır.";return;}
+  if(password!==confirm){el("passwordChangeMessage").textContent="Şifreler eşleşmiyor.";return;}
+  const {error}=await db.auth.updateUser({password});
+  if(error){el("passwordChangeMessage").textContent="Şifre güncellenemedi: "+error.message;return;}
+  el("newMemberPassword").value="";el("confirmMemberPassword").value="";
+  el("passwordChangeMessage").textContent="Şifren başarıyla güncellendi.";
+}
+async function loadMemberAnnouncements(){
+  const host=el("memberAnnouncements");if(!host)return;host.replaceChildren();
+  const {data,error}=await db.from("diyanet_announcements").select("id,title,summary,official_url,application_end").eq("status","published").order("published_at",{ascending:false}).limit(20);
+  if(error){const p=document.createElement("p");p.className="member-muted";p.textContent="Duyurular yüklenemedi. Daha sonra tekrar dene.";host.append(p);return;}
+  if(!data?.length){const p=document.createElement("p");p.className="member-muted";p.textContent="Şu anda yayımlanmış duyuru bulunmuyor.";host.append(p);return;}
+  for(const item of data){
+    const card=document.createElement("article");card.className="member-announcement";
+    const h=document.createElement("h3");h.textContent=item.title||"Duyuru";
+    const p=document.createElement("p");p.textContent=item.summary||"";card.append(h,p);
+    if(item.application_end){const d=document.createElement("p");d.style.marginTop="7px";d.textContent="Son başvuru: "+new Date(item.application_end+"T00:00:00").toLocaleDateString("tr-TR");card.append(d);}
+    if(typeof item.official_url==="string"&&item.official_url.startsWith("https://")){const a=document.createElement("a");a.href=item.official_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Resmî kaynağı aç ↗";card.append(a);}
+    host.append(card);
+  }
+}
+let memberAiMessages=[];
+function renderMemberAiMessage(role,content){
+  const host=el("memberAiMessages");const bubble=document.createElement("div");
+  bubble.className="member-ai-bubble "+role;bubble.textContent=content;host.append(bubble);host.scrollTop=host.scrollHeight;
+}
+async function sendMemberAiMessage(){
+  if(!activeUser){el("memberAiStatus").textContent="AI asistanı için giriş yapmalısın.";return;}
+  const input=el("memberAiInput");const messageText=input.value.trim();if(!messageText)return;
+  if(messageText.length>3000){el("memberAiStatus").textContent="Mesaj en fazla 3000 karakter olabilir.";return;}
+  const button=el("memberAiSend");button.disabled=true;button.textContent="Bekle...";
+  input.value="";memberAiMessages.push({role:"user",content:messageText});renderMemberAiMessage("user",messageText);
+  el("memberAiStatus").textContent="Asistan yanıt hazırlıyor...";
+  try{
+    const {data,error}=await db.functions.invoke("member-ai-chat",{body:{messages:memberAiMessages.slice(-12)}});
+    if(error){let detail="";try{const body=await error.context?.clone?.().json();detail=body?.message||body?.error||"";}catch(_){}throw new Error(detail||error.message||"AI servisine ulaşılamadı.");}
+    if(data?.error)throw new Error(data.message||data.error);
+    if(typeof data?.answer!=="string")throw new Error("Asistandan geçerli yanıt alınamadı.");
+    memberAiMessages.push({role:"assistant",content:data.answer});renderMemberAiMessage("assistant",data.answer);
+    el("memberAiStatus").textContent="Yanıt hazır.";
+  }catch(error){memberAiMessages.pop();el("memberAiStatus").textContent="Asistan yanıt veremedi: "+error.message;}
+  finally{button.disabled=false;button.textContent="Gönder";}
 }
 
 async function showMember(user){
@@ -678,6 +749,8 @@ async function showMember(user){
   el("memberEmail").textContent = user.email || "-";
   el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
   el("memberWelcomeName").textContent = (user.user_metadata?.full_name || user.email?.split("@")[0] || "Üyemiz").split(" ")[0];
+  el("profileNameInput").value = user.user_metadata?.full_name || "";
+  el("profilePhoneInput").value = user.user_metadata?.phone || "";
   el("memberPanel").classList.add("menu-collapsed");
   el("memberSidebar").setAttribute("aria-hidden","true");
   el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
