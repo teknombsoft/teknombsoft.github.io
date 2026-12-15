@@ -158,6 +158,9 @@ nav{gap:13px;justify-content:center;font-size:12px}
 section{padding:60px 6%}
 .auth-card{padding:22px}
 }
+
+.admin-drawer{display:none;position:fixed;inset:0;z-index:2000}.admin-drawer.open{display:block}.admin-drawer-backdrop{position:absolute;inset:0;background:#020914c9;backdrop-filter:blur(5px)}.admin-drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(760px,96vw);background:#091426;border-left:1px solid #39749a;box-shadow:-24px 0 70px #0008;display:flex;flex-direction:column;animation:adminSlideIn .24s ease-out}.admin-drawer-bar{height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0c1a30;border-bottom:1px solid #294967;color:#68d3ff;letter-spacing:.5px}.admin-drawer-bar button{width:36px;height:36px;border:1px solid #4a91bd;border-radius:50%;background:#112d49;color:white;font-size:24px;cursor:pointer}.admin-drawer iframe{width:100%;height:100%;border:0;background:#091426}@keyframes adminSlideIn{from{transform:translateX(35px);opacity:.5}to{transform:translateX(0);opacity:1}}body.admin-drawer-open{overflow:hidden}
+@media(max-width:700px){.admin-drawer-panel{width:100vw}.admin-drawer-bar{height:52px;flex-basis:52px}}
 </style>
 </head>
 <body>
@@ -186,10 +189,17 @@ section{padding:60px 6%}
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium Üyelik</a>
 <a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
-<a class="nav-button" href="/admin.html">Yönetici</a>
+<a class="nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetici Girişi</a>
 </nav>
 </header>
 
+<div id="adminDrawer" class="admin-drawer" aria-hidden="true">
+  <div class="admin-drawer-backdrop" onclick="closeAdminPanel()"></div>
+  <section class="admin-drawer-panel" role="dialog" aria-modal="true" aria-label="Yönetici giriş paneli">
+    <div class="admin-drawer-bar"><strong>TEKNOMB SOFT · YÖNETİM</strong><button type="button" onclick="closeAdminPanel()" aria-label="Yönetici panelini kapat">×</button></div>
+    <iframe id="adminFrame" title="TeknoMB Soft yönetici paneli" src="about:blank" loading="lazy"></iframe>
+  </section>
+</div>
 <main>
 <div class="hero" id="anasayfa">
 <div class="tag">YAZILIM • TEKNOLOJİ • İNOVASYON</div>
@@ -478,6 +488,19 @@ document.addEventListener("click",event=>{
   }
 });
 
+function openAdminPanel(event){
+  if(event)event.preventDefault();
+  const drawer=el("adminDrawer"),frame=el("adminFrame");
+  if(!drawer||!frame)return;
+  if(frame.getAttribute("src")==="about:blank")frame.setAttribute("src","/admin.html");
+  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
+  document.body.classList.add("admin-drawer-open");
+}
+function closeAdminPanel(){
+  const drawer=el("adminDrawer");if(!drawer)return;
+  drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
+  document.body.classList.remove("admin-drawer-open");
+}
 function syncHeaderMemberLink(user){
   const link=el("headerMemberLink");if(!link)return;
   const signedIn=!!user;
