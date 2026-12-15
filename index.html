@@ -193,7 +193,7 @@ section{padding:60px 6%}
     <defs><radialGradient id="clockMetal" cx="35%" cy="25%"><stop offset="0%" stop-color="#244c70"/><stop offset="65%" stop-color="#102a45"/><stop offset="100%" stop-color="#071526"/></radialGradient><linearGradient id="clockRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9efff"/><stop offset=".45" stop-color="#277eae"/><stop offset="1" stop-color="#d5f8ff"/></linearGradient></defs>
     <circle cx="200" cy="200" r="190" fill="#061321" stroke="url(#clockRim)" stroke-width="5"/><circle cx="200" cy="200" r="179" fill="url(#clockMetal)" stroke="#4cbde9" stroke-opacity=".45" stroke-width="1.5"/><circle cx="200" cy="200" r="163" fill="none" stroke="#78dfff" stroke-opacity=".16"/>
     <g id="clockTicks" stroke="#bcefff" stroke-linecap="round"></g>
-    <g fill="#e9f8ff" font-family="Arial,sans-serif" font-size="27" text-anchor="middle" dominant-baseline="middle"><text x="200" y="70">12</text><text x="330" y="205">3</text><text x="200" y="337">6</text><text x="70" y="205">9</text></g>
+    <g id="clockNumbers" fill="#f2fbff" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle"></g>
     <text x="200" y="135" fill="#77dfff" font-size="11" letter-spacing="3" text-anchor="middle">TEKNOMB</text>
     <g id="clockHourHand" class="clock-hand"><path d="M200 218 L200 132" stroke="#effbff" stroke-width="10" stroke-linecap="round"/></g>
     <g id="clockMinuteHand" class="clock-hand"><path d="M200 218 L200 91" stroke="#83dcff" stroke-width="6" stroke-linecap="round"/></g>
@@ -833,11 +833,22 @@ function initHomeClock(){
     for(let i=0;i<60;i++){
       const major=i%5===0;
       const line=document.createElementNS("http://www.w3.org/2000/svg","line");
-      line.setAttribute("x1","200");line.setAttribute("y1",major?"27":"31");
-      line.setAttribute("x2","200");line.setAttribute("y2",major?"43":"38");
+      line.setAttribute("x1","200");line.setAttribute("y1",major?"25":"29");
+      line.setAttribute("x2","200");line.setAttribute("y2",major?"44":"38");
       line.setAttribute("transform","rotate("+i*6+" 200 200)");
-      line.setAttribute("stroke-width",major?"3":"1.4");
-      line.setAttribute("opacity",major?"0.95":"0.48");ticks.append(line);
+      line.setAttribute("stroke-width",major?"3.2":"1.7");
+      line.setAttribute("opacity",major?"1":"0.78");ticks.append(line);
+    }
+  }
+  const numbers=el("clockNumbers");
+  if(numbers&&!numbers.childElementCount){
+    for(let i=1;i<=12;i++){
+      const angle=i*Math.PI/6;
+      const label=document.createElementNS("http://www.w3.org/2000/svg","text");
+      label.setAttribute("x",String(200+137*Math.sin(angle)));
+      label.setAttribute("y",String(200-137*Math.cos(angle)));
+      label.textContent=String(i);
+      numbers.append(label);
     }
   }
   function update(){
