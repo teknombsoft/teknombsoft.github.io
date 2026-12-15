@@ -105,6 +105,29 @@ footer strong{color:#45c2f6}
  font-size:25px;cursor:pointer
 }
 body.auth-modal-active{overflow:hidden}
+#memberPanel.member-workspace{display:none;position:relative;width:100%;max-width:1100px;margin:18px auto 0;padding:0;background:#091426;border:1px solid #294967;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 18px 55px #0006}
+#memberPanel.member-workspace:not(.hidden){display:flex;min-height:min(690px,calc(100vh - 120px))}
+.member-sidebar{width:260px;flex:0 0 260px;background:#0b1a2e;border-right:1px solid #294967;padding:20px 13px;display:flex;flex-direction:column;gap:8px;transition:margin .25s}
+.member-sidebar-brand{display:flex;align-items:center;gap:10px;padding:8px 8px 20px;margin-bottom:8px;border-bottom:1px solid #294967}
+.member-sidebar-brand strong,.member-sidebar-brand small{display:block}.member-sidebar-brand strong{font-size:13px;letter-spacing:.7px}.member-sidebar-brand small{font-size:10px;color:#69cfff;margin-top:5px;letter-spacing:1.5px}
+.member-nav-item{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#d7e9f8;text-align:left;font-size:15px;cursor:pointer}
+.member-nav-item:hover,.member-nav-item.active{background:#153653;border-color:#2b6d96;color:#67d1ff}
+.member-nav-item.logout-nav{margin-top:auto;color:#ffb7b7}
+.member-main{min-width:0;flex:1;background:linear-gradient(145deg,#0d1d33,#091426);padding:0 24px 30px}
+.member-topbar{height:68px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #29435f;margin-bottom:26px}
+.member-topbar>div{flex:1}.member-topbar strong,.member-topbar small{display:block}.member-topbar small{font-size:11px;color:#9db5cc;margin-top:4px}
+.member-menu-toggle{width:42px;height:42px;border:1px solid #3c7196;border-radius:9px;background:#112d49;color:#fff;font-size:22px;cursor:pointer}
+.member-home-link{border:1px solid #3c7196;border-radius:8px;background:#112d49;color:#dff4ff;padding:9px 12px;cursor:pointer;font-size:12px}
+.member-view{display:none;max-width:850px;margin:0 auto}.member-view.active{display:block}.member-view h2{color:#61ceff;margin:0 0 12px;font-size:26px}
+.member-welcome{padding:26px;border:1px solid #28577a;border-radius:15px;background:linear-gradient(120deg,#123451,#10243d);margin-bottom:20px}
+.member-welcome h2{font-size:clamp(24px,4vw,34px);margin:12px 0}.member-welcome h2 span{color:#5acbff}.member-welcome p,.member-muted{color:#b9c9db;line-height:1.8;font-size:14px}
+.member-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.member-quick-grid button{min-height:120px;padding:18px;text-align:left;border:1px solid #294967;border-radius:12px;background:#10243d;color:#fff;cursor:pointer}
+.member-quick-grid button:hover{border-color:#42c5ff}.member-quick-grid b,.member-quick-grid strong,.member-quick-grid small{display:block}.member-quick-grid b{font-size:23px;color:#5acbff;margin-bottom:9px}.member-quick-grid small{font-size:12px;color:#a9bfd4;margin-top:6px}
+.member-view .member-info{margin-top:20px}.member-view label{display:block;margin:18px 0 7px;color:#d9e7f5;font-size:14px}.member-view input{width:100%;max-width:480px;padding:14px;border-radius:8px;border:1px solid #34516e;background:#091426;color:white;font-size:15px}.member-view button:not(.member-nav-item){padding:12px 16px;border:0;border-radius:8px;background:#168fc9;color:#fff;font-weight:bold;cursor:pointer;margin:10px 8px 0 0}.member-view button.alt{background:#29425f}.member-logout-button{background:#783d4a!important}
+#memberPanel.menu-collapsed .member-sidebar{display:none}
+@media(max-width:700px){#memberPanel.member-workspace:not(.hidden){min-height:calc(100vh - 100px)}.member-sidebar{position:absolute;z-index:20;top:68px;bottom:0;left:0;width:min(280px,85vw);box-shadow:12px 0 30px #0008}.member-main{padding:0 14px 24px}.member-topbar{margin-bottom:18px}.member-quick-grid{grid-template-columns:1fr 1fr}.member-home-link{padding:8px;font-size:11px}.member-welcome{padding:20px}}
+body.auth-modal-active{overflow:hidden}
 
 @media(max-width:700px){
 header{padding:15px 5%;flex-direction:column;gap:16px}
@@ -240,21 +263,51 @@ section{padding:60px 6%}
 <p id="authMessage" role="status" aria-live="polite"></p>
 </div>
 
-<div class="auth-card" id="memberPanel">
-<h2>Üye Paneli</h2>
-<p>TeknoMB Soft üyelik alanına hoş geldiniz.</p>
-<div class="member-info">
-<strong>Ad Soyad:</strong> <span id="memberName">-</span><br>
-<strong>E-posta:</strong> <span id="memberEmail">-</span><br>
-<strong>Telefon:</strong> <span id="memberPhone">-</span>
-</div>
-<label for="oldAccountEmail">Eski hesabınızın e-posta adresi</label>
-<input id="oldAccountEmail" type="email" autocomplete="email" placeholder="eski-hesap@email.com">
-<button type="button" onclick="requestAccountTransfer()">Eski hesabı doğrula ve aktar</button>
-<button type="button" class="alt" onclick="completeMemberTransfer(false)">E-posta doğrulamasını tamamla</button>
-<p class="access-small">Önce eski hesabınızın e-posta adresine gönderilen bağlantıyı açın. Bağlantı başka cihazda açılırsa eski hesabınızla giriş yaptıktan sonra doğrulamayı tamamlayın.</p>
-<button onclick="logout()">Güvenli Çıkış Yap</button>
-<p id="memberMessage"></p>
+<div id="memberPanel" class="member-workspace">
+  <aside class="member-sidebar" id="memberSidebar" aria-hidden="true">
+    <div class="member-sidebar-brand"><span class="symbol">T</span><div><strong>TEKNOMB SOFT</strong><small>ÜYE PANELİ</small></div></div>
+    <button type="button" class="member-nav-item active" onclick="memberNavigate('dashboard',this)">⌂ <span>Ana Sayfa</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('profile',this)">◉ <span>Profilim</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('solutions',this)">✧ <span>Çözümler</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('projects',this)">▣ <span>Projeler</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('premium',this)">◆ <span>Premium</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('announcements',this)">▤ <span>Duyurular</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('account',this)">⚙ <span>Hesap İşlemleri</span></button>
+    <button type="button" class="member-nav-item logout-nav" onclick="logout()">↪ <span>Güvenli Çıkış</span></button>
+  </aside>
+  <div class="member-main">
+    <div class="member-topbar">
+      <button type="button" class="member-menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" onclick="toggleMemberMenu()">☰</button>
+      <div><strong>TeknoMB Soft</strong><small>Kişisel çalışma alanın</small></div>
+      <button type="button" class="member-home-link" onclick="goHome()">Site Ana Sayfası</button>
+    </div>
+    <div class="member-view active" id="memberView-dashboard">
+      <div class="member-welcome"><span class="tag">TEKNOMB SOFT ÜYELİK ALANI</span><h2>Hoş geldin, <span id="memberWelcomeName">Üyemiz</span>!</h2><p>Kişisel alanına hoş geldin. Sol üstteki üç çizgili menüden bölümler arasında geçiş yapabilirsin.</p></div>
+      <div class="member-quick-grid">
+        <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
+        <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
+        <button type="button" onclick="memberNavigate('projects')"><b>▣</b><strong>Projeler</strong><small>Proje alanını incele</small></button>
+        <button type="button" onclick="memberNavigate('premium')"><b>◆</b><strong>Premium</strong><small>Premium üyelik bilgileri</small></button>
+      </div>
+    </div>
+    <div class="member-view" id="memberView-profile">
+      <h2>Profilim</h2><p class="member-muted">Hesabına ait kayıtlı bilgiler.</p>
+      <div class="member-info"><strong>Ad Soyad:</strong> <span id="memberName">-</span><br><strong>E-posta:</strong> <span id="memberEmail">-</span><br><strong>Telefon:</strong> <span id="memberPhone">-</span></div>
+    </div>
+    <div class="member-view" id="memberView-solutions"><h2>Çözümler</h2><p class="member-muted">Yapay zekâ, mobil uygulama ve web teknolojileri çalışma alanları burada sunulacak. Henüz kullanıma açılmamış özellikler aktifmiş gibi gösterilmez.</p></div>
+    <div class="member-view" id="memberView-projects"><h2>Projeler</h2><p class="member-muted">TeknoMB Soft projeleri ve üyelere açılan çalışma alanları bu bölümde listelenecek.</p></div>
+    <div class="member-view" id="memberView-premium"><h2>Premium Üyelik</h2><p class="member-muted">Premium üyelik kapsamı ve fiyatlandırması kesinleştiğinde burada duyurulacaktır. Şu anda ödeme alınmamaktadır.</p></div>
+    <div class="member-view" id="memberView-announcements"><h2>Duyurular</h2><p class="member-muted">TeknoMB Soft yenilikleri ve önemli bilgilendirmeler bu alanda gösterilecek.</p></div>
+    <div class="member-view" id="memberView-account">
+      <h2>Hesap İşlemleri</h2><p class="member-muted">Eski üyelik hesabını yeni hesabına doğrulayarak aktarmak için bu alanı kullan.</p>
+      <label for="oldAccountEmail">Eski hesabınızın e-posta adresi</label><input id="oldAccountEmail" type="email" autocomplete="email" placeholder="eski-hesap@email.com">
+      <button type="button" onclick="requestAccountTransfer()">Eski hesabı doğrula ve aktar</button>
+      <button type="button" class="alt" onclick="completeMemberTransfer(false)">E-posta doğrulamasını tamamla</button>
+      <p class="access-small">Önce eski hesabınızın e-posta adresine gönderilen bağlantıyı açın. Bağlantı başka cihazda açılırsa eski hesapla giriş yaptıktan sonra doğrulamayı tamamlayın.</p>
+      <p id="memberMessage" role="status"></p>
+      <button type="button" class="member-logout-button" onclick="logout()">Güvenli Çıkış Yap</button>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -584,6 +637,29 @@ async function login(){
   }
 }
 
+function toggleMemberMenu(){
+  const panel=el("memberPanel");
+  const button=panel.querySelector(".member-menu-toggle");
+  const collapsed=panel.classList.toggle("menu-collapsed");
+  button?.setAttribute("aria-expanded",String(!collapsed));
+  el("memberSidebar")?.setAttribute("aria-hidden",String(collapsed));
+}
+function memberNavigate(view,button){
+  document.querySelectorAll("#memberPanel .member-view").forEach(item=>item.classList.remove("active"));
+  const target=el("memberView-"+view);
+  if(target) target.classList.add("active");
+  document.querySelectorAll("#memberPanel .member-nav-item").forEach(item=>item.classList.remove("active"));
+  if(button) button.classList.add("active");
+  const titles={dashboard:"Ana Sayfa",profile:"Profilim",solutions:"Çözümler",projects:"Projeler",premium:"Premium Üyelik",announcements:"Duyurular",account:"Hesap İşlemleri"};
+  const title=el("memberPanel").querySelector(".member-topbar strong");
+  if(title) title.textContent=titles[view]||"TeknoMB Soft";
+  if(window.matchMedia("(max-width:700px)").matches){
+    el("memberPanel").classList.add("menu-collapsed");
+    el("memberSidebar").setAttribute("aria-hidden","true");
+    el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
+  }
+}
+
 async function showMember(user){
   if(!user) return;
   activeUser = true;
@@ -600,6 +676,11 @@ async function showMember(user){
   el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
   el("memberEmail").textContent = user.email || "-";
   el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
+  el("memberWelcomeName").textContent = (user.user_metadata?.full_name || user.email?.split("@")[0] || "Üyemiz").split(" ")[0];
+  el("memberPanel").classList.add("menu-collapsed");
+  el("memberSidebar").setAttribute("aria-hidden","true");
+  el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
+  memberNavigate("dashboard");
 
   el("memberMessage").textContent = "Hesabınız başarıyla açıldı.";
 }
