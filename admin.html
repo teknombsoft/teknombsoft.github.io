@@ -34,7 +34,7 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 <main class="wrap">
 <section id="login" class="card">
 <h1>Yönetici Girişi</h1>
-<p class="muted">Bu alan yalnızca doğrulanmış ana yönetici hesabına açıktır.</p>
+<p class="muted">Bu alan yalnızca doğrulanmış ana yönetici hesabına açıktır. Yönetici e-postası: <strong style="color:#58caff">teknombsoft@gmail.com</strong>. Normal üye hesabıyla yönetici paneline girilemez.</p>
 <label for="email">E-posta</label><input id="email" type="email" autocomplete="username" value="teknombsoft@gmail.com">
 <label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn" style="width:100%;margin-top:18px">Giriş yap</button>
@@ -137,8 +137,18 @@ const $=id=>document.getElementById(id);
 function message(id,text){$(id).textContent=text}
 function isAdmin(user){return !!user&&String(user.email||"").toLowerCase()==="teknombsoft@gmail.com"&&!!user.email_confirmed_at}
 async function enter(user){
- if(!isAdmin(user)){await db.auth.signOut();message("loginMsg","Bu hesap ana yönetici olarak yetkilendirilmemiş veya e-posta doğrulanmamış.");return}
- currentAdminId=user.id; $("login").style.display="none"; $("dashboard").style.display="block"; await loadMembers(); await loadDeletedMembers(); await loadMemberTransfers(); clearAnnouncementForm(); await loadAnnouncements()
+ if(!isAdmin(user)){
+  message("loginMsg","Bu oturum yönetici hesabına ait değil. Lütfen teknombsoft@gmail.com adresiyle giriş yapın. Normal üye oturumunuz kapatılmadı.");
+  return;
+ }
+ currentAdminId=user.id;
+ $("login").style.display="none";
+ $("dashboard").style.display="block";
+ await loadMembers();
+ await loadDeletedMembers();
+ await loadMemberTransfers();
+ clearAnnouncementForm();
+ await loadAnnouncements();
 }
 async function login(){
  const btn=$("loginBtn");btn.disabled=true;message("loginMsg","Giriş yapılıyor...");
@@ -420,7 +430,11 @@ db.auth.onAuthStateChange((event,session)=>{
   $("dashboard").style.display="none";$("recovery").style.display="none";$("login").style.display="block";
  }
 });
-(async()=>{const {data}=await db.auth.getSession();if(data.session)await enter(data.session.user)})();
+(async()=>{
+ const {data,error}=await db.auth.getSession();
+ if(error){message("loginMsg","Oturum kontrol edilemedi: "+error.message);return;}
+ if(data.session) await enter(data.session.user);
+})();
 </script>
 </body>
 </html>
