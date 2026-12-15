@@ -33,6 +33,10 @@ nav a.home-tab{background:#173b5b;border:1px solid #3289b8;padding:9px 12px;bord
 .site-map-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .site-map-links button{padding:12px;text-align:left;border-radius:9px;border:1px solid #315777;background:#0b1a2e;color:#e7f4ff;cursor:pointer}
 .site-map-links button:hover{border-color:#43c7ff;background:#143657}
+.home-clock-panel{max-width:1050px;margin:30px auto 0;padding:clamp(22px,4vw,42px);display:grid;grid-template-columns:1fr minmax(230px,360px);align-items:center;gap:22px;text-align:left;position:relative;overflow:hidden;border:1px solid #367da5;border-radius:24px;background:radial-gradient(ellipse at 78% 45%,#17476b 0%,#102943 42%,#09182a 100%);box-shadow:0 22px 65px #0006,inset 0 1px #b3edff25}
+.home-clock-copy{position:relative;z-index:1}.clock-eyebrow{font-size:11px;letter-spacing:3px;color:#8edfff;font-weight:800}.home-clock-copy h2{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:17px 0 12px;color:#f2faff}.home-clock-copy h2 span{color:#69d3ff}.home-clock-copy p{margin:0;color:#b6cde0;line-height:1.8;font-size:14px}.clock-digital{font-variant-numeric:tabular-nums;font-size:clamp(30px,5vw,48px);font-weight:700;letter-spacing:3px;color:#f1fbff;margin-top:24px;text-shadow:0 0 24px #52caff55}.clock-date{color:#a9c9df;font-size:14px;margin-top:4px;text-transform:capitalize}.clock-local-note{display:flex;align-items:center;gap:9px;margin-top:20px;color:#a9c9df;font-size:12px}.clock-local-note span{width:8px;height:8px;border-radius:50%;background:#66e6b3;box-shadow:0 0 12px #66e6b3}
+.clock-face-wrap{position:relative;width:100%;max-width:350px;justify-self:center;filter:drop-shadow(0 15px 24px #0007)}.clock-glow{position:absolute;inset:12%;border-radius:50%;background:#48caff22;filter:blur(32px)}.clock-face{position:relative;display:block;width:100%;height:auto}.clock-hand{transform-origin:200px 200px}
+@media(max-width:700px){.home-clock-panel{grid-template-columns:1fr;text-align:center;gap:14px;padding:25px 20px}.clock-face-wrap{width:min(78vw,290px);grid-row:1}.clock-local-note{justify-content:center}.clock-digital{margin-top:16px}}
 .animated-showcase{max-width:900px;margin:34px auto 0;padding:20px;border:1px solid #28618a;border-radius:18px;background:linear-gradient(120deg,#0c1e35,#143e62,#0c1e35);background-size:200% 200%;animation:glowShift 8s ease infinite;overflow:hidden}
 .animated-orbit{height:125px;position:relative;display:flex;align-items:center;justify-content:center;gap:18px}
 .orbit-node{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;background:#153c5c;border:1px solid #49caff;color:#7cdbff;font-size:26px;box-shadow:0 0 22px #29b8f255;animation:floatNode 3s ease-in-out infinite}
@@ -182,6 +186,20 @@ section{padding:60px 6%}
  <div class="site-map-box"><h2>Site Şeması</h2><div class="site-map-links">
  <button onclick="openSectionModal('hakkimizda')">Hakkımızda</button><button onclick="openSectionModal('hizmetler')">Çözümler</button><button onclick="openSectionModal('projeler')">Projeler</button><button onclick="openSectionModal('premium')">Premium Üyelik</button><button onclick="openSectionModal('iletisim')">İletişim</button><button onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button><button onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
  </div></div>
+</div>
+<div class="home-clock-panel" aria-label="Canlı analog saat">
+  <div class="home-clock-copy"><span class="clock-eyebrow">TEKNOMB SOFT • ZAMANIN NABZI</span><h2>Her an, <span>yeni bir başlangıç.</span></h2><p>Şu anki zamanı zarif ve canlı analog saatimizle takip et.</p><div class="clock-digital" id="homeClockDigital">00:00:00</div><div class="clock-date" id="homeClockDate">Tarih yükleniyor...</div><div class="clock-local-note"><span></span> Yerel saatine göre canlı</div></div>
+  <div class="clock-face-wrap"><div class="clock-glow"></div><svg class="clock-face" viewBox="0 0 400 400" role="img" aria-label="Canlı analog saat">
+    <defs><radialGradient id="clockMetal" cx="35%" cy="25%"><stop offset="0%" stop-color="#244c70"/><stop offset="65%" stop-color="#102a45"/><stop offset="100%" stop-color="#071526"/></radialGradient><linearGradient id="clockRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9efff"/><stop offset=".45" stop-color="#277eae"/><stop offset="1" stop-color="#d5f8ff"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="#061321" stroke="url(#clockRim)" stroke-width="5"/><circle cx="200" cy="200" r="179" fill="url(#clockMetal)" stroke="#4cbde9" stroke-opacity=".45" stroke-width="1.5"/><circle cx="200" cy="200" r="163" fill="none" stroke="#78dfff" stroke-opacity=".16"/>
+    <g id="clockTicks" stroke="#bcefff" stroke-linecap="round"></g>
+    <g fill="#e9f8ff" font-family="Arial,sans-serif" font-size="27" text-anchor="middle" dominant-baseline="middle"><text x="200" y="70">12</text><text x="330" y="205">3</text><text x="200" y="337">6</text><text x="70" y="205">9</text></g>
+    <text x="200" y="135" fill="#77dfff" font-size="11" letter-spacing="3" text-anchor="middle">TEKNOMB</text>
+    <g id="clockHourHand" class="clock-hand"><path d="M200 218 L200 132" stroke="#effbff" stroke-width="10" stroke-linecap="round"/></g>
+    <g id="clockMinuteHand" class="clock-hand"><path d="M200 218 L200 91" stroke="#83dcff" stroke-width="6" stroke-linecap="round"/></g>
+    <g id="clockSecondHand" class="clock-hand"><path d="M200 228 L200 72" stroke="#ffbd78" stroke-width="2.5" stroke-linecap="round"/></g>
+    <circle cx="200" cy="200" r="10" fill="#dff9ff" stroke="#4cbde9" stroke-width="4"/>
+  </svg></div>
 </div>
 <div class="animated-showcase" aria-label="TeknoMB Soft teknoloji tanıtım animasyonu"><div class="animated-orbit"><div class="orbit-node">AI</div><div class="orbit-line"></div><div class="orbit-node">⌘</div><div class="orbit-line"></div><div class="orbit-node">▣</div><div class="orbit-line"></div><div class="orbit-node">✦</div></div><p>Yapay Zekâ · Yazılım · Mobil Teknoloji · Dijital Çözümler</p></div>
 </div>
@@ -809,6 +827,30 @@ async function sendMemberAiMessage(){
   finally{button.disabled=false;button.textContent="Gönder";}
 }
 
+function initHomeClock(){
+  const ticks=el("clockTicks");
+  if(ticks&&!ticks.childElementCount){
+    for(let i=0;i<60;i++){
+      const major=i%5===0;
+      const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+      line.setAttribute("x1","200");line.setAttribute("y1",major?"27":"31");
+      line.setAttribute("x2","200");line.setAttribute("y2",major?"43":"38");
+      line.setAttribute("transform","rotate("+i*6+" 200 200)");
+      line.setAttribute("stroke-width",major?"3":"1.4");
+      line.setAttribute("opacity",major?"0.95":"0.48");ticks.append(line);
+    }
+  }
+  function update(){
+    const now=new Date(),seconds=now.getSeconds()+now.getMilliseconds()/1000;
+    const minutes=now.getMinutes()+seconds/60,hours=(now.getHours()%12)+minutes/60;
+    el("clockSecondHand").setAttribute("transform","rotate("+seconds*6+" 200 200)");
+    el("clockMinuteHand").setAttribute("transform","rotate("+minutes*6+" 200 200)");
+    el("clockHourHand").setAttribute("transform","rotate("+hours*30+" 200 200)");
+    el("homeClockDigital").textContent=new Intl.DateTimeFormat("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+    el("homeClockDate").textContent=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+  }
+  update();if(!window.teknombClockTimer)window.teknombClockTimer=setInterval(update,250);
+}
 async function showMember(user){
   if(!user) return;
   activeUser = true;
@@ -894,6 +936,7 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
+initHomeClock();
 (async function checkSession(){
   const {data,error} = await db.auth.getSession();
   activeUser = !!data.session?.user;
