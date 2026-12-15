@@ -118,7 +118,7 @@ body.auth-modal-active{overflow:hidden}
 .member-topbar>div{flex:1}.member-topbar strong,.member-topbar small{display:block}.member-topbar small{font-size:11px;color:#9db5cc;margin-top:4px}
 .member-menu-toggle{width:42px;height:42px;border:1px solid #3c7196;border-radius:9px;background:#112d49;color:#fff;font-size:22px;cursor:pointer}
 .member-home-link{border:1px solid #3c7196;border-radius:8px;background:#112d49;color:#dff4ff;padding:9px 12px;cursor:pointer;font-size:12px}
-.member-profile-menu{position:relative;flex:0 0 auto}
+.nav-button.member-signed-in{background:#126c9a;border:1px solid #55caff}.member-profile-menu{position:relative;flex:0 0 auto}
 .member-profile-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #3c7196;border-radius:30px;background:#112d49;color:#eaf7ff;cursor:pointer;font-size:12px}
 .member-profile-trigger img,.member-profile-trigger>span:first-of-type{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#168fc9;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .member-profile-trigger img[hidden]{display:none}
@@ -167,7 +167,7 @@ section{padding:60px 6%}
 <a href="#projeler" onclick="openSectionModal('projeler',event)">Projeler</a>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium Üyelik</a>
-<a class="nav-button" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
+<a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
 <a class="nav-button" href="/admin.html">Yönetici</a>
 </nav>
 </header>
@@ -446,6 +446,13 @@ document.addEventListener("click",event=>{
   }
 });
 
+function syncHeaderMemberLink(user){
+  const link=el("headerMemberLink");if(!link)return;
+  const signedIn=!!user;
+  link.textContent=signedIn?"Üye Panelim":"Üye Girişi";
+  link.setAttribute("aria-label",signedIn?"Üye panelini aç":"Üye girişi yap");
+  link.classList.toggle("member-signed-in",signedIn);
+}
 function goHome(event){
   if(event) event.preventDefault();
   document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
@@ -805,6 +812,7 @@ async function sendMemberAiMessage(){
 async function showMember(user){
   if(!user) return;
   activeUser = true;
+  syncHeaderMemberLink(user);
 
   el("accountRecoveryChoices").classList.add("hidden");
   el("authForm").classList.add("hidden");
@@ -842,6 +850,7 @@ async function logout(){
   }
 
   activeUser = false;
+  syncHeaderMemberLink(null);
   toggleMemberProfileMenu(false);
   el("memberPanel").style.display = "none";
   el("memberPanel").classList.add("hidden");
@@ -870,12 +879,14 @@ async function resetPassword(){
 
 db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!session?.user;
+  syncHeaderMemberLink(session?.user || null);
   if(session?.user){
     showMember(session.user);
     if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
       setTimeout(()=>completeMemberTransfer(true),0);
     }
   }else{
+    syncHeaderMemberLink(null);
     el("memberPanel").style.display = "none";
     el("memberPanel").classList.add("hidden");
     el("accountRecoveryChoices").classList.remove("hidden");
@@ -886,6 +897,7 @@ db.auth.onAuthStateChange((event,session)=>{
 (async function checkSession(){
   const {data,error} = await db.auth.getSession();
   activeUser = !!data.session?.user;
+  syncHeaderMemberLink(data.session?.user || null);
   if(!error && data.session){
     showMember(data.session.user);
     if(localStorage.getItem("teknomb_transfer_pending") === "1"){
