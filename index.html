@@ -393,7 +393,7 @@ section{padding:60px 6%}
     <div class="member-view" id="memberView-ai"><h2>Yapay Zekâ Asistanı</h2><p class="member-muted">TeknoMB Soft AI asistanına sorunu yaz.</p><div class="member-ai-chat"><div id="memberAiMessages" class="member-ai-messages" aria-live="polite"><div class="member-ai-bubble assistant">Merhaba! Ben TeknoMB Soft yapay zekâ asistanıyım. Sana nasıl yardımcı olabilirim?</div></div><div class="member-ai-compose"><textarea id="memberAiInput" rows="3" maxlength="3000" placeholder="Mesajını yaz..."></textarea><button id="memberAiSend" type="button" onclick="sendMemberAiMessage()">Gönder</button></div><p id="memberAiStatus" class="member-muted" role="status"></p></div></div>
     <div class="member-view" id="memberView-projects"><h2>MB Medya</h2><p class="member-muted">MB Gazetesi, MB Radyo ve MB Kanal yayınları hazırlık aşamasındadır.</p></div>
     <div class="member-view" id="memberView-premium"><h2>Üyelik Durumum</h2><p class="member-muted">Hesabının güncel üyelik bilgileri.</p><div class="member-info"><strong>Üyelik seviyesi:</strong> <span id="memberTierValue">Ücretsiz</span><br><strong>Durum:</strong> <span id="memberStatusValue">Aktif</span></div><p class="member-muted" style="margin-top:18px">Premium paket ve güvenli ödeme sistemi henüz satışa açılmadı. Ödeme alınmadığı için bu bölümden ücretli üyelik satın alma işlemi yapılamaz.</p></div>
-    <div class="member-view" id="memberView-announcements"><h2>Duyurular</h2><p class="member-muted">Yayımlanmış duyurular burada listelenir.</p><div id="memberAnnouncements" class="member-announcements"><p class="member-muted">Duyurular yükleniyor...</p></div></div>
+    
     <div class="member-view" id="memberView-account">
       <h2>Hesap İşlemleri</h2><p class="member-muted">Şifreni güncelleyebilir veya eski üyelik hesabını doğrulayarak aktarabilirsin.</p>
       <label for="newMemberPassword">Yeni şifre</label><input id="newMemberPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter">
@@ -843,20 +843,6 @@ async function changeMemberPassword(){
   if(error){el("passwordChangeMessage").textContent="Şifre güncellenemedi: "+error.message;return;}
   el("newMemberPassword").value="";el("confirmMemberPassword").value="";
   el("passwordChangeMessage").textContent="Şifren başarıyla güncellendi.";
-}
-async function loadMemberAnnouncements(){
-  const host=el("memberAnnouncements");if(!host)return;host.replaceChildren();
-  const {data,error}=await db.from("diyanet_announcements").select("id,title,summary,official_url,application_end").eq("status","published").order("published_at",{ascending:false}).limit(20);
-  if(error){const p=document.createElement("p");p.className="member-muted";p.textContent="Duyurular yüklenemedi. Daha sonra tekrar dene.";host.append(p);return;}
-  if(!data?.length){const p=document.createElement("p");p.className="member-muted";p.textContent="Şu anda yayımlanmış duyuru bulunmuyor.";host.append(p);return;}
-  for(const item of data){
-    const card=document.createElement("article");card.className="member-announcement";
-    const h=document.createElement("h3");h.textContent=item.title||"Duyuru";
-    const p=document.createElement("p");p.textContent=item.summary||"";card.append(h,p);
-    if(item.application_end){const d=document.createElement("p");d.style.marginTop="7px";d.textContent="Son başvuru: "+new Date(item.application_end+"T00:00:00").toLocaleDateString("tr-TR");card.append(d);}
-    if(typeof item.official_url==="string"&&item.official_url.startsWith("https://")){const a=document.createElement("a");a.href=item.official_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Resmî kaynağı aç ↗";card.append(a);}
-    host.append(card);
-  }
 }
 let memberAiMessages=[];
 function renderMemberAiMessage(role,content){
