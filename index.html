@@ -539,6 +539,20 @@ function openSectionModal(id,event){
   if(event) event.preventDefault();
   const section=el(id);
   if(!section) return;
+
+  // Oturum açmış üyeler içerik alanlarına doğrudan erişir.
+  if(activeUser){
+    document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(item=>{
+      item.classList.remove("modal-open");
+      item.setAttribute("aria-hidden","true");
+    });
+    section.classList.add("modal-open");
+    section.setAttribute("aria-hidden","false");
+    document.body.classList.remove("auth-modal-active");
+    history.replaceState(null,"",location.pathname+location.search);
+    return;
+  }
+
   const heading=section.querySelector(".section-title")?.textContent?.trim() || section.getAttribute("aria-label") || "TeknoMB Soft";
   openMemberRegister(heading);
 }
