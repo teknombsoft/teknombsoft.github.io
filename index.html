@@ -5,17 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#091426">
-<meta name="description" content="TeknoMB Soft - Yapay zekâ, mobil uygulama ve web yazılım çözümleri.">
+<meta name="description" content="TeknoMB Soft: resmî hizmet kısayolları, MB Gazetesi, MB Radyo, MB Kanal ve dijital yazılım çözümleri.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TeknoMB Soft">
 <meta property="og:title" content="TeknoMB Soft | Geleceği Kodluyoruz">
-<meta property="og:description" content="Yapay zekâ, mobil uygulama ve web yazılım çözümleri.">
+<meta property="og:description" content="Dijital hizmetler, resmî kurum kısayolları ve TeknoMB medya platformu.">
 <meta property="og:url" content="https://teknombsoft.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://ebzjskccvyzpvcgwugqg.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<title>TeknoMB Soft | Geleceği Kodluyoruz</title>
+<title>TeknoMB Soft | Dijital Hizmetler ve Yazılım</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#091426;--panel:#11223b;--blue:#29b8f2;--white:#fff;--muted:#b9c9db}
@@ -197,7 +197,7 @@ section{padding:60px 6%}
 <a class="home-tab" href="#anasayfa" onclick="goHome(event)">Ana Sayfa</a>
 <a href="#hakkimizda" onclick="openSectionModal('hakkimizda',event)">Hakkımızda</a>
 <a href="#hizmetler" onclick="openSectionModal('hizmetler',event)">Çözümler</a>
-<a href="#projeler" onclick="openSectionModal('projeler',event)">Projeler</a>
+<a href="#projeler" onclick="openSectionModal('projeler',event)">Dijital Merkez</a>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium Üyelik</a>
 <a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
@@ -220,7 +220,7 @@ section{padding:60px 6%}
 <div class="home-dashboard">
  <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openMemberRegister()">Üye Ol</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
  <div class="site-map-box"><h2>Site Şeması</h2><div class="site-map-links">
- <button onclick="openSectionModal('hakkimizda')">Hakkımızda</button><button onclick="openSectionModal('hizmetler')">Çözümler</button><button onclick="openSectionModal('projeler')">Projeler</button><button onclick="openSectionModal('premium')">Premium Üyelik</button><button onclick="openSectionModal('iletisim')">İletişim</button><button onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button><button onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
+ <button onclick="openSectionModal('hakkimizda')">Hakkımızda</button><button onclick="openSectionModal('hizmetler')">Çözümler</button><button onclick="openSectionModal('projeler')">Dijital Merkez</button><button onclick="openSectionModal('premium')">Premium Üyelik</button><button onclick="openSectionModal('iletisim')">İletişim</button><button onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button><button onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
  </div></div>
 </div>
 <div class="home-clock-panel" aria-label="Canlı analog saat">
@@ -242,7 +242,7 @@ section{padding:60px 6%}
 
 <section class="access-note content-modal" id="erisim-bilgisi">
 <h2 class="section-title">TeknoMB Soft Üyelik Sistemi</h2>
-<p class="section-desc">Sistemimizde yapay zekâ araçları, mobil uygulamalar, web çözümleri, dijital rehberler ve kullanıcıya özel çalışma alanları bulunur. Ziyaretçiler bu alanların tanıtımını ve açıklamalarını üye olmadan inceleyebilir. Ancak sistem özelliklerini kullanmak için ücretsiz üyelik oluşturup giriş yapmanız gerekir. Premium özellikler ise ayrıca Premium üyelik kapsamına alınacaktır.</p>
+<p class="section-desc">TeknoMB Soft; resmî dijital hizmet kısayollarını, kendi medya yayınlarını ve geliştirdiği yazılım ürünlerini tek merkezde bir araya getiren bağımsız bir teknoloji platformudur.</p>
 <a class="btn" href="#uye-giris" onclick="openMemberLogin(event)">Ücretsiz Üye Ol / Giriş Yap</a>
 <p class="access-small">Üye olmadan özellikler çalıştırılamaz; yalnızca bilgilendirme içerikleri görüntülenir.</p>
 </section>
@@ -269,14 +269,19 @@ section{padding:60px 6%}
 </section>
 
 <section class="about content-modal" id="projeler">
-<h2 class="section-title">Projelerimiz</h2>
-<p class="section-desc">Yayında olan çalışmamızı inceleyebilir, geliştirme gündemimizdeki ürün fikirlerini takip edebilirsiniz. Planlanan projeler tamamlanmadan kullanıma açık ürün olarak sunulmaz.</p>
+<h2 class="section-title">TeknoMB Dijital Merkez</h2>
+<p class="section-desc">Günlük dijital hizmetlere tek noktadan ulaş. Resmî kurum bağlantıları ilgili kurumların kendi sitelerine yönlendirir; TeknoMB Soft bu kurumların resmî temsilcisi değildir.</p>
 <div class="cards">
-<a class="card" href="/diyanet-atama.html" data-members-only="true" onclick="return requireMember(event)" style="display:block;color:inherit;text-decoration:none"><div class="symbol">▤</div><h3>Diyanet Atama Rehberi</h3><p>Diyanet personel alımları, sınavlar, başvuru şartları, tercih ve atama süreçleri hakkında düzenli içerik sunmayı amaçlayan çevrim içi rehber.</p><span class="tag">YAYINDA · REHBERİ AÇ →</span></a>
-<div class="card"><div class="symbol">♫</div><h3>Kur'an-ı Kerim Ses Stüdyosu</h3><p>Kur'an-ı Kerim tilaveti ve meal seslendirmelerine yönelik dijital bir çalışma alanı fikri. İçerik ve teknik geliştirme süreci planlama aşamasındadır.</p><span class="tag">PROJE FİKRİ</span></div>
-<div class="card"><div class="symbol">▣</div><h3>Dijital Kitap ve Okuma Uygulaması</h3><p>Kitapları dijital ortamda düzenlemeyi ve okuma deneyimini kolaylaştırmayı hedefleyen mobil uygulama fikri.</p><span class="tag">PLANLANAN</span></div>
-<div class="card"><div class="symbol">✧</div><h3>Yapay Zekâ Destekli Araçlar</h3><p>Günlük görevleri kolaylaştıran, anlaşılır arayüzlere sahip yapay zekâ destekli araçlar geliştirme hedefi.</p><span class="tag">ARAŞTIRMA VE PLANLAMA</span></div>
+<a class="card" href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener noreferrer"><div class="symbol">✚</div><h3>MHRS</h3><p>Merkezi Hekim Randevu Sistemi resmî sitesi.</p><span class="tag">RESMÎ SİTEYİ AÇ ↗</span></a>
+<a class="card" href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener noreferrer"><div class="symbol">▣</div><h3>e-Devlet Kapısı</h3><p>Kamu hizmetlerine resmî erişim noktası.</p><span class="tag">RESMÎ SİTEYİ AÇ ↗</span></a>
+<a class="card" href="https://www.turkiye.gov.tr/saglik-bakanligi" target="_blank" rel="noopener noreferrer"><div class="symbol">＋</div><h3>Sağlık Bakanlığı</h3><p>Sağlık Bakanlığının e-Devlet hizmetleri.</p><span class="tag">HİZMETLERİ AÇ ↗</span></a>
+<a class="card" href="https://www.cimer.gov.tr/" target="_blank" rel="noopener noreferrer"><div class="symbol">✉</div><h3>CİMER</h3><p>Resmî başvuru ve iletişim platformu.</p><span class="tag">RESMÎ SİTEYİ AÇ ↗</span></a>
+<div class="card"><div class="symbol">▤</div><h3>MB Gazetesi</h3><p>TeknoMB Soft haber ve teknoloji yayın platformu. Yayına hazırlık aşamasında.</p><span class="tag">YAKINDA</span></div>
+<div class="card"><div class="symbol">♫</div><h3>MB Radyo</h3><p>TeknoMB Soft dijital radyo yayın alanı.</p><span class="tag">YAKINDA</span></div>
+<div class="card"><div class="symbol">▶</div><h3>MB Kanal</h3><p>TeknoMB Soft video ve yayın platformu.</p><span class="tag">YAKINDA</span></div>
+<div class="card"><div class="symbol">✦</div><h3>TeknoMB AI</h3><p>Yapay zekâ destekli dijital yardımcılar ve yazılım projeleri.</p><span class="tag">GELİŞTİRİLİYOR</span></div>
 </div>
+<p class="section-desc" style="margin-top:28px">Resmî kurumların giriş, kimlik doğrulama ve işlem adımları kendi güvenli sitelerinde tamamlanır. Şifrelerini veya doğrulama kodlarını TeknoMB Soft ile paylaşma.</p>
 </section>
 
 <section class="content-modal" id="calisma-sureci">
@@ -341,7 +346,7 @@ section{padding:60px 6%}
     <button type="button" class="member-nav-item" onclick="memberNavigate('ai',this)">✦ <span>Yapay Zekâ Asistanı</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('projects',this)">▣ <span>Projeler</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('premium',this)">◆ <span>Premium</span></button>
-    <button type="button" class="member-nav-item" onclick="memberNavigate('announcements',this)">▤ <span>Duyurular</span></button>
+    
     <button type="button" class="member-nav-item" onclick="memberNavigate('account',this)">⚙ <span>Hesap İşlemleri</span></button>
     <button type="button" class="member-nav-item logout-nav" onclick="logout()">↪ <span>Güvenli Çıkış</span></button>
   </aside>
@@ -373,7 +378,7 @@ section{padding:60px 6%}
         <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
         <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
         <button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>AI ile sohbet et</small></button>
-        <button type="button" onclick="memberNavigate('projects')"><b>▣</b><strong>Projeler</strong><small>Proje alanını incele</small></button>
+        <button type="button" onclick="goHome();openSectionModal('projeler')"><b>▣</b><strong>Dijital Merkez</strong><small>Resmî hizmetler ve MB medya</small></button>
         <button type="button" onclick="memberNavigate('premium')"><b>◆</b><strong>Premium</strong><small>Premium üyelik bilgileri</small></button>
       </div>
     </div>
@@ -384,9 +389,9 @@ section{padding:60px 6%}
       <label for="profilePhoneInput">Telefon</label><input id="profilePhoneInput" type="tel" maxlength="30" autocomplete="tel">
       <button type="button" onclick="saveMemberProfile()">Bilgilerimi Kaydet</button><p id="profileMessage" class="member-muted" role="status"></p>
     </div>
-    <div class="member-view" id="memberView-solutions"><h2>Çözümler</h2><p class="member-muted">TeknoMB Soft çalışma alanları.</p><div class="member-quick-grid"><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>Türkçe AI sohbet alanını aç</small></button><button type="button" onclick="window.open('diyanet-atama.html','_blank','noopener')"><b>▤</b><strong>Diyanet Atama Rehberi</strong><small>Başvuru ve atama rehberini aç</small></button></div></div>
+    <div class="member-view" id="memberView-solutions"><h2>Dijital Merkez</h2><p class="member-muted">MHRS, e-Devlet ve diğer resmî hizmetlere ana sayfadaki kısayollardan ulaşabilirsin.</p><div class="member-quick-grid"><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>TeknoMB AI sohbet alanı</small></button><button type="button" onclick="goHome();openSectionModal('projeler')"><b>▣</b><strong>Resmî Hizmetler</strong><small>Dijital Merkez kısayolları</small></button></div></div>
     <div class="member-view" id="memberView-ai"><h2>Yapay Zekâ Asistanı</h2><p class="member-muted">TeknoMB Soft AI asistanına sorunu yaz.</p><div class="member-ai-chat"><div id="memberAiMessages" class="member-ai-messages" aria-live="polite"><div class="member-ai-bubble assistant">Merhaba! Ben TeknoMB Soft yapay zekâ asistanıyım. Sana nasıl yardımcı olabilirim?</div></div><div class="member-ai-compose"><textarea id="memberAiInput" rows="3" maxlength="3000" placeholder="Mesajını yaz..."></textarea><button id="memberAiSend" type="button" onclick="sendMemberAiMessage()">Gönder</button></div><p id="memberAiStatus" class="member-muted" role="status"></p></div></div>
-    <div class="member-view" id="memberView-projects"><h2>Projeler</h2><p class="member-muted">Yayındaki proje ve rehberleri buradan açabilirsin.</p><div class="member-quick-grid"><button type="button" onclick="window.open('diyanet-atama.html','_blank','noopener')"><b>▤</b><strong>Diyanet Atama Rehberi</strong><small>Yayındaki rehberi aç</small></button><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>TeknoMB AI</strong><small>Yapay zekâ asistanına geç</small></button></div></div>
+    <div class="member-view" id="memberView-projects"><h2>MB Medya</h2><p class="member-muted">MB Gazetesi, MB Radyo ve MB Kanal yayınları hazırlık aşamasındadır.</p></div>
     <div class="member-view" id="memberView-premium"><h2>Üyelik Durumum</h2><p class="member-muted">Hesabının güncel üyelik bilgileri.</p><div class="member-info"><strong>Üyelik seviyesi:</strong> <span id="memberTierValue">Ücretsiz</span><br><strong>Durum:</strong> <span id="memberStatusValue">Aktif</span></div><p class="member-muted" style="margin-top:18px">Premium paket ve güvenli ödeme sistemi henüz satışa açılmadı. Ödeme alınmadığı için bu bölümden ücretli üyelik satın alma işlemi yapılamaz.</p></div>
     <div class="member-view" id="memberView-announcements"><h2>Duyurular</h2><p class="member-muted">Yayımlanmış duyurular burada listelenir.</p><div id="memberAnnouncements" class="member-announcements"><p class="member-muted">Duyurular yükleniyor...</p></div></div>
     <div class="member-view" id="memberView-account">
@@ -433,9 +438,9 @@ section{padding:60px 6%}
 
 <footer>
 <strong>TEKNOMB SOFT</strong><br>
-Yazılım, yapay zekâ ve mobil teknolojilerle dijital çözümler geliştiriyoruz.<br>
+Yazılım • Teknoloji • Dijital Hizmetler • MB Medya<br>
 <a href="mailto:teknombsoft@gmail.com">teknombsoft@gmail.com</a><br>
-© 2026 TeknoMB Soft. Tüm hakları saklıdır.
+© 2026 TeknoMB Soft. Tüm hakları saklıdır. İzinsiz kopyalama, çoğaltma ve ticari kullanım yasaktır.<br><a href="/gizlilik.html">Gizlilik ve KVKK Bilgilendirmesi</a> · <a href="/kullanim-kosullari.html">Kullanım Koşulları ve Fikrî Haklar</a>
 </footer>
 
 <script>
@@ -797,10 +802,10 @@ function memberNavigate(view,button){
   if(target) target.classList.add("active");
   document.querySelectorAll("#memberPanel .member-nav-item").forEach(item=>item.classList.remove("active"));
   if(button) button.classList.add("active");
-  const titles={dashboard:"Ana Sayfa",profile:"Profilim",solutions:"Çözümler",ai:"Yapay Zekâ Asistanı",projects:"Projeler",premium:"Premium Üyelik",announcements:"Duyurular",account:"Hesap İşlemleri"};
+  const titles={dashboard:"Ana Sayfa",profile:"Profilim",solutions:"Dijital Merkez",ai:"Yapay Zekâ Asistanı",projects:"MB Medya",premium:"Üyelik Durumum",account:"Hesap İşlemleri"};
   const title=el("memberPanel").querySelector(".member-topbar strong");
   if(title) title.textContent=titles[view]||"TeknoMB Soft";
-  if(view==="announcements") loadMemberAnnouncements();
+  
   if(window.matchMedia("(max-width:700px)").matches){
     el("memberPanel").classList.add("menu-collapsed");
     el("memberSidebar").setAttribute("aria-hidden","true");
