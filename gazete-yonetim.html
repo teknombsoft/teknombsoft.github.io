@@ -47,7 +47,7 @@ $("articleForm").onsubmit=async e=>{e.preventDefault();$("saveBtn").disabled=tru
 $("publishBtn").onclick=async()=>{ $("publishBtn").disabled=true;try{await saveArticle(true)}catch(e){setStatus("formStatus","Yayımlanamadı: "+e.message)}finally{$("publishBtn").disabled=false}};
 $("newBtn").onclick=()=>resetForm();
 $("refreshBtn").onclick=loadArticles;
-$("coverFile").onchange=()=>{const f=$("coverFile").files[0];if(f){$("coverPreview").src=URL.createObjectURL(f);$("coverPreview").classList.remove("hidden")}};
+$("coverFile").onchange=()=>{const f=$("coverFile").files[0];if(f){$("coverPreview").src=window.URL.createObjectURL(f);$("coverPreview").classList.remove("hidden")}};
 window.publishArticle=async id=>{if(!confirm("Bu haberi MB Gazetesi'nde yayımlamak istiyor musun?"))return;const {error}=await db.from("mb_gazete_articles").update({status:"published",published_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id);if(error)alert(error.message);else await loadArticles()};
 window.archiveArticle=async id=>{const {error}=await db.from("mb_gazete_articles").update({status:"archived",updated_at:new Date().toISOString()}).eq("id",id);if(error)alert(error.message);else await loadArticles()};
 window.deleteArticle=async id=>{if(!confirm("Bu haber kaydını kalıcı olarak silmek istiyor musun?"))return;const {error}=await db.from("mb_gazete_articles").delete().eq("id",id);if(error)alert(error.message);else await loadArticles()};
