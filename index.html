@@ -1019,7 +1019,21 @@ async function resetPassword(){
     "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.");
 }
 
+function isAdminIdentity(user){
+  return !!user && String(user.email||"").toLowerCase()==="teknombsoft@gmail.com";
+}
 db.auth.onAuthStateChange((event,session)=>{
+  if(isAdminIdentity(session?.user)){
+    activeUser=false;
+    syncHeaderMemberLink(null);
+    el("memberPanel").style.display="none";
+    el("memberPanel").classList.add("hidden");
+    el("accountRecoveryChoices").classList.remove("hidden");
+    el("authForm").classList.remove("hidden");
+    el("memberMessage").textContent="Yönetici hesabı üye panelinde kullanılamaz. Yönetici paneline ayrı giriş yapın.";
+    db.auth.signOut();
+    return;
+  }
   activeUser = !!session?.user;
   syncHeaderMemberLink(session?.user || null);
   if(session?.user){
@@ -1039,6 +1053,12 @@ db.auth.onAuthStateChange((event,session)=>{
 initHomeClock();
 (async function checkSession(){
   const {data,error} = await db.auth.getSession();
+  if(!error && isAdminIdentity(data.session?.user)){
+    await db.auth.signOut();
+    activeUser=false;
+    syncHeaderMemberLink(null);
+    return;
+  }
   activeUser = !!data.session?.user;
   syncHeaderMemberLink(data.session?.user || null);
   if(!error && data.session){
