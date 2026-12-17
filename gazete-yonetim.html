@@ -29,7 +29,7 @@
 </div></main>
 <script>
 if(!window.supabase){const s=document.getElementById("loginStatus");if(s)s.textContent="Giriş sistemi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.";}else{
-const URL="https://ebzjskccvyzpvcgwugqg.supabase.co",KEY="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB",db=window.supabase.createClient(URL,KEY);
+const URL="https://ebzjskccvyzpvcgwugqg.supabase.co",KEY="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB",db=window.supabase.createClient(URL,KEY,{auth:{storageKey:"teknomb_admin_auth"}});
 const $=id=>document.getElementById(id);let currentUser=null,articles=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify=s=>s.toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)+"-"+Date.now().toString(36);
