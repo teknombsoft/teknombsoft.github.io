@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071525"/><stop offset="1" stop-color="#174b70"/></linearGradient><linearGradient id="line" x2="1"><stop stop-color="#35bdf1"/><stop offset="1" stop-color="#a9eaff"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="1030" cy="100" r="260" fill="#35bdf1" opacity=".08"/><circle cx="160" cy="590" r="300" fill="#35bdf1" opacity=".06"/>
+<rect x="55" y="55" width="1090" height="520" rx="24" fill="none" stroke="#55cfff" stroke-opacity=".45" stroke-width="2"/>
+<text x="100" y="150" fill="#8cdefc" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="8">TEKNOMB SOFT SUNAR</text>
+<text x="100" y="300" fill="#ffffff" font-family="Georgia,serif" font-size="112" font-weight="700">MB GAZETESİ</text>
+<path d="M100 345H1100" stroke="url(#line)" stroke-width="5"/>
+<text x="100" y="415" fill="#e9f8ff" font-family="Arial,sans-serif" font-size="32">GÜNDEMİN, TEKNOLOJİNİN VE YARININ SESİ</text>
+<text x="100" y="510" fill="#8cdefc" font-family="Arial,sans-serif" font-size="22" letter-spacing="3">DİJİTAL GAZETE • HABER • BİLİM • YAPAY ZEKÂ</text>
+</svg>
