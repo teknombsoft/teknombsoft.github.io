@@ -1033,6 +1033,7 @@ function initHomeClock(){
 }
 async function showMember(user){
   if(!user) return;
+  if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
   activeUser = true;
   syncHeaderMemberLink(user);
 
@@ -1142,10 +1143,13 @@ initHomeClock();
   activeUser = !!data.session?.user;
   syncHeaderMemberLink(data.session?.user || null);
   if(!error && data.session){
+    if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
     showMember(data.session.user);
     if(localStorage.getItem("teknomb_transfer_pending") === "1"){
       completeMemberTransfer(true);
     }
+  }else if(!error && new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){
+    openMemberRegister("Site Kurucu");
   }
 })();
 </script>
