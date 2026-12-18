@@ -67,6 +67,37 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
   .tm-admin-page .cms-grid{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+
+/* Son katman: yönetici sayfasının genel header kuralları ortak üst çubuğa sızmasın */
+<style id="admin-layout-final-override">
+html,body.tm-admin-page{width:100%;max-width:100%;overflow-x:hidden}
+body.tm-admin-page{margin:0!important;padding:76px 0 0 258px!important;min-height:100vh}
+body.tm-admin-page>header:not(.tm-topbar){
+  position:relative!important;inset:auto!important;top:0!important;left:auto!important;
+  right:auto!important;transform:none!important;display:flex!important;
+  flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-height:66px!important;margin:0!important;
+  padding:14px clamp(14px,3vw,34px)!important;z-index:2!important;
+}
+body.tm-admin-page>.wrap{display:block!important;position:relative;width:100%!important;max-width:1180px!important;margin:24px auto 48px!important;padding:0 clamp(14px,2.5vw,28px)!important}
+body.tm-admin-page .tm-topbar{position:fixed!important;top:0!important;left:258px!important;right:0!important;height:76px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:0 clamp(16px,3vw,38px)!important}
+body.tm-admin-page .tm-sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;width:258px!important}
+body.tm-admin-page .tm-topbar-title{margin-right:auto}
+body.tm-admin-page #dashboard{width:100%;min-width:0}
+body.tm-admin-page #dashboard>.card{width:100%;max-width:100%;margin-left:0;margin-right:0}
+@media(max-width:900px){
+ body.tm-admin-page{padding:68px 0 0!important}
+ body.tm-admin-page .tm-topbar{left:0!important;height:68px!important;padding:0 14px!important}
+ body.tm-admin-page .tm-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}
+ body.tm-admin-page.tm-menu-open .tm-sidebar{transform:translateX(0)}
+}
+@media(max-width:600px){
+ body.tm-admin-page>header:not(.tm-topbar){flex-direction:row!important;align-items:center!important}
+ body.tm-admin-page>header:not(.tm-topbar)>div{width:auto!important;justify-content:flex-end}
+ body.tm-admin-page>.wrap{margin:18px auto 36px!important;padding:0 12px!important}
+ body.tm-admin-page .card{padding:16px!important}
+}
+</style>
 </head>
 <body class="tm-admin-page">
 <header><strong>TEKNOMB SOFT · YÖNETİM</strong><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button id="topLogoutBtn" type="button" style="display:none;background:#a83245;border:1px solid #e16b7a">Güvenli çıkış</button><a href="/">Ana siteye dön</a></div></header>
