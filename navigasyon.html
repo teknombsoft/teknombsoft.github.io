@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="TeknoMB Navi - gerçek GPS konumu, yol ağı üzerinden rota ve sesli yönlendirme.">
+<meta name="application-name" content="TeknoMB Navi">
+<title>TeknoMB Navi | TeknoMB Soft</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/assets/site-shell.css?v=3">
+<style>
+:root{color-scheme:dark;--nav-bg:#071426;--nav-panel:#10243d;--nav-line:#285273;--nav-blue:#42c8ff;--nav-cyan:#36d6c8;--nav-text:#f2f8ff;--nav-muted:#a9bfd3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#123653 0,#071426 58%);color:var(--nav-text);font:15px Arial,sans-serif}
+.navi-shell{max-width:1500px;margin:0 auto;padding:22px clamp(12px,2.5vw,32px) 40px}
+.navi-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.navi-brand{display:flex;align-items:center;gap:12px}.navi-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#42c8ff,#36d6c8);color:#052039;font-size:25px;font-weight:900;box-shadow:0 8px 25px #21b9ec44}
+.navi-brand strong{display:block;font-size:20px;letter-spacing:.5px}.navi-brand small{display:block;color:#9ebbd1;font-size:10px;letter-spacing:2px;margin-top:4px}
+.navi-status{display:flex;align-items:center;gap:8px;color:#b6d0e3;font-size:12px}.status-dot{width:8px;height:8px;border-radius:50%;background:#e5b65d;box-shadow:0 0 9px #e5b65d}
+.navi-grid{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:16px;align-items:stretch}
+.navi-panel{background:linear-gradient(160deg,#102943,#0b1c30);border:1px solid var(--nav-line);border-radius:18px;padding:18px;box-shadow:0 15px 42px #0003}
+.navi-panel h1{font-size:23px;margin:0 0 7px}.navi-sub{color:var(--nav-muted);font-size:12px;line-height:1.6;margin:0 0 18px}
+.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;color:#bcd3e5;font-weight:700}.field input,.field select{width:100%;padding:13px 14px;border:1px solid #345773;border-radius:10px;background:#07182a;color:#f4f9ff;font-size:14px;outline:none}.field input:focus,.field select:focus{border-color:var(--nav-blue);box-shadow:0 0 0 3px #42c8ff20}
+.route-input-wrap{display:flex;gap:8px}.route-input-wrap input{min-width:0;flex:1}.small-btn,.action-btn{border:1px solid #397293;border-radius:10px;background:#123553;color:#effaff;padding:11px 13px;font-weight:700;cursor:pointer}.small-btn{white-space:nowrap}.action-btn.primary{background:linear-gradient(100deg,#138cc9,#19a99f);border:0}.action-btn:disabled,.small-btn:disabled{opacity:.55;cursor:wait}
+.mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.mode-btn{padding:10px 6px;border:1px solid #315575;border-radius:9px;background:#0a1c30;color:#c6d9e8;font-size:12px;cursor:pointer}.mode-btn[aria-pressed=true]{border-color:#42c8ff;background:#123d5c;color:#fff;box-shadow:inset 0 0 0 1px #42c8ff55}
+.button-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.button-row .action-btn{font-size:13px}
+.info-strip{display:flex;justify-content:space-between;gap:8px;margin:14px 0;padding:13px;border:1px solid #2c526f;border-radius:12px;background:#0a1b2e}.info-strip div{display:grid;gap:4px}.info-strip small{font-size:10px;color:#92aec4}.info-strip strong{font-size:16px;color:#f3fbff;font-variant-numeric:tabular-nums}
+#naviMessage{min-height:38px;margin-top:12px;padding:10px 12px;border-radius:9px;background:#0b1d31;color:#a9c5d9;font-size:12px;line-height:1.55;border:1px solid #254663}
+#naviMessage.error{color:#ffc0c0;border-color:#814b52}#naviMessage.good{color:#a8f0d1;border-color:#286b5a}
+#steps{display:grid;gap:7px;max-height:260px;overflow:auto;margin-top:12px}.step{display:flex;gap:10px;padding:10px;border:1px solid #254663;border-radius:9px;background:#0a1b2d;color:#dcebf6;font-size:12px;line-height:1.5}.step.active{border-color:#42c8ff;background:#12334e}.step-num{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#164466;color:#8fe0ff;font-weight:800}
+.map-wrap{position:relative;min-height:590px;border:1px solid #285273;border-radius:18px;overflow:hidden;background:#0c2034;box-shadow:0 18px 50px #0005}
+#map{height:100%;min-height:590px;width:100%;z-index:1}.map-overlay{position:absolute;z-index:500;left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 28px)}.map-chip{padding:9px 11px;border:1px solid #ffffff33;border-radius:10px;background:#071426eF;color:#effaff;font-size:11px;box-shadow:0 5px 18px #0004}
+.leaflet-container{font:13px Arial,sans-serif}.leaflet-control-attribution{font-size:10px!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#10243d;color:#fff}.leaflet-control-zoom a{background:#10243d!important;color:#fff!important;border-color:#315575!important}
+.current-pin{width:18px;height:18px;border-radius:50%;background:#25baff;border:4px solid #fff;box-shadow:0 0 0 7px #25baff44,0 2px 8px #0008}
+.destination-pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#26c7a5;border:3px solid #fff;box-shadow:0 2px 8px #0008}
+.navi-note{margin:15px 0 0;color:#89a9c2;font-size:11px;line-height:1.7}
+details.provider-settings{margin-top:15px;border-top:1px solid #254663;padding-top:12px}details.provider-settings summary{cursor:pointer;color:#9edfff;font-size:12px;font-weight:700}details.provider-settings p{font-size:11px;line-height:1.6;color:#91abc1}details.provider-settings input{width:100%;padding:10px;margin:5px 0 8px;border:1px solid #345773;border-radius:8px;background:#07182a;color:white}
+@media(max-width:900px){body{padding-left:0!important}.navi-grid{grid-template-columns:1fr}.map-wrap,#map{min-height:52vh}.navi-panel{order:2}.map-wrap{order:1}.navi-shell{padding-top:12px}}
+@media(max-width:480px){.navi-head{align-items:flex-start}.navi-status{font-size:10px}.navi-brand strong{font-size:17px}.navi-brand small{font-size:9px}.navi-panel{padding:14px}.map-wrap,#map{min-height:48vh}.button-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="navi-shell">
+  <header class="navi-head">
+    <a class="navi-brand" href="/"><span class="navi-mark">⌖</span><span><strong>TeknoMB Navi</strong><small>GERÇEK YOL · GERÇEK KONUM</small></span></a>
+    <div class="navi-status"><span class="status-dot" id="gpsDot"></span><span id="gpsStatus">Konum bekleniyor</span></div>
+  </header>
+  <div class="navi-grid">
+    <section class="navi-panel" aria-label="Rota ayarları">
+      <h1>Nereye gitmek istersin?</h1>
+      <p class="navi-sub">Telefonunun GPS konumunu ve gerçek yol ağı verilerini kullanarak rota oluştur.</p>
+      <div class="field"><label for="startPoint">Başlangıç noktası</label><div class="route-input-wrap"><input id="startPoint" value="Konumum" autocomplete="street-address"><button class="small-btn" id="useLocation" type="button" aria-label="Mevcut konumu kullan">◎</button></div></div>
+      <div class="field"><label for="destination">Varış noktası</label><input id="destination" placeholder="Adres, yer veya şehir yaz" autocomplete="street-address"></div>
+      <div class="field"><label for="travelMode">Ulaşım türü</label><div class="mode-row" role="group" aria-label="Ulaşım türü"><button class="mode-btn" data-mode="driving" aria-pressed="true" type="button">🚗 Araç</button><button class="mode-btn" data-mode="cycling" aria-pressed="false" type="button">🚲 Bisiklet</button><button class="mode-btn" data-mode="foot" aria-pressed="false" type="button">🚶 Yaya</button></div></div>
+      <button class="action-btn primary" id="buildRoute" type="button" style="width:100%">Gerçek rotayı hesapla</button>
+      <div class="info-strip"><div><small>ROTA MESAFESİ</small><strong id="distance">—</strong></div><div><small>TAHMİNİ SÜRE</small><strong id="duration">—</strong></div><div><small>TRAFİK</small><strong style="font-size:12px">Veri yok</strong></div></div>
+      <div class="button-row"><button class="action-btn" id="startNavigation" type="button" disabled>▶ Navigasyonu başlat</button><button class="action-btn" id="stopNavigation" type="button" disabled>■ Durdur</button></div>
+      <div class="button-row"><button class="action-btn" id="speakToggle" type="button" aria-pressed="true">🔊 Sesli yönlendirme açık</button><button class="action-btn" id="centerMap" type="button">◎ Haritaya odaklan</button></div>
+      <div id="naviMessage" role="status" aria-live="polite">Başlamak için konum izni ver ve bir varış noktası gir.</div>
+      <div id="steps" aria-label="Rota talimatları"></div>
+      <details class="provider-settings"><summary>Gelişmiş harita / rota sunucusu ayarları</summary><p>Varsayılan servisler geliştirme ve düşük hacimli deneme içindir. Yayın öncesinde kendi barındırdığımız veya kullanım hakkı alınmış servis adresleriyle değiştirilmelidir.</p><label for="routerUrl" style="font-size:11px;color:#b9d2e4">OSRM uyumlu rota sunucusu</label><input id="routerUrl" placeholder="https://rota.ornek.com"><label for="tileUrl" style="font-size:11px;color:#b9d2e4">XYZ harita karo adresi</label><input id="tileUrl" placeholder="https://{s}.tile.provider.com/{z}/{x}/{y}.png"><button class="small-btn" id="saveProviders" type="button">Ayarları kaydet</button><p>Bu ayarlar bu cihazın tarayıcısında saklanır. API anahtarı içeren adresleri ortak cihazlarda kullanma.</p></details>
+      <p class="navi-note">GPS doğruluğu cihaz, izin ve açık hava koşullarına bağlıdır. Bu sürümde canlı trafik, hız kamerası uyarısı ve çevrimdışı harita bulunmaz. Sürüş sırasında telefonu kullanma; yönlendirmeleri güvenli şekilde takip et.</p>
+    </section>
+    <section class="map-wrap" aria-label="Canlı harita">
+      <div class="map-overlay"><span class="map-chip" id="mapMode">Araç rotası</span><span class="map-chip" id="mapStatus">Gerçek harita bağlantısı bekleniyor</span></div>
+      <div id="map" role="application" aria-label="Navigasyon haritası"></div>
+    </section>
+  </div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/assets/site-shell.js?v=3" defer></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const DEFAULT_ROUTER='https://router.project-osrm.org';
+const DEFAULT_TILES='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+let router=localStorage.getItem('tmn_router')||DEFAULT_ROUTER;
+let tileTemplate=localStorage.getItem('tmn_tiles')||DEFAULT_TILES;
+let mode='driving',map=null,tileLayer=null,currentMarker=null,destinationMarker=null,routeLayer=null,watchId=null,currentPosition=null,routeSteps=[],stepIndex=0,routeReady=false,voiceOn=true,lastGeoSearch=0;
+const modeNames={driving:'Araç',cycling:'Bisiklet',foot:'Yaya'};
+function message(text,type=''){const el=$('naviMessage');el.textContent=text;el.className=type}
+function setGps(text,ok=false){$('gpsStatus').textContent=text;$('gpsDot').style.background=ok?'#55e0a5':'#e5b65d';$('gpsDot').style.boxShadow=ok?'0 0 9px #55e0a5':'0 0 9px #e5b65d'}
+function initMap(){if(!window.L){message('Harita kütüphanesi yüklenemedi. İnternet bağlantını kontrol et.','error');return}map=L.map('map',{zoomControl:true}).setView([39.0,35.0],6);tileLayer=L.tileLayer(tileTemplate,{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap katkıcıları</a>'}).addTo(map);$('mapStatus').textContent='Harita hazır';}
+function icon(html){return L.divIcon({className:'',html,iconSize:[24,24],iconAnchor:[12,12]})}
+function haversine(a,b){const R=6371000,rad=x=>x*Math.PI/180,dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function formatDistance(m){return m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m'}
+function formatDuration(s){const min=Math.max(1,Math.round(s/60));return min>=60?Math.floor(min/60)+' sa '+(min%60)+' dk':min+' dk'}
+function speak(text){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=0.94;window.speechSynthesis.speak(u)}
+function maneuverText(m){const type=m?.type||'continue',mod=m?.modifier||'';const mapText={turn:{left:'Sola dön',right:'Sağa dön',straight:'Düz devam et',uturn:'U dönüşü yap',slight_left:'Hafif sola dön',slight_right:'Hafif sağa dön',sharp_left:'Keskin sola dön',sharp_right:'Keskin sağa dön'},new_name:'Yola devam et',depart:'Yola çık',arrive:'Hedefine ulaştın',merge:'Yola katıl',fork:'Yol ayrımında yönünü seç',roundabout:'Döner kavşaktan çık',rotary:'Döner kavşaktan çık',continue:'Düz devam et',end_of_road:'Yol sonunda yön değiştir',on_ramp:'Bağlantı yoluna gir',off_ramp:'Çıkış yoluna gir'};return mapText[type]?.[mod]||mapText[type]||'Yola devam et'}
+function renderSteps(steps){$('steps').innerHTML='';steps.forEach((s,i)=>{const el=document.createElement('div');el.className='step'+(i===stepIndex?' active':'');el.id='step-'+i;const name=s.name?' · '+s.name:'';el.innerHTML='<span class="step-num">'+(i+1)+'</span><span>'+escapeHtml(maneuverText(s.maneuver))+escapeHtml(name)+' <small style="color:#8eabc4">('+formatDistance(s.distance)+')</small></span>';$('steps').append(el)})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function geocode(query){const now=Date.now();if(now-lastGeoSearch<1100)await new Promise(r=>setTimeout(r,1100-(now-lastGeoSearch)));lastGeoSearch=Date.now();const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=tr&q='+encodeURIComponent(query);const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('Adres arama servisi yanıt vermedi.');const data=await res.json();if(!data.length)throw new Error('Bu adres bulunamadı: '+query);return {lat:Number(data[0].lat),lon:Number(data[0].lon),label:data[0].display_name}}
+function getPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error('Bu cihaz konum servisini desteklemiyor.'));navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy}),e=>reject(new Error(e.code===1?'Konum izni verilmedi. Tarayıcı ayarlarından izin ver.':e.code===2?'Konum bulunamadı. GPS ve konum hizmetini aç.':'Konum isteği zaman aşımına uğradı.')), {enableHighAccuracy:true,timeout:20000,maximumAge:5000})})}
+async function buildRoute(){const destText=$('destination').value.trim();if(!destText){message('Lütfen varış adresini yaz.','error');return}const btn=$('buildRoute');btn.disabled=true;btn.textContent='Rota hesaplanıyor…';try{message('GPS konumu alınıyor…');let start;if(!$('startPoint').value.trim()||$('startPoint').value.trim().toLocaleLowerCase('tr-TR')==='konumum'){start=await getPosition();currentPosition=[start.lat,start.lon];setGps('GPS konumu alındı',true)}else{const s=await geocode($('startPoint').value.trim());start=s;currentPosition=[s.lat,s.lon]}message('Varış adresi aranıyor…');const dest=await geocode(destText);const profile=mode==='driving'?'driving':mode==='cycling'?'bike':'foot';const url=router.replace(/\/$/,'')+'/route/v1/'+profile+'/'+start.lon+','+start.lat+';'+dest.lon+','+dest.lat+'?overview=full&geometries=geojson&steps=true&alternatives=true';message('Gerçek yol ağı üzerinden rota hesaplanıyor…');const res=await fetch(url);if(!res.ok)throw new Error('Rota servisi yanıt vermedi (HTTP '+res.status+'). Daha sonra tekrar dene.');const data=await res.json();if(data.code!=='Ok'||!data.routes?.length)throw new Error('Bu ulaşım türü için uygun yol rotası bulunamadı.');const route=data.routes[0];if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.geoJSON(route.geometry,{style:{color:'#22b8f0',weight:7,opacity:.92,lineCap:'round',lineJoin:'round'}}).addTo(map);if(currentMarker)map.removeLayer(currentMarker);if(destinationMarker)map.removeLayer(destinationMarker);currentMarker=L.marker([start.lat,start.lon],{icon:icon('<div class="current-pin"></div>')}).addTo(map).bindPopup('Başlangıç');destinationMarker=L.marker([dest.lat,dest.lon],{icon:icon('<div class="destination-pin"></div>')}).addTo(map).bindPopup('Varış: '+escapeHtml(destText));map.fitBounds(routeLayer.getBounds(),{padding:[35,35]});$('distance').textContent=formatDistance(route.distance);$('duration').textContent=formatDuration(route.duration);$('startNavigation').disabled=false;routeSteps=route.legs?.[0]?.steps||[];stepIndex=0;renderSteps(routeSteps);routeReady=true;$('mapMode').textContent=modeNames[mode]+' rotası';$('mapStatus').textContent='Yol ağı rotası hazır';message('Rota gerçek yol ağı üzerinden oluşturuldu. Navigasyonu başlatabilirsin.','good');}catch(e){message(e.message||'Rota oluşturulamadı.','error')}finally{btn.disabled=false;btn.textContent='Gerçek rotayı hesapla'}}
+function onPosition(p){currentPosition=[p.coords.latitude,p.coords.longitude];setGps('GPS aktif · ±'+Math.round(p.coords.accuracy)+' m',true);if(currentMarker)currentMarker.setLatLng(currentPosition);else currentMarker=L.marker(currentPosition,{icon:icon('<div class="current-pin"></div>')}).addTo(map);if(watchId!==null&&routeSteps.length){while(stepIndex<routeSteps.length-1){const loc=routeSteps[stepIndex].maneuver?.location;if(!loc)break;const d=haversine(currentPosition,[loc[1],loc[0]]);if(d<38){stepIndex++;renderSteps(routeSteps);const s=routeSteps[stepIndex];speak(maneuverText(s.maneuver)+(s.name?' '+s.name:''));}else break;}}}
+function startNavigation(){if(!routeReady)return;if(!navigator.geolocation){message('GPS bu cihazda desteklenmiyor.','error');return}if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(onPosition,e=>message('GPS bağlantısı kesildi: '+e.message,'error'),{enableHighAccuracy:true,maximumAge:1500,timeout:15000});$('startNavigation').disabled=true;$('stopNavigation').disabled=false;message('Navigasyon başladı. GPS konumun takip ediliyor.','good');if(routeSteps[stepIndex])speak(maneuverText(routeSteps[stepIndex].maneuver)+(routeSteps[stepIndex].name?' '+routeSteps[stepIndex].name:''));}
+function stopNavigation(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;$('startNavigation').disabled=!routeReady;$('stopNavigation').disabled=true;if('speechSynthesis'in window)window.speechSynthesis.cancel();message('Navigasyon durduruldu. Rota haritada kalıyor.')}
+$('useLocation').addEventListener('click',async()=>{try{message('GPS konumu alınıyor…');const p=await getPosition();currentPosition=[p.lat,p.lon];$('startPoint').value='Konumum';if(currentMarker)currentMarker.setLatLng(currentPosition);else currentMarker=L.marker(currentPosition,{icon:icon('<div class="current-pin"></div>')}).addTo(map);map.setView(currentPosition,16);setGps('GPS konumu alındı',true);message('Mevcut konum bulundu.','good')}catch(e){message(e.message,'error')}});
+$('buildRoute').addEventListener('click',buildRoute);$('startNavigation').addEventListener('click',startNavigation);$('stopNavigation').addEventListener('click',stopNavigation);$('centerMap').addEventListener('click',()=>{if(currentPosition)map.setView(currentPosition,16);else map.setView([39,35],6)});
+$('speakToggle').addEventListener('click',()=>{voiceOn=!voiceOn;$('speakToggle').setAttribute('aria-pressed',String(voiceOn));$('speakToggle').textContent=voiceOn?'🔊 Sesli yönlendirme açık':'🔇 Sesli yönlendirme kapalı';if(!voiceOn&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
+document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.mode-btn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('mapMode').textContent=modeNames[mode]+' rotası';routeReady=false;$('startNavigation').disabled=true}));
+$('saveProviders').addEventListener('click',()=>{const r=$('routerUrl').value.trim(),t=$('tileUrl').value.trim();router=r||DEFAULT_ROUTER;tileTemplate=t||DEFAULT_TILES;localStorage.setItem('tmn_router',router);localStorage.setItem('tmn_tiles',tileTemplate);if(tileLayer)map.removeLayer(tileLayer);tileLayer=L.tileLayer(tileTemplate,{maxZoom:19,attribution:'© OpenStreetMap katkıcıları'}).addTo(map);message('Harita ve rota sunucusu ayarları kaydedildi.','good')});
+window.addEventListener('beforeunload',()=>{if(watchId!==null)navigator.geolocation.clearWatch(watchId)});
+initMap();$('routerUrl').value=router==DEFAULT_ROUTER?'':router;$('tileUrl').value=tileTemplate==DEFAULT_TILES?'':tileTemplate;
+})();
+</script>
+</body>
+</html>
