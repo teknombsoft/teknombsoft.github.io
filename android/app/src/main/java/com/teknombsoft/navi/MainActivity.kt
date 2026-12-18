@@ -59,7 +59,7 @@ class MainActivity : AppCompatActivity() {
                 origin: String,
                 callback: GeolocationPermissions.Callback
             ) {
-                if (origin != "https://teknombsoft.github.io/") {
+                if (origin.removeSuffix("/") != "https://teknombsoft.github.io") {
                     callback.invoke(origin, false, false)
                     return
                 }
