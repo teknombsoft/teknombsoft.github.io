@@ -243,6 +243,30 @@ footer{border-top:1px solid #24445f}
 .home-member-box,.site-map-box{padding:18px}.site-map-links{grid-template-columns:1fr 1fr}
 }
 
+
+/* Kurumsal gezinme menüsü */
+.site-header{z-index:1200;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.site-header nav{display:flex;align-items:center;gap:5px;margin-left:auto}
+.nav-group{position:relative}
+.nav-group-toggle{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#dceeff;font:inherit;font-size:13px;cursor:pointer}
+.nav-group-toggle:hover,.nav-group.is-open>.nav-group-toggle{background:#12324d;border-color:#285a79;color:#82dcff}
+.nav-dropdown{display:none;position:absolute;top:calc(100% + 9px);left:0;min-width:230px;padding:8px;border:1px solid #315a77;border-radius:13px;background:#091a2c;box-shadow:0 18px 45px #0009;z-index:1500}
+.nav-group.is-open .nav-dropdown{display:grid;gap:3px}
+.nav-dropdown a{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:8px;color:#d8eafa;font-size:13px;text-decoration:none}
+.nav-dropdown a:hover{background:#143650;color:#83ddff}
+.nav-dropdown small{color:#76b9d9}
+.mobile-nav-toggle{display:none;border:1px solid #376887;border-radius:9px;background:#102b43;color:#eaf8ff;padding:10px 13px;font-weight:700}
+@media(max-width:900px){
+.site-header{display:flex;gap:10px}.header-clock{margin-left:auto}
+.mobile-nav-toggle{display:block}
+.site-header nav{display:none;order:5;flex:1 0 100%;width:100%;margin:0;padding:10px 0 4px;align-items:stretch;flex-direction:column;gap:5px}
+.site-header nav.is-open{display:flex}
+.site-header nav>a,.nav-group-toggle{width:100%;text-align:left;justify-content:space-between}
+.nav-dropdown{position:static;margin:4px 0 6px 10px;box-shadow:none;min-width:0}
+.nav-group{width:100%}
+}
+@media(min-width:901px){.site-header nav{flex-wrap:wrap}.nav-dropdown{max-height:70vh;overflow:auto}}
+
 </style>
 </head>
 <body>
@@ -263,16 +287,16 @@ footer{border-top:1px solid #24445f}
 </svg>
 <div class="header-clock-text"><strong id="headerClockDigital">00:00:00</strong><small id="headerClockDate">Tarih yükleniyor...</small><span><i></i> Canlı saat</span></div>
 </div>
-<nav>
+<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="corporateNav" onclick="toggleCorporateNav(this)"><span aria-hidden="true">☰</span> Menü</button>
+<nav id="corporateNav" aria-label="Ana menü">
 <a class="home-tab" href="#anasayfa" onclick="goHome(event)">Ana Sayfa</a>
-<a href="/hakkimizda.html">Hakkımızda</a>
-<a href="#hizmetler" onclick="openSectionModal('hizmetler',event)">Çözümler</a>
-<a href="#projeler" onclick="openSectionModal('projeler',event)">Dijital Merkez</a>
-<a href="/gazete.html">MB Gazetesi</a>
+<div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Kurumsal <span>⌄</span></button><div class="nav-dropdown"><a href="/hakkimizda.html">Hakkımızda</a><a href="/gizlilik.html">Gizlilik Politikası</a><a href="/kullanim-kosullari.html">Kullanım Koşulları</a><a href="#calisma-sureci" onclick="openSectionModal('calisma-sureci',event)">Çalışma Sürecimiz</a></div></div>
+<div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Hizmetler <span>⌄</span></button><div class="nav-dropdown"><a href="#hizmetler" onclick="openSectionModal('hizmetler',event)">Yazılım ve Web Çözümleri</a><a href="#hizmetler" onclick="openSectionModal('hizmetler',event)">Mobil Uygulamalar</a><a href="#hizmetler" onclick="openSectionModal('hizmetler',event)">Yapay Zekâ</a><a href="#projeler" onclick="openSectionModal('projeler',event)">Dijital Merkez</a></div></div>
+<div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Medya <span>⌄</span></button><div class="nav-dropdown"><a href="/gazete.html">MB Gazetesi</a><a href="#projeler" onclick="openSectionModal('projeler',event)">MB Radyo <small>Yakında</small></a><a href="#projeler" onclick="openSectionModal('projeler',event)">MB Kanal <small>Yakında</small></a></div></div>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
-<a href="#premium" onclick="openSectionModal('premium',event)">Premium Üyelik</a>
+<a href="#premium" onclick="openSectionModal('premium',event)">Premium</a>
 <a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
-<a class="nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetici Girişi</a>
+<a class="nav-button admin-nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetim</a>
 </nav>
 </header>
 
@@ -1120,6 +1144,25 @@ initHomeClock();
     }
   }
 })();
+</script>
+
+<script>
+function toggleCorporateNav(button){
+ const nav=document.getElementById('corporateNav');
+ const open=nav.classList.toggle('is-open');
+ button.setAttribute('aria-expanded',String(open));
+}
+function toggleNavGroup(button){
+ const group=button.closest('.nav-group');
+ const open=group.classList.toggle('is-open');
+ button.setAttribute('aria-expanded',String(open));
+ document.querySelectorAll('.nav-group').forEach(item=>{
+  if(item!==group){item.classList.remove('is-open');const b=item.querySelector('.nav-group-toggle');if(b)b.setAttribute('aria-expanded','false');}
+ });
+}
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.nav-group')) document.querySelectorAll('.nav-group').forEach(item=>{item.classList.remove('is-open');const b=item.querySelector('.nav-group-toggle');if(b)b.setAttribute('aria-expanded','false');});
+});
 </script>
 </body>
 </html>
