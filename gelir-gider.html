@@ -27,6 +27,7 @@
 </div></main>
 <script>
 const db=supabase.createClient("https://ebzjskccvyzpvcgwugqg.supabase.co","sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB");
+window.__tmSupabaseClient = db;
 const $=id=>document.getElementById(id);let user=null,rows=[];
 const money=n=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(Number(n)||0);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
