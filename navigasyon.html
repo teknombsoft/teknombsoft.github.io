@@ -78,7 +78,7 @@ const DEFAULT_ROUTER='https://router.project-osrm.org';
 const DEFAULT_TILES='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 let router=localStorage.getItem('tmn_router')||DEFAULT_ROUTER;
 let tileTemplate=localStorage.getItem('tmn_tiles')||DEFAULT_TILES;
-let mode='driving',map=null,tileLayer=null,currentMarker=null,destinationMarker=null,routeLayer=null,watchId=null,currentPosition=null,routeSteps=[],stepIndex=0,routeReady=false,voiceOn=true,lastGeoSearch=0,lastRouteRequest=0;
+let mode='driving',map=null,tileLayer=null,currentMarker=null,destinationMarker=null,routeLayer=null,trafficFlowLayer=null,trafficIncidentLayer=null,watchId=null,currentPosition=null,destinationCoordinate=null,routeCoordinates=[],routeSteps=[],stepIndex=0,routeReady=false,voiceOn=true,lastGeoSearch=0,lastRouteRequest=0,offRouteReadings=0,rerouting=false,lastRerouteAt=0;
 const modeNames={driving:'Araç',cycling:'Bisiklet',foot:'Yaya'};
 function message(text,type=''){const el=$('naviMessage');el.textContent=text;el.className=type}
 function setGps(text,ok=false){$('gpsStatus').textContent=text;$('gpsDot').style.background=ok?'#55e0a5':'#e5b65d';$('gpsDot').style.boxShadow=ok?'0 0 9px #55e0a5':'0 0 9px #e5b65d'}
