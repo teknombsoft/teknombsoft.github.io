@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html\nDisallow: /gazete-yonetim.html
+Disallow: /admin.html
+Disallow: /gazete-yonetim.html
 
 Sitemap: https://teknombsoft.github.io/sitemap.xml
