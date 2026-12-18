@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091426">
+<meta name="description" content="TeknoGPT, TeknoMB Soft tarafından sunulan Türkçe yapay zekâ sohbet asistanı.">
+<meta name="author" content="TeknoMB Soft">
+<link rel="canonical" href="https://teknombsoft.github.io/tekno-gpt.html">
+<title>TeknoGPT | TeknoMB Soft</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="/assets/site-shell.css?v=4">
+<style>
+:root{color-scheme:dark;--gpt-bg:#081426;--gpt-panel:#0d2036;--gpt-line:#244764;--gpt-blue:#42c8ff;--gpt-teal:#36d6c8;--gpt-text:#edf7ff;--gpt-muted:#a9bfd3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0,#123b5c 0,#091426 42%,#07111f 100%);color:var(--gpt-text);font:15px Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}.gpt-wrap{max-width:1400px;margin:0 auto;padding:28px 24px 50px}
+.gpt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}.gpt-brand{display:flex;align-items:center;gap:12px}.gpt-logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#27b8f2,#27d2c4);color:#071426;font-weight:900;font-size:24px;box-shadow:0 8px 25px #20b8ed40}.gpt-brand strong{display:block;font-size:20px;letter-spacing:1px}.gpt-brand small{display:block;color:#8fb2cc;font-size:11px;letter-spacing:1.4px;margin-top:4px}.gpt-status{display:flex;align-items:center;gap:8px;color:#9ddfcf;font-size:12px}.gpt-status i{width:8px;height:8px;border-radius:50%;background:#46d7a4;box-shadow:0 0 10px #46d7a4}
+.gpt-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;min-height:calc(100vh - 190px)}
+.gpt-side,.gpt-main{border:1px solid var(--gpt-line);border-radius:20px;background:#0b1b2edb;box-shadow:0 20px 55px #0003;min-width:0}
+.gpt-side{padding:16px;display:flex;flex-direction:column;gap:14px}.gpt-new{width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(100deg,#138cc9,#20b9c8);color:#fff;font-weight:800;cursor:pointer}.gpt-side-label{font-size:10px;letter-spacing:1.7px;color:#7fa4bf;font-weight:800;margin:6px 2px 0}.gpt-history{display:grid;gap:7px;overflow:auto;max-height:45vh}.gpt-history button{width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:#10263d;color:#dceeff;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.gpt-history button.active,.gpt-history button:hover{border-color:#347da4;background:#143452}.gpt-safety{margin-top:auto;padding:13px;border:1px solid #28516e;border-radius:12px;background:#0b2136;color:#a9c6db;font-size:11px;line-height:1.65}
+.gpt-main{display:flex;flex-direction:column;overflow:hidden;min-height:640px}.gpt-main-head{padding:17px 21px;border-bottom:1px solid #1d3b55;display:flex;justify-content:space-between;align-items:center;gap:12px}.gpt-main-head strong{font-size:14px}.gpt-main-head span{font-size:11px;color:#88abc4}.gpt-chat{flex:1;overflow:auto;padding:24px clamp(14px,4vw,48px);display:flex;flex-direction:column;gap:18px;min-height:300px}.gpt-welcome{margin:auto;max-width:700px;text-align:center;padding:30px 10px}.gpt-orb{width:76px;height:76px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#153e60,#0c293e);border:1px solid #3c9bc1;color:#7ce0ff;font-size:34px;box-shadow:0 0 45px #29b8f222}.gpt-welcome h1{font-size:clamp(26px,4vw,40px);margin:0 0 12px}.gpt-welcome h1 span{color:#58ceff}.gpt-welcome p{color:#abc2d5;line-height:1.8;margin:0 auto 22px;max-width:570px}.gpt-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px;margin:0 auto}.gpt-prompts button{padding:13px;text-align:left;border:1px solid #28506c;border-radius:12px;background:#102940;color:#d8efff;cursor:pointer;font-size:13px}.gpt-prompts button:hover{border-color:#45bce9;background:#143b59}
+.gpt-msg{max-width:850px;width:100%;display:flex;gap:12px;align-self:center}.gpt-msg.user{flex-direction:row-reverse}.gpt-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:#123a56;color:#8de1ff;font-weight:900}.gpt-msg.user .gpt-avatar{background:#174d50;color:#8bf0d4}.gpt-bubble{max-width:min(82%,760px);padding:13px 16px;border:1px solid #274966;border-radius:15px;background:#10263d;color:#e7f3fc;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.gpt-msg.user .gpt-bubble{background:#123c4a;border-color:#286b78}.gpt-typing{color:#8dcce7;font-size:13px;align-self:center;padding:12px}
+.gpt-compose{padding:15px clamp(12px,3vw,30px) 18px;border-top:1px solid #1d3b55;background:#0a192a}.gpt-compose-box{max-width:900px;margin:auto;border:1px solid #315a77;border-radius:16px;background:#0e2339;padding:10px;box-shadow:0 8px 25px #0003}.gpt-compose textarea{display:block;width:100%;min-height:58px;max-height:180px;resize:vertical;border:0;outline:0;background:transparent;color:#f4fbff;padding:8px;font:15px Arial,sans-serif;line-height:1.6}.gpt-compose textarea::placeholder{color:#7898b2}.gpt-compose-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 0}.gpt-compose-note{font-size:10px;color:#7f9bb3;line-height:1.5}.gpt-send{border:0;border-radius:10px;padding:11px 19px;background:linear-gradient(100deg,#138cc9,#21b6c7);color:white;font-weight:800;cursor:pointer}.gpt-send:disabled{opacity:.5;cursor:not-allowed}
+.gpt-gate{max-width:600px;margin:80px auto;padding:35px;border:1px solid #315c7b;border-radius:20px;background:#0e2339;text-align:center}.gpt-gate h1{color:#63d2ff}.gpt-gate p{color:#b9cddd;line-height:1.8}.gpt-gate a{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:10px;background:#138cc9;font-weight:bold}.gpt-alert{margin:0 auto 12px;max-width:900px;color:#ffc4bb;font-size:12px;line-height:1.6;min-height:18px}
+.gpt-footer{text-align:center;color:#7794ac;font-size:11px;line-height:1.8;margin-top:18px}
+@media(max-width:900px){.gpt-wrap{padding:18px 12px 35px}.gpt-layout{grid-template-columns:1fr;min-height:0}.gpt-side{order:2}.gpt-history{max-height:170px;grid-template-columns:repeat(2,minmax(0,1fr))}.gpt-main{min-height:68vh}.gpt-head{align-items:flex-start}.gpt-status{font-size:10px}}
+@media(max-width:520px){.gpt-brand strong{font-size:17px}.gpt-head{flex-direction:column}.gpt-main{min-height:72vh}.gpt-prompts{grid-template-columns:1fr}.gpt-msg{gap:8px}.gpt-avatar{width:29px;height:29px;flex-basis:29px}.gpt-bubble{max-width:calc(100% - 38px);font-size:14px}.gpt-compose-note{max-width:190px}.gpt-history{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="gpt-wrap">
+  <div class="gpt-head">
+    <a class="gpt-brand" href="/"><span class="gpt-logo">T</span><span><strong>TeknoGPT</strong><small>TEKNOMB SOFT YAPAY ZEKÂ ASİSTANI</small></span></a>
+    <div class="gpt-status"><i></i> Güvenli sohbet ilkeleri etkin</div>
+  </div>
+  <section id="gptGate" class="gpt-gate" hidden>
+    <h1>TeknoGPT'ye hoş geldin</h1>
+    <p>Sohbet geçmişinin hesabına kaydedilmesi ve güvenli kullanım için TeknoMB Soft üyeliğinle giriş yapmalısın.</p>
+    <a href="/#uyelik">Üye girişi / Kayıt ol</a>
+  </section>
+  <section id="gptApp" class="gpt-layout" hidden>
+    <aside class="gpt-side">
+      <button class="gpt-new" id="newChat" type="button">＋ Yeni sohbet</button>
+      <div class="gpt-side-label">SOHBET GEÇMİŞİ</div>
+      <div class="gpt-history" id="historyList"><div class="gpt-safety">Sohbet geçmişin burada görünecek.</div></div>
+      <div class="gpt-safety"><strong>Güvenli kullanım</strong><br>Küfür, hakaret, nefret, cinsel içerik ve şiddeti teşvik eden talepler engellenir. Görsel oluşturma özelliği kapalıdır. Şifre ve doğrulama kodu paylaşma.</div>
+    </aside>
+    <section class="gpt-main">
+      <div class="gpt-main-head"><strong id="chatTitle">Yeni sohbet</strong><span>TeknoMB Soft tarafından sunulur</span></div>
+      <div class="gpt-chat" id="chatMessages" aria-live="polite">
+        <div class="gpt-welcome" id="welcome">
+          <div class="gpt-orb">✦</div>
+          <h1>Merhaba, ben <span>TeknoGPT</span></h1>
+          <p>Nasıl yardımcı olabilirim? Sorularını Türkçe sorabilir, fikir geliştirebilir, yazı hazırlayabilir ve konuları öğrenebilirsin.</p>
+          <div class="gpt-prompts">
+            <button type="button" data-prompt="Bana yeni bir web sitesi fikri öner.">Bir web sitesi fikri öner</button>
+            <button type="button" data-prompt="Bu konuyu sade ve örneklerle açıkla: yapay zekâ nasıl çalışır?">Bir konuyu açıkla</button>
+            <button type="button" data-prompt="Günlük işlerimi düzenlemek için bir plan hazırla.">Günlük plan hazırla</button>
+            <button type="button" data-prompt="Bir proje için adım adım çalışma planı oluştur.">Proje planı oluştur</button>
+          </div>
+        </div>
+      </div>
+      <div class="gpt-compose">
+        <div class="gpt-alert" id="gptAlert" role="status"></div>
+        <div class="gpt-compose-box">
+          <textarea id="gptInput" maxlength="3000" rows="2" placeholder="TeknoGPT'ye mesaj yaz..." aria-label="TeknoGPT mesajı"></textarea>
+          <div class="gpt-compose-row"><span class="gpt-compose-note">Enter: gönder · Shift + Enter: yeni satır<br>Yanıtlar yapay zekâ tarafından üretilir; önemli bilgileri doğrula.</span><button class="gpt-send" id="sendBtn" type="button">Gönder ↑</button></div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <div class="gpt-footer">© 2026 TeknoMB Soft. TeknoGPT adı, arayüzü ve bu uygulamaya ait marka hakları TeknoMB Soft'a aittir.<br>Yapay zekâ hizmeti harici model altyapısıyla çalışır; hizmet sağlayıcısının kendi koşulları ayrıca geçerlidir.</div>
+</main>
+<script src="/assets/site-shell.js?v=5" defer></script>
+<script>
+(function(){
+  "use strict";
+  const SUPABASE_URL="https://ebzjskccvyzpvcgwugqg.supabase.co";
+  const SUPABASE_KEY="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
+  const el=id=>document.getElementById(id);
+  let db=null,user=null,currentConversation=null,messages=[],busy=false;
+  function alertText(value){el("gptAlert").textContent=value||"";}
+  function showGate(){el("gptGate").hidden=false;el("gptApp").hidden=true;}
+  function showApp(){el("gptGate").hidden=true;el("gptApp").hidden=false;}
+  function addBubble(role,content){
+    const wrap=document.createElement("div");wrap.className="gpt-msg "+role;
+    const avatar=document.createElement("div");avatar.className="gpt-avatar";avatar.textContent=role==="user"?"S":"T";
+    const bubble=document.createElement("div");bubble.className="gpt-bubble";bubble.textContent=content;
+    wrap.append(avatar,bubble);el("chatMessages").appendChild(wrap);el("chatMessages").scrollTop=el("chatMessages").scrollHeight;
+  }
+  function resetChat(){
+    currentConversation=null;messages=[];el("chatTitle").textContent="Yeni sohbet";
+    el("chatMessages").innerHTML=el("welcome").outerHTML;
+    el("chatMessages").querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.prompt)));
+    alertText("");el("gptInput").focus();
+  }
+  async function loadHistory(){
+    const {data,error}=await db.from("tekno_gpt_conversations").select("id,title,updated_at").order("updated_at",{ascending:false}).limit(30);
+    if(error){el("historyList").textContent="Sohbet geçmişi yüklenemedi.";return;}
+    el("historyList").innerHTML="";
+    if(!data.length){const p=document.createElement("div");p.className="gpt-safety";p.textContent="Henüz kayıtlı sohbet yok.";el("historyList").append(p);return;}
+    data.forEach(item=>{
+      const b=document.createElement("button");b.type="button";b.textContent=item.title;b.dataset.id=item.id;
+      if(item.id===currentConversation)b.classList.add("active");
+      b.addEventListener("click",()=>openConversation(item.id,item.title));el("historyList").append(b);
+    });
+  }
+  async function openConversation(id,title){
+    alertText("");currentConversation=id;messages=[];el("chatTitle").textContent=title||"Sohbet";
+    el("chatMessages").innerHTML="";
+    const {data,error}=await db.from("tekno_gpt_messages").select("role,content").eq("conversation_id",id).order("created_at",{ascending:true}).limit(100);
+    if(error){alertText("Sohbet açılamadı. Lütfen tekrar dene.");return;}
+    messages=data||[];
+    if(!messages.length){resetChat();return;}
+    messages.forEach(m=>addBubble(m.role,m.content));await loadHistory();
+  }
+  async function saveConversation(userText,answer){
+    if(!currentConversation){
+      const title=userText.slice(0,58)+(userText.length>58?"…":"");
+      const {data,error}=await db.from("tekno_gpt_conversations").insert({user_id:user.id,title}).select("id,title").single();
+      if(error)throw error;currentConversation=data.id;el("chatTitle").textContent=data.title;
+    }
+    const rows=[{conversation_id:currentConversation,user_id:user.id,role:"user",content:userText},{conversation_id:currentConversation,user_id:user.id,role:"assistant",content:answer}];
+    const {error}=await db.from("tekno_gpt_messages").insert(rows);if(error)throw error;
+    await db.from("tekno_gpt_conversations").update({updated_at:new Date().toISOString()}).eq("id",currentConversation);
+    await loadHistory();
+  }
+  async function send(value){
+    const text=String(value??el("gptInput").value).trim();if(!text||busy)return;
+    if(text.length>3000){alertText("Mesaj en fazla 3.000 karakter olabilir.");return;}
+    busy=true;el("sendBtn").disabled=true;el("gptInput").disabled=true;alertText("");
+    const pending=document.createElement("div");pending.className="gpt-typing";pending.textContent="TeknoGPT yanıt hazırlıyor…";el("chatMessages").append(pending);
+    try{
+      const requestMessages=messages.slice(-8).concat([{role:"user",content:text}]);
+      const {data,error}=await db.functions.invoke("tekno-gpt",{body:{messages:requestMessages}});
+      pending.remove();
+      if(error){
+        let message="TeknoGPT şu anda yanıt veremiyor. Biraz sonra tekrar dene.";
+        try{const body=await error.context.clone().json();if(body?.message)message=body.message;}catch(_){}
+        throw new Error(message);
+      }
+      if(data?.error)throw new Error(data.message||"İstek tamamlanamadı.");
+      const answer=String(data?.answer||"").trim();if(!answer)throw new Error("Boş yanıt alındı.");
+      addBubble("user",text);addBubble("assistant",answer);
+      try{await saveConversation(text,answer);messages.push({role:"user",content:text},{role:"assistant",content:answer});}
+      catch(saveError){alertText("Yanıt geldi ancak sohbet geçmişine kaydedilemedi. Bağlantını kontrol et.");messages.push({role:"user",content:text},{role:"assistant",content:answer});}
+      el("gptInput").value="";
+    }catch(error){
+      pending.remove();alertText(error.message||"Bir hata oluştu.");
+    }finally{
+      busy=false;el("sendBtn").disabled=false;el("gptInput").disabled=false;el("gptInput").focus();
+    }
+  }
+  async function init(){
+    db=window.__tmSupabaseClient||window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+    if(!db){showGate();return;}
+    user=window.TeknoMBAuth?.getUser?.()||null;
+    if(!user){showGate();return;}
+    showApp();await loadHistory();
+    el("newChat").addEventListener("click",resetChat);
+    el("sendBtn").addEventListener("click",()=>send());
+    el("gptInput").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();send();}});
+    el("chatMessages").querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.prompt)));
+    window.addEventListener("tm-auth-ready",async event=>{
+      user=event.detail?.user||null;if(user){showApp();await loadHistory();}else showGate();
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
+</body>
+</html>
