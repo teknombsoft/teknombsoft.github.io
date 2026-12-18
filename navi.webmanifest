@@ -1,0 +1,11 @@
+{
+  "name":"TeknoMB Navi",
+  "short_name":"TeknoMB Navi",
+  "description":"Gerçek GPS navigasyonu, rota ve çevrimdışı harita.",
+  "start_url":"/navigasyon.html",
+  "scope":"/",
+  "display":"standalone",
+  "background_color":"#071426",
+  "theme_color":"#071426",
+  "lang":"tr"
+}
