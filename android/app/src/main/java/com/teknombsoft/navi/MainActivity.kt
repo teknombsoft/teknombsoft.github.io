@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
     ) { result ->
         val granted = result[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
             result[Manifest.permission.ACCESS_COARSE_LOCATION] == true
-        pendingGeoCallback?.invoke(pendingGeoOrigin, granted, false)
+        pendingGeoOrigin?.let { origin -> pendingGeoCallback?.invoke(origin, granted, false) }
         pendingGeoCallback = null
         pendingGeoOrigin = null
     }
