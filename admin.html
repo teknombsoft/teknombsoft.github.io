@@ -31,7 +31,7 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 <link rel="stylesheet" href="/assets/site-shell.css?v=1">
 </head>
 <body>
-<header><strong>TEKNOMB SOFT · YÖNETİM</strong><a href="/">Ana siteye dön</a></header>
+<header><strong>TEKNOMB SOFT · YÖNETİM</strong><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button id="topLogoutBtn" type="button" style="display:none;background:#a83245;border:1px solid #e16b7a">Güvenli çıkış</button><a href="/">Ana siteye dön</a></div></header>
 <main class="wrap">
 <section id="login" class="card">
 <h1>Yönetici Girişi</h1>
@@ -118,6 +118,7 @@ async function enter(user){
  }
   $("login").style.display="none";
  $("dashboard").style.display="block";
+ $("topLogoutBtn").style.display="inline-block";
  await loadMembers();
  await loadDeletedMembers();
  await loadMemberTransfers();
@@ -309,7 +310,9 @@ $("forgotBtn").addEventListener("click",requestAdminPasswordReset);
 $("savePasswordBtn").addEventListener("click",saveNewAdminPassword);
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("search").addEventListener("input",render);
-$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();$("dashboard").style.display="none";$("recovery").style.display="none";$("login").style.display="block";$("password").value=""});
+async function secureAdminLogout(){const buttons=[$("logoutBtn"),$("topLogoutBtn")];buttons.forEach(b=>{if(b){b.disabled=true;b.textContent="Çıkış yapılıyor..."}});const {error}=await db.auth.signOut();if(error){buttons.forEach(b=>{if(b){b.disabled=false;b.textContent="Güvenli çıkış"}});message("loginMsg","Güvenli çıkış yapılamadı: "+error.message);return;}$("dashboard").style.display="none";$("recovery").style.display="none";$("login").style.display="block";$("topLogoutBtn").style.display="none";$("password").value="";buttons.forEach(b=>{if(b){b.disabled=false;b.textContent="Güvenli çıkış"}})}
+$("logoutBtn").addEventListener("click",secureAdminLogout);
+$("topLogoutBtn").addEventListener("click",secureAdminLogout);
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="PASSWORD_RECOVERY"){
   $("login").style.display="none";$("dashboard").style.display="none";$("recovery").style.display="block";
