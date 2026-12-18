@@ -96,36 +96,79 @@ function renderSteps(steps){$('steps').innerHTML='';steps.forEach((s,i)=>{const 
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function placeLabel(item){const a=item.address||{};const district=a.city_district||a.district||a.suburb||a.town||a.municipality||'';const city=a.province||a.state||a.city||a.county||'';const road=[a.road,a.house_number].filter(Boolean).join(' ');return [road,district,city].filter((v,i,x)=>v&&x.indexOf(v)===i).join(', ')||item.display_name}
 async function geocode(query){const now=Date.now();if(now-lastGeoSearch<1100)await new Promise(r=>setTimeout(r,1100-(now-lastGeoSearch)));lastGeoSearch=Date.now();const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&countrycodes=tr&q='+encodeURIComponent(query);const res=await fetch(url,{headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('Adres arama servisi yanıt vermedi.');const data=await res.json();if(!data.length)throw new Error('Bu adres bulunamadı: '+query);const item=data[0];return {lat:Number(item.lat),lon:Number(item.lon),label:placeLabel(item)}}
+const TURKEY_DATA='https://raw.githubusercontent.com/cyaxaress/turkiye-il-ilce-mah/main/PTT/iller/';
+const addressDataCache=new Map();
+async function loadAddressData(path){
+ if(addressDataCache.has(path))return addressDataCache.get(path);
+ const promise=fetch(TURKEY_DATA+path,{headers:{'Accept':'application/json'}}).then(r=>{if(!r.ok)throw new Error('Türkiye adres listesi alınamadı ('+r.status+').');return r.json()});
+ addressDataCache.set(path,promise);
+ try{return await promise}catch(e){addressDataCache.delete(path);throw e}
+}
+function normalizeAddress(s){return String(s||'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function bindAutocomplete(inputId,listId,boxId){
- const input=$(inputId),list=$(listId),box=$(boxId);let controller=null,requestNo=0;
+ const input=$(inputId),list=$(listId),box=$(boxId);
+ let province=null,district=null,requestNo=0,controller=null;
  function close(){box.classList.remove('open');box.replaceChildren()}
- function choose(item){const label=placeLabel(item);input.value=label;const opt=document.createElement('option');opt.value=label;list.replaceChildren(opt);close();input.dispatchEvent(new Event('change',{bubbles:true}))}
+ function draw(items,kind,hint){
+  box.replaceChildren();list.replaceChildren();
+  if(hint){const h=document.createElement('div');h.className='suggestion-hint';h.textContent=hint;box.append(h)}
+  items.slice(0,35).forEach(item=>{
+   const label=item.label,option=document.createElement('option');option.value=label;list.append(option);
+   const button=document.createElement('button');button.type='button';button.className='suggestion-option';button.setAttribute('role','option');button.textContent=label;
+   button.addEventListener('mousedown',e=>e.preventDefault());
+   button.addEventListener('click',()=>{
+    if(kind==='province'){province=item;district=null;input.value=item.il_adi;input.dataset.addressLevel='province';}
+    else if(kind==='district'){district=item;input.value=province.il_adi+', '+item.ilce_adi;input.dataset.addressLevel='district';}
+    else{input.value=province.il_adi+', '+district.ilce_adi+', '+item.mahalle_adi;input.dataset.addressLevel='locality';}
+    close();input.focus();
+    if(kind!=='locality')showNextLevel();
+   });
+   box.append(button);
+  });
+  if(items.length)box.classList.add('open');else if(hint)box.classList.add('open');else close();
+ }
+ async function showNextLevel(query=''){
+  const seq=++requestNo;if(controller)controller.abort();
+  try{
+   if(!province){
+    const rows=await loadAddressData('iller.json');if(seq!==requestNo)return;
+    const n=normalizeAddress(query);
+    const matches=rows.filter(x=>!n||normalizeAddress(x.il_adi).includes(n)).map(x=>({...x,label:x.il_adi}));
+    draw(matches,'province',matches.length?'Önce il seç. Ardından o ilin bütün ilçeleri ve mahalle/köyleri listelenecek.':'Eşleşen il bulunamadı. İl adını kontrol et.');
+    return;
+   }
+   if(!district){
+    const rows=await loadAddressData(province.il_slug+'/ilceler.json');if(seq!==requestNo)return;
+    let q=query;if(normalizeAddress(q).startsWith(normalizeAddress(province.il_adi)))q=q.slice(province.il_adi.length);
+    const n=normalizeAddress(q);
+    const matches=rows.filter(x=>!n||normalizeAddress(x.ilce_adi).includes(n)).map(x=>({...x,label:province.il_adi+', '+x.ilce_adi}));
+    draw(matches,'district',matches.length?'İlçe seç. Sonra o ilçedeki mahalle ve köylerin tamamı yüklenecek.':'Bu ilde eşleşen ilçe bulunamadı.');
+    return;
+   }
+   const rows=await loadAddressData(province.il_slug+'/'+district.ilce_slug+'/mahalleler.json');if(seq!==requestNo)return;
+   let q=query;const prefix=province.il_adi+', '+district.ilce_adi;
+   if(normalizeAddress(q).startsWith(normalizeAddress(prefix)))q=q.slice(prefix.length);
+   const n=normalizeAddress(q);
+   const matches=rows.filter(x=>!n||normalizeAddress(x.mahalle_adi).includes(n)).map(x=>({...x,label:province.il_adi+', '+district.ilce_adi+', '+x.mahalle_adi}));
+   draw(matches,'locality',matches.length?'Mahalle veya köy seç. Liste PTT adres verisinden yüklenir.':'Bu ilçede eşleşen mahalle/köy bulunamadı.');
+  }catch(e){if(e.name==='AbortError')return;draw([],'',e.message+' İnternet bağlantını kontrol et.')}
+ }
  input.addEventListener('input',()=>{
-  clearTimeout(autocompleteTimers[inputId]);const q=input.value.trim();requestNo++;
-  if(controller){controller.abort();controller=null}
-  if(q.length<2||q.toLocaleLowerCase('tr-TR')==='konumum'){close();return}
-  box.replaceChildren();const hint=document.createElement('div');hint.className='suggestion-hint';hint.textContent='İl ve ilçe önerileri aranıyor…';box.append(hint);box.classList.add('open');
-  const thisRequest=requestNo;
-  autocompleteTimers[inputId]=setTimeout(async()=>{
-   try{
-    controller=new AbortController();
-    const url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&countrycodes=tr&q='+encodeURIComponent(q);
-    const res=await fetch(url,{headers:{'Accept':'application/json'},signal:controller.signal});
-    if(!res.ok)throw new Error('Adres servisi şu anda yanıt vermiyor.');
-    const rows=await res.json();if(thisRequest!==requestNo)return;
-    box.replaceChildren();list.replaceChildren();
-    if(!rows.length){const empty=document.createElement('div');empty.className='suggestion-hint';empty.textContent='Bu yazıyla eşleşen il veya ilçe bulunamadı.';box.append(empty);return}
-    rows.forEach(item=>{
-     const label=placeLabel(item),opt=document.createElement('option');opt.value=label;list.append(opt);
-     const button=document.createElement('button');button.type='button';button.className='suggestion-option';button.setAttribute('role','option');button.textContent=label;
-     button.addEventListener('mousedown',e=>e.preventDefault());button.addEventListener('click',()=>choose(item));box.append(button);
-    });
-    box.classList.add('open');
-   }catch(e){if(e.name==='AbortError')return;if(thisRequest===requestNo){box.replaceChildren();const err=document.createElement('div');err.className='suggestion-hint';err.textContent='Öneriler yüklenemedi. İnternet bağlantını kontrol et veya adresi yazmaya devam et.';box.append(err);box.classList.add('open')}}
-  },550);
+  const value=input.value.trim();
+  if(province&&!normalizeAddress(value).startsWith(normalizeAddress(province.il_adi))){province=null;district=null}
+  else if(province&&district&&!normalizeAddress(value).startsWith(normalizeAddress(province.il_adi+', '+district.ilce_adi))){district=null}
+  if(!value||value.toLocaleLowerCase('tr-TR')==='konumum'){close();return}
+  clearTimeout(autocompleteTimers[inputId]);
+  autocompleteTimers[inputId]=setTimeout(()=>showNextLevel(value),180);
  });
- input.addEventListener('focus',()=>{if(box.childElementCount)box.classList.add('open')});
- input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&box.classList.contains('open')){const first=box.querySelector('button');if(first){e.preventDefault();first.click()}}});
+ input.addEventListener('focus',()=>{
+  if(province)showNextLevel(input.value.trim());
+  else if(input.value.trim().length>=1)showNextLevel(input.value.trim());
+ });
+ input.addEventListener('keydown',e=>{
+  if(e.key==='Escape')close();
+  if(e.key==='Enter'&&box.classList.contains('open')){const first=box.querySelector('button');if(first){e.preventDefault();first.click()}}
+ });
  document.addEventListener('click',e=>{if(e.target!==input&&!box.contains(e.target))close()});
 }
 function getPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error('Bu cihaz konum servisini desteklemiyor.'));navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy}),e=>reject(new Error(e.code===1?'Konum izni verilmedi. Tarayıcı ayarlarından izin ver.':e.code===2?'Konum bulunamadı. GPS ve konum hizmetini aç.':'Konum isteği zaman aşımına uğradı.')), {enableHighAccuracy:true,timeout:20000,maximumAge:5000})})}
