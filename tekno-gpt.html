@@ -90,7 +90,7 @@ a{color:inherit;text-decoration:none}.gpt-wrap{max-width:1400px;margin:0 auto;pa
   }
   function resetChat(){
     currentConversation=null;messages=[];el("chatTitle").textContent="Yeni sohbet";
-    el("chatMessages").innerHTML=el("welcome").outerHTML;
+    el("chatMessages").innerHTML='<div class="gpt-welcome" id="welcome"><div class="gpt-orb">✦</div><h1>Merhaba, ben <span>TeknoGPT</span></h1><p>Nasıl yardımcı olabilirim? Sorularını Türkçe sorabilir, fikir geliştirebilir, yazı hazırlayabilir ve konuları öğrenebilirsin.</p><div class="gpt-prompts"><button type="button" data-prompt="Bana yeni bir web sitesi fikri öner.">Bir web sitesi fikri öner</button><button type="button" data-prompt="Bu konuyu sade ve örneklerle açıkla: yapay zekâ nasıl çalışır?">Bir konuyu açıkla</button><button type="button" data-prompt="Günlük işlerimi düzenlemek için bir plan hazırla.">Günlük plan hazırla</button><button type="button" data-prompt="Bir proje için adım adım çalışma planı oluştur.">Proje planı oluştur</button></div></div>';
     el("chatMessages").querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.prompt)));
     alertText("");el("gptInput").focus();
   }
@@ -151,19 +151,23 @@ a{color:inherit;text-decoration:none}.gpt-wrap{max-width:1400px;margin:0 auto;pa
       busy=false;el("sendBtn").disabled=false;el("gptInput").disabled=false;el("gptInput").focus();
     }
   }
-  async function init(){
-    db=window.__tmSupabaseClient||window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
-    if(!db){showGate();return;}
-    user=window.TeknoMBAuth?.getUser?.()||null;
+  let controlsBound=false;
+  async function activate(nextUser){
+    user=nextUser||null;
     if(!user){showGate();return;}
     showApp();await loadHistory();
+    if(controlsBound)return;controlsBound=true;
     el("newChat").addEventListener("click",resetChat);
     el("sendBtn").addEventListener("click",()=>send());
     el("gptInput").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();send();}});
     el("chatMessages").querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>send(b.dataset.prompt)));
-    window.addEventListener("tm-auth-ready",async event=>{
-      user=event.detail?.user||null;if(user){showApp();await loadHistory();}else showGate();
-    });
+  }
+  async function init(){
+    db=window.__tmSupabaseClient||window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+    if(!db){showGate();return;}
+    document.addEventListener("tm-auth-ready",event=>activate(event.detail?.user||null));
+    if(window.TeknoMBAuth?.isReady?.()) await activate(window.TeknoMBAuth.getUser());
+    else showGate();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
