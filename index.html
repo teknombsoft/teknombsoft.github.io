@@ -195,6 +195,54 @@ section{padding:60px 6%}
 
 .admin-drawer{display:none;position:fixed;inset:0;z-index:2000}.admin-drawer.open{display:block}.admin-drawer-backdrop{position:absolute;inset:0;background:#020914c9;backdrop-filter:blur(5px)}.admin-drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(760px,96vw);background:#091426;border-left:1px solid #39749a;box-shadow:-24px 0 70px #0008;display:flex;flex-direction:column;animation:adminSlideIn .24s ease-out}.admin-drawer-bar{height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0c1a30;border-bottom:1px solid #294967;color:#68d3ff;letter-spacing:.5px}.admin-drawer-bar button{width:36px;height:36px;border:1px solid #4a91bd;border-radius:50%;background:#112d49;color:white;font-size:24px;cursor:pointer}.admin-drawer iframe{width:100%;height:100%;border:0;background:#091426}@keyframes adminSlideIn{from{transform:translateX(35px);opacity:.5}to{transform:translateX(0);opacity:1}}body.admin-drawer-open{overflow:hidden}
 @media(max-width:700px){.admin-drawer-panel{width:100vw}.admin-drawer-bar{height:52px;flex-basis:52px}}
+
+/* TeknoMB Soft kurumsal ana sayfa yenilemesi */
+:root{--bg:#071321;--panel:#0d2035;--blue:#49c8ff;--muted:#b5c8da;--line:rgba(116,190,226,.2)}
+body{background:radial-gradient(ellipse at 50% -15%,#123b5b 0,transparent 42%),#071321;color:#f5faff}
+.site-header{background:rgba(5,17,31,.94);border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,58px);min-height:82px}
+.logo{font-size:19px;letter-spacing:1.3px}.logo .symbol{width:46px;height:46px;border:1px solid #77dcff;background:linear-gradient(145deg,#1c9dd5,#10446e);box-shadow:0 0 24px #2ab8f044}
+.site-header nav{gap:6px}.site-header nav a{padding:10px 11px;border-radius:9px;transition:background .2s,color .2s}.site-header nav a:hover,.site-header nav a:focus-visible{background:#12324d;color:#83ddff}
+.site-header nav .nav-button{padding:10px 14px}.site-header nav #headerMemberLink{box-shadow:0 8px 24px #138cc944}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:clamp(64px,9vw,118px) clamp(20px,7vw,96px) 76px;background:radial-gradient(ellipse at 78% 12%,#14517a88 0,transparent 36%),linear-gradient(135deg,#0a1c30 0%,#0b2239 52%,#071321 100%)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #6bd5ff20;border-radius:50%;pointer-events:none}
+.hero:before{width:520px;height:520px;right:-160px;top:-220px;box-shadow:0 0 0 35px #62d0ff08,0 0 0 85px #62d0ff05}
+.hero:after{width:280px;height:280px;right:8%;top:8%;background:radial-gradient(circle,#42c5ff12,transparent 68%)}
+.hero-intro{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid #3b87ad;border-radius:30px;background:#0b2941;color:#8cddff;font-size:10px;letter-spacing:2px}
+.hero h1{font-size:clamp(44px,7.4vw,82px);letter-spacing:-2.8px;line-height:1.04;margin:26px 0 20px;font-weight:800}
+.hero h1 span{background:linear-gradient(95deg,#69dcff,#3aa9f0 55%,#83f0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-intro>p{max-width:670px;margin:0;color:#c2d5e7;font-size:clamp(16px,2vw,19px);line-height:1.85}
+.hero-primary-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:30px 0 20px}
+.hero-primary-actions .btn{margin:0;padding:14px 21px;border-radius:10px}
+.hero-primary-actions .btn.secondary{border-color:#4a7796;background:#0a1a2b}
+.hero-text-link{padding:12px;color:#a9e6ff;font-weight:700;font-size:14px}
+.hero-proof{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:24px;color:#a9bfd2;font-size:12px}
+.hero-proof span{display:inline-flex;align-items:center;gap:8px}.hero-proof i{width:7px;height:7px;border-radius:50%;background:#65e5b0;box-shadow:0 0 10px #65e5b0}
+.home-dashboard{max-width:1120px;margin:58px auto 0;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
+.home-member-box,.site-map-box{background:linear-gradient(145deg,#112a43,#0b1d30);border:1px solid #2a506d;border-radius:18px;box-shadow:0 18px 45px #0003}
+.home-member-box h2,.site-map-box h2{font-size:18px;letter-spacing:.2px}
+.site-map-links button{border-radius:10px;padding:13px;border-color:#294d69;background:#0a1b2d;transition:.2s}
+.site-map-links button:hover{transform:translateY(-2px)}
+.home-clock-panel{max-width:1120px;border-radius:22px}
+.animated-showcase{max-width:1120px;border-color:#285d7e;border-radius:18px}
+section{padding:clamp(54px,7vw,82px) clamp(18px,7vw,90px)}
+.section-title{font-size:clamp(27px,4vw,36px);letter-spacing:-.6px}
+.section-desc{font-size:15px}
+.cards{gap:18px}
+.card{background:linear-gradient(150deg,#112943,#0b1b2d);border:1px solid #25445f;border-radius:17px;padding:26px 23px;box-shadow:0 12px 32px #0002}
+.card:hover{transform:translateY(-4px);border-color:#4bbce9;box-shadow:0 18px 36px #0003}
+.card .symbol{border:1px solid #317ba2;background:linear-gradient(145deg,#123c5b,#0b2942);color:#7cddff}
+.about{background:linear-gradient(180deg,#0a1a2c,#0b1c30)}
+.contact{background:linear-gradient(125deg,#103b5a,#0b1b30)}
+footer{border-top:1px solid #24445f}
+@media(max-width:700px){
+.site-header{grid-template-columns:1fr auto;padding:9px 12px}.site-header nav{gap:5px}
+.hero{padding:65px 19px 48px;text-align:left}.hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-1.8px}
+.hero-primary-actions{gap:8px}.hero-primary-actions .btn{padding:13px 15px;font-size:13px}
+.hero-proof{display:grid;gap:9px}.home-dashboard{grid-template-columns:1fr;margin-top:38px}
+.home-member-box,.site-map-box{padding:18px}.site-map-links{grid-template-columns:1fr 1fr}
+}
+
 </style>
 </head>
 <body>
@@ -237,9 +285,13 @@ section{padding:60px 6%}
 </div>
 <main>
 <div class="hero" id="anasayfa">
-<div class="tag">YAZILIM • TEKNOLOJİ • İNOVASYON</div>
-<h1>Geleceği <span>Kodluyoruz.</span></h1>
-<p>Yapay zekâ, mobil uygulamalar ve web teknolojileriyle dijital dünyanın ihtiyaçlarına yenilikçi çözümler geliştiriyoruz.</p>
+<div class="hero-intro">
+<div class="tag">TEKNOMB SOFT · DİJİTAL ÜRÜNLER VE TEKNOLOJİ</div>
+<h1>Fikirleri <span>geleceğe</span><br>taşıyoruz.</h1>
+<p>Yazılım, mobil teknolojiler, yapay zekâ ve dijital medya alanlarında kullanıcı odaklı deneyimler geliştiriyoruz. TeknoMB Soft’un dijital dünyasını keşfedin.</p>
+<div class="hero-primary-actions"><button class="btn" type="button" onclick="openMemberRegister()">Hemen keşfet <span aria-hidden="true">↗</span></button><a class="btn secondary" href="/hakkimizda.html">Bizi tanıyın</a><a class="hero-text-link" href="/gazete.html">MB Gazetesi <span aria-hidden="true">→</span></a></div>
+<div class="hero-proof"><span><i></i> Mobil uyumlu deneyim</span><span><i></i> Güvenliğe önem veren yaklaşım</span><span><i></i> Sürekli gelişen projeler</span></div>
+</div>
 <div class="home-dashboard">
  <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openMemberRegister()">Üye Ol</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
  <div class="site-map-box"><h2>Site Şeması</h2><div class="site-map-links">
