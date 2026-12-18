@@ -23,11 +23,11 @@ Bu klasör Android Studio ile açılabilen Kotlin kaynak projesidir.
 
 ## Önemli
 
-Bu kaynak proje henüz Android Studio'da derlenip gerçek cihazda GPS izniyle test edilmedi. APK/AAB üretildiği veya Play Store'a yüklendiği anlamına gelmez. İlk açılış için internet bağlantısı gerekir. WebView yalnızca TeknoMB alan adını uygulama içinde açar; diğer alan adlarına giden bağlantılar uygulama içinde gezinmeye kapalıdır.
+Bu kaynak proje henüz Android Studio'da derlenip gerçek cihazda GPS izniyle test edilmedi. APK/AAB üretildiği veya Play Store'a yüklendiği anlamına gelmez. İlk kurulum ve uygulama kabuğunun önbelleğe alınması için internet bağlantısı gerekir; çevrimdışı harita karoları ayrıca indirilmelidir. WebView yalnızca TeknoMB alan adını uygulama içinde açar; diğer alan adlarına giden bağlantılar uygulama içinde gezinmeye kapalıdır.
 
 ## Harita servisleri
 
-Web sürümü şu an düşük hacimli geliştirme denemesi için OpenStreetMap harita karolarını, Nominatim adres aramasını ve OSRM demo rota servisini kullanır. Bu kamuya açık servisler kesintisiz veya ticari üretim hizmeti garantisi vermez. Yaygın kullanıma açmadan önce uygun lisanslı harita sağlayıcısı ve kendi barındırılan ya da ticari rota/adres servisleri yapılandırılmalıdır. Canlı trafik verisi şu an bağlı değildir.
+Web sürümü şu an düşük hacimli geliştirme denemesi için OpenStreetMap harita karolarını, Nominatim adres aramasını ve OSRM demo rota servisini kullanır. Bu kamuya açık servisler kesintisiz veya ticari üretim hizmeti garantisi vermez. Yaygın kullanıma açmadan önce uygun lisanslı harita sağlayıcısı ve kendi barındırılan ya da ticari rota/adres servisleri yapılandırılmalıdır. Canlı trafik katmanı, kullanıcı kendi TomTom API anahtarını ekleyip açtığında bağlanır.
 
 ## Canlı trafik kurulumu
 1. TomTom hesabı açıp Traffic API erişimi için API anahtarı edin.
