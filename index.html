@@ -550,6 +550,7 @@ const SUPABASE_URL = "https://ebzjskccvyzpvcgwugqg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+window.__tmSupabaseClient = db;
 
 // Ziyaretçi sayacı: aynı tarayıcıyı tekrar tekrar saymamak için kalıcı bir kimlik kullanılır.
 try{
