@@ -105,6 +105,7 @@ textarea{background:#091426;color:white;border:1px solid #34516e;border-radius:8
 </main>
 <script>
 const db=window.supabase.createClient("https://ebzjskccvyzpvcgwugqg.supabase.co","sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB",{auth:{storageKey:"teknomb_admin_auth"}});
+window.__tmSupabaseClient = db;
 let members=[];
 let tierChart=null,statusChart=null,growthChart=null;
 const $=id=>document.getElementById(id);
