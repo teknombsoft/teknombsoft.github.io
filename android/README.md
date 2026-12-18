@@ -25,20 +25,14 @@ Bu klasör Android Studio ile açılabilen Kotlin kaynak projesidir.
 
 Bu kaynak proje henüz Android Studio'da derlenip gerçek cihazda GPS izniyle test edilmedi. APK/AAB üretildiği veya Play Store'a yüklendiği anlamına gelmez. İlk kurulum ve uygulama kabuğunun önbelleğe alınması için internet bağlantısı gerekir; çevrimdışı harita karoları ayrıca indirilmelidir. WebView yalnızca TeknoMB alan adını uygulama içinde açar; diğer alan adlarına giden bağlantılar uygulama içinde gezinmeye kapalıdır.
 
-## Harita servisleri
+## Ücretsiz servis modu
 
-Web sürümü şu an düşük hacimli geliştirme denemesi için OpenStreetMap harita karolarını, Nominatim adres aramasını ve OSRM demo rota servisini kullanır. Bu kamuya açık servisler kesintisiz veya ticari üretim hizmeti garantisi vermez. Yaygın kullanıma açmadan önce uygun lisanslı harita sağlayıcısı ve kendi barındırılan ya da ticari rota/adres servisleri yapılandırılmalıdır. Canlı trafik katmanı, kullanıcı kendi TomTom API anahtarını ekleyip açtığında bağlanır.
+- Harita: OpenStreetMap standart karo servisi; yalnızca normal etkileşimli harita görüntüleme. Kaynak atfı gösterilir. Servis en iyi gayret esaslıdır, SLA veya kesintisiz çalışma garantisi yoktur.
+- Adres arama: Nominatim / OpenStreetMap. Kamu sunucusu sınırlı kullanım içindir; uygulama aramalar arasında en az 1,1 saniye bekler. Servis yoğunlukta yavaşlayabilir veya istekleri reddedebilir.
+- Türkiye adres listesi: PTT adres verisinden türetilmiş açık kaynak JSON dosyaları; il, ilçe ve mahalle/köy önerileri aşamalı yüklenir.
+- Rota: OSRM ortak demo sunucusu. Paylaşımlı test altyapısıdır, SLA veya kesintisiz hizmet garantisi yoktur. Bu ücretsiz yapılandırmada yalnızca araç rotası etkinleştirilmiştir; bisiklet ve yaya profilleri uygun ücretsiz sunucu bulunana kadar kullanılamaz.
+- Canlı trafik: Ücretsiz ve kullanım koşulları doğrulanmış kaynak bulunmadığı için devre dışıdır. TomTom API anahtarı ve ücretli servis entegrasyonu kaldırılmıştır.
+- Hava durumu: Open-Meteo ücretsiz API ticari kullanıma açık olmadığından, TeknoMB Soft'un yayın amaçlı uygulamasında devre dışıdır. Hava, buzlanma ve yol riski verisi gösterilmez.
+- Çevrimdışı harita: Yalnızca çevrimdışı indirmeye açıkça izin veren bir sağlayıcıyla kullanılabilir. OpenStreetMap standart karo sunucusundan toplu indirme yasaktır. Çevrimdışı rota grafiği bu sürümde bulunmaz.
 
-## Canlı trafik kurulumu
-1. TomTom hesabı açıp Traffic API erişimi için API anahtarı edin.
-2. Web uygulamasında Gelişmiş ayarlar bölümüne anahtarı girip kaydet.
-3. Harita üzerinde Canlı trafiği aç seçeneğini kullan.
-4. Anahtarı TomTom panelinde alan adı kısıtlamasıyla koru; tarayıcıda kullanılan anahtar gizli değildir.
-
-## Çevrimdışı harita kurulumu
-1. Çevrimdışı indirmeye açıkça izin veren bir harita karo sağlayıcısı seç.
-2. XYZ karo URL şablonunu gir; sağlayıcının lisansını doğrula ve onay kutusunu işaretle.
-3. Haritada istediğin alanı göster, yakınlaştırma seviyelerini seç ve indir.
-4. İndirilen haritayı kullan seçeneğiyle çevrimdışı katmana geç. Yalnızca indirilen alan çevrimdışı görünür.
-
-**Önemli:** OpenStreetMap standart `tile.openstreetmap.org` karo sunucusu toplu indirme ve çevrimdışı ön indirmeye izin vermez. Uygulama bu alan adını indirme sırasında engeller. Rota hesaplama ve adres arama internet ister; çevrimdışı rota grafiği bu sürümde bulunmaz.
+**Önemli:** Bu sürümde uygulama kullanıcıdan veya üyelerden ödeme almaz ve Google Maps/TomTom gibi ücretli API anahtarı kullanmaz. Ücretsiz kamu servisleri değişebilir, hız sınırlaması uygulayabilir veya geçici olarak erişilemeyebilir. Bu nedenle ücretsiz servislerle kesintisiz navigasyon garantisi verilemez.
