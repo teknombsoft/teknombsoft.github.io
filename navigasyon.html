@@ -106,8 +106,8 @@ function stopNavigation(){if(watchId!==null)navigator.geolocation.clearWatch(wat
 function trafficKey(){return localStorage.getItem('tmn_tomtom_key')||''}
 function toggleTraffic(){const key=trafficKey();if(!key){message('Canlı trafik için TomTom API anahtarını gelişmiş ayarlardan kaydet.','error');return}
 if(trafficFlowLayer){map.removeLayer(trafficFlowLayer);map.removeLayer(trafficIncidentLayer);trafficFlowLayer=null;trafficIncidentLayer=null;$('trafficToggle').textContent='🚦 Canlı trafiği aç';$('trafficStatus').textContent='Kapalı';$('mapStatus').textContent='Trafik katmanı kapalı';return}
-const flow='https://api.tomtom.com/traffic/map/4/tile/flow/relative0/{z}/{x}/{y}.png?key='+encodeURIComponent(key)+'&t=-1';
-const incidents='https://api.tomtom.com/traffic/map/4/tile/incidents/s0/{z}/{x}/{y}.png?key='+encodeURIComponent(key)+'&t=-1';
+const flow='https://api.tomtom.com/maps/orbis/traffic/flow/raster/tile/{z}/{x}/{y}?apiVersion=2&key='+encodeURIComponent(key)+'&style=dark';
+const incidents='https://api.tomtom.com/maps/orbis/traffic/incidents/raster/tile/{z}/{x}/{y}?apiVersion=2&key='+encodeURIComponent(key)+'&style=dark';
 trafficFlowLayer=L.tileLayer(flow,{opacity:.78,maxZoom:22,attribution:'© TomTom Traffic'}).addTo(map);
 trafficIncidentLayer=L.tileLayer(incidents,{opacity:.9,maxZoom:22,attribution:'© TomTom Traffic'}).addTo(map);
 $('trafficToggle').textContent='🚦 Canlı trafiği kapat';$('trafficStatus').textContent='Canlı';$('mapStatus').textContent='Canlı trafik açık';
