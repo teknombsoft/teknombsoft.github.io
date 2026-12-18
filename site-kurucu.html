@@ -14,8 +14,9 @@
 <header class="top"><a class="brand" href="/">TEKNOMB <span>SOFT</span></a><a href="/">← Ana sayfaya dön</a></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">TEKNOMB SOFT · DİJİTAL ÜRETİM PLATFORMU</div><h1>Kendi web siteni <span>kendin oluştur.</span></h1><p>Kod yazmadan başlangıç taslağını hazırla. Başlığını, renklerini ve içeriklerini değiştir; tasarımını anında gör ve HTML dosyası olarak dışa aktar.</p></section>
-<section class="layout">
-<div class="panel"><h2>✦ Site tasarım stüdyosu</h2>
+<div class="studio-tabs" role="tablist" aria-label="Site oluşturma sekmeleri"><button type="button" class="studio-tab" id="designTab" role="tab" aria-selected="true" aria-controls="designPanel">✦ Tasarım stüdyosu</button><button type="button" class="studio-tab" id="previewTab" role="tab" aria-selected="false" aria-controls="previewPanel">▣ Önizleme</button></div>
+<section class="layout design-mode" id="studioLayout">
+<div class="panel editor-panel" id="designPanel" role="tabpanel" aria-labelledby="designTab"><h2>✦ Site tasarım stüdyosu</h2>
 <div class="field"><label for="siteName">Web sitesi adı</label><input id="siteName" maxlength="45" value="Benim Yeni Sitem"></div>
 <div class="field"><label for="headline">Ana başlık</label><input id="headline" maxlength="90" value="Dijital dünyada yerini al."></div>
 <div class="field"><label for="description">Açıklama</label><textarea id="description" maxlength="260">Hikâyeni, hizmetlerini ve fikirlerini modern bir web sitesiyle ziyaretçilerine anlat.</textarea></div>
