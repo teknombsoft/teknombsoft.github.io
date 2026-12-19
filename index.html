@@ -277,21 +277,6 @@ footer{border-top:1px solid #24445f}
 }
 @media(min-width:901px){.site-header nav{flex-wrap:wrap}.nav-dropdown{max-height:70vh;overflow:auto}}
 
-/* Üye hesabı kısayolları ana sitenin üst menüsünde, en sağ köşede yer alır. */
-.header-member-actions{display:none;align-items:center;gap:9px;margin-left:auto;flex:0 0 auto}
-body.member-session-active .header-member-actions{display:flex}
-body.member-session-active #memberPanel .member-topbar{display:none!important}
-body.member-session-active>header.site-header nav{flex-wrap:nowrap!important}
-body.member-session-active .header-member-actions .member-home-link{white-space:nowrap}
-body.member-session-active .header-member-actions .member-profile-menu{position:relative;flex:0 0 auto}
-body.member-session-active .header-member-actions .member-profile-trigger{display:flex;align-items:center;gap:7px;padding:4px 9px;border:1px solid #3c7196;border-radius:28px;background:#112d49;color:#eaf7ff;cursor:pointer;font-size:12px;white-space:nowrap}
-body.member-session-active .header-member-actions .member-profile-trigger img,
-body.member-session-active .header-member-actions .member-profile-trigger>span:first-of-type{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#168fc9;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
-body.member-session-active .header-member-actions .member-profile-trigger img[hidden]{display:none}
-body.member-session-active .header-member-actions .member-profile-dropdown{position:absolute;right:0;top:calc(100% + 9px);z-index:1300;width:220px;padding:9px;border:1px solid #345a78;border-radius:12px;background:#0c1d31;box-shadow:0 14px 35px #0008}
-body.member-session-active .header-member-actions .member-profile-dropdown[hidden]{display:none}
-@media(max-width:900px){body.member-session-active>header.site-header nav{overflow-x:auto!important}.header-member-actions{gap:5px}.header-member-actions .member-home-link{font-size:10px!important;padding:6px 7px!important}}
-@media(max-width:700px){body.member-session-active .header-member-actions .member-profile-trigger-label{display:none}.header-member-actions .member-home-link{display:block!important;font-size:10px!important;padding:6px 7px!important}}
 </style>
 <link rel="stylesheet" href="/assets/site-shell.css?v=8">
 <style id="homepage-layout-repair">
@@ -471,24 +456,6 @@ body.member-session-active>header.site-header .header-clock-text{
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium</a>
 <a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
 <a class="nav-button admin-nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetim</a>
-<div class="header-member-actions" id="headerMemberActions">
-  <button type="button" class="member-home-link" onclick="goHome()">Site Ana Sayfası</button>
-  <div class="member-profile-menu" id="memberProfileMenu">
-    <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
-      <img id="memberAvatarImage" alt="" hidden>
-      <span id="memberAvatarInitials">Ü</span>
-      <span class="member-profile-trigger-label">Hesabım</span>
-      <span aria-hidden="true">▾</span>
-    </button>
-    <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
-      <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
-      <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
-      <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
-      <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
-      <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
-    </div>
-  </div>
-</div>
 </nav>
 </header>
 
@@ -642,8 +609,28 @@ body.member-session-active>header.site-header .header-clock-text{
     <button type="button" class="member-nav-item logout-nav" onclick="logout()">↪ <span>Güvenli Çıkış</span></button>
   </aside>
   <div class="member-main">
-    <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
-        <div class="member-view active" id="memberView-dashboard">
+    <div class="member-topbar">
+      <button type="button" class="member-menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" onclick="toggleMemberMenu()">☰</button>
+      <div><strong>TeknoMB Soft</strong><small>Kişisel çalışma alanın</small></div>
+      <button type="button" class="member-home-link" onclick="goHome()">Site Ana Sayfası</button>
+      <div class="member-profile-menu" id="memberProfileMenu">
+        <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
+          <img id="memberAvatarImage" alt="" hidden>
+          <span id="memberAvatarInitials">Ü</span>
+          <span class="member-profile-trigger-label">Hesabım</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
+          <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
+          <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
+          <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
+          <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
+          <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
+        </div>
+        <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
+      </div>
+    </div>
+    <div class="member-view active" id="memberView-dashboard">
       <div class="member-quick-grid">
         <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
         <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
@@ -851,9 +838,6 @@ function openMemberLogin(event){
   document.body.classList.add("auth-modal-active");
   if(activeUser){
     section.querySelector(".section-title").textContent="Üye Alanı";
-    db.auth.getUser().then(({data,error})=>{
-      if(!error&&data?.user) showMember(data.user);
-    });
   }else{
     section.querySelector(".section-title").textContent="Üyelik ve Hesap İşlemleri";
     showLogin();
@@ -1289,8 +1273,7 @@ db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!session?.user;
   syncHeaderMemberLink(session?.user || null);
   if(session?.user){
-    /* Yenilemede oturum korunur ama kullanıcı ana sayfada kalır; paneli kendisi açar. */
-    if(event !== "INITIAL_SESSION") showMember(session.user);
+    showMember(session.user);
     if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
       setTimeout(()=>completeMemberTransfer(true),0);
     }
@@ -1317,8 +1300,7 @@ initHomeClock();
   syncHeaderMemberLink(data.session?.user || null);
   if(!error && data.session){
     if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
-    /* Kayıtlı üye ana sayfada kalır; üst menüdeki Üye Panelim ile alanına girer. */
-    document.body.classList.remove("member-session-active","auth-modal-active");
+    showMember(data.session.user);
     if(localStorage.getItem("teknomb_transfer_pending") === "1"){
       completeMemberTransfer(true);
     }
