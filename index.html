@@ -277,6 +277,23 @@ footer{border-top:1px solid #24445f}
 }
 @media(min-width:901px){.site-header nav{flex-wrap:wrap}.nav-dropdown{max-height:70vh;overflow:auto}}
 
+
+/* Üye oturumu: ana sayfa bağlantısı ve hesap menüsü ortak üst menünün sağında. */
+.header-member-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.header-member-actions[hidden]{display:none!important}
+.header-home-button{border:1px solid #3c7196;border-radius:8px;background:#112d49;color:#dff4ff;padding:9px 12px;cursor:pointer;font-size:12px;white-space:nowrap}
+.header-member-actions .member-profile-menu{margin:0!important;order:0!important}
+.header-member-actions .member-profile-trigger{white-space:nowrap}
+.member-sidebar-brand{position:relative}
+.member-sidebar-brand .member-menu-toggle{flex:0 0 38px;width:38px;height:38px;padding:0}
+body.member-session-active #memberPanel .member-topbar{display:none!important}
+@media(max-width:700px){
+ .header-member-actions{gap:5px}
+ .header-home-button{padding:7px 8px;font-size:11px}
+ .header-member-actions .member-profile-trigger-label{display:none}
+ .header-member-actions .member-profile-trigger{padding:4px}
+}
+
 </style>
 <link rel="stylesheet" href="/assets/site-shell.css?v=8">
 <style id="homepage-layout-repair">
@@ -456,6 +473,25 @@ body.member-session-active>header.site-header .header-clock-text{
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium</a>
 <a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
 <a class="nav-button admin-nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetim</a>
+<div class="header-member-actions" id="headerMemberActions" hidden>
+  <button type="button" class="header-home-button" onclick="goHome()">Site Ana Sayfası</button>
+  <div class="member-profile-menu" id="memberProfileMenu">
+        <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
+          <img id="memberAvatarImage" alt="" hidden>
+          <span id="memberAvatarInitials">Ü</span>
+          <span class="member-profile-trigger-label">Hesabım</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
+          <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
+          <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
+          <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
+          <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
+          <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
+        </div>
+        <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
+      </div>
+</div>
 </nav>
 </header>
 
@@ -597,7 +633,7 @@ body.member-session-active>header.site-header .header-clock-text{
 
 <div id="memberPanel" class="member-workspace">
   <aside class="member-sidebar" id="memberSidebar" aria-hidden="true">
-    <div class="member-sidebar-brand"><span class="symbol">T</span><div><strong>TEKNOMB SOFT</strong><small>ÜYE PANELİ</small></div></div>
+    <div class="member-sidebar-brand"><button type="button" class="member-menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" onclick="toggleMemberMenu()">☰</button><span class="symbol">T</span><div><strong>TEKNOMB SOFT</strong><small>ÜYE PANELİ</small></div></div>
     <button type="button" class="member-nav-item active" onclick="memberNavigate('dashboard',this)">⌂ <span>Ana Sayfa</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('profile',this)">◉ <span>Profilim</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('solutions',this)">✧ <span>Çözümler</span></button>
@@ -609,27 +645,7 @@ body.member-session-active>header.site-header .header-clock-text{
     <button type="button" class="member-nav-item logout-nav" onclick="logout()">↪ <span>Güvenli Çıkış</span></button>
   </aside>
   <div class="member-main">
-    <div class="member-topbar">
-      <button type="button" class="member-menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" onclick="toggleMemberMenu()">☰</button>
-      <div><strong>TeknoMB Soft</strong><small>Kişisel çalışma alanın</small></div>
-      <button type="button" class="member-home-link" onclick="goHome()">Site Ana Sayfası</button>
-      <div class="member-profile-menu" id="memberProfileMenu">
-        <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
-          <img id="memberAvatarImage" alt="" hidden>
-          <span id="memberAvatarInitials">Ü</span>
-          <span class="member-profile-trigger-label">Hesabım</span>
-          <span aria-hidden="true">▾</span>
-        </button>
-        <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
-          <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
-          <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
-          <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
-          <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
-          <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
-        </div>
-        <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
-      </div>
-    </div>
+    <div class="member-topbar" style="display:none!important" aria-hidden="true"><strong>TeknoMB Soft</strong></div>
     <div class="member-view active" id="memberView-dashboard">
       <div class="member-quick-grid">
         <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
@@ -782,6 +798,7 @@ function syncHeaderMemberLink(user){
   link.textContent=signedIn?"Üye Panelim":"Üye Girişi";
   link.setAttribute("aria-label",signedIn?"Üye panelini aç":"Üye girişi yap");
   link.classList.toggle("member-signed-in",signedIn);
+  const actions=el("headerMemberActions");if(actions) actions.hidden=!signedIn;
 }
 function goHome(event){
   if(event) event.preventDefault();
