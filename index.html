@@ -838,6 +838,9 @@ function openMemberLogin(event){
   document.body.classList.add("auth-modal-active");
   if(activeUser){
     section.querySelector(".section-title").textContent="Üye Alanı";
+    db.auth.getUser().then(({data,error})=>{
+      if(!error&&data?.user) showMember(data.user);
+    });
   }else{
     section.querySelector(".section-title").textContent="Üyelik ve Hesap İşlemleri";
     showLogin();
@@ -1273,7 +1276,8 @@ db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!session?.user;
   syncHeaderMemberLink(session?.user || null);
   if(session?.user){
-    showMember(session.user);
+    /* Yenilemede oturum korunur ama kullanıcı ana sayfada kalır; paneli kendisi açar. */
+    if(event !== "INITIAL_SESSION") showMember(session.user);
     if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
       setTimeout(()=>completeMemberTransfer(true),0);
     }
@@ -1300,7 +1304,8 @@ initHomeClock();
   syncHeaderMemberLink(data.session?.user || null);
   if(!error && data.session){
     if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
-    showMember(data.session.user);
+    /* Kayıtlı üye ana sayfada kalır; üst menüdeki Üye Panelim ile alanına girer. */
+    document.body.classList.remove("member-session-active","auth-modal-active");
     if(localStorage.getItem("teknomb_transfer_pending") === "1"){
       completeMemberTransfer(true);
     }
