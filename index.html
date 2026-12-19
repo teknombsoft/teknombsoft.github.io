@@ -146,6 +146,14 @@ footer strong{color:#45c2f6}
  font-size:25px;cursor:pointer
 }
 body.auth-modal-active{overflow:hidden}
+body.member-session-active #uyelik.modal-open{padding:0!important;min-height:100vh;background:#091426;overflow-x:hidden}
+body.member-session-active #uyelik>.section-title,
+body.member-session-active #uyelik>.section-desc,
+body.member-session-active #uyelik>.access-small,
+body.member-session-active #uyelik>.auth-modal-close{display:none!important}
+body.member-session-active #memberPanel.member-workspace{width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;box-shadow:none}
+body.member-session-active #memberPanel.member-workspace:not(.hidden){min-height:100vh}
+body.member-session-active #memberPanel .member-main{min-height:100vh}
 #memberPanel.member-workspace{display:none;position:relative;width:100%;max-width:1100px;margin:18px auto 0;padding:0;background:#091426;border:1px solid #294967;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 18px 55px #0006}
 #memberPanel.member-workspace:not(.hidden){display:flex;min-height:min(690px,calc(100vh - 120px))}
 .member-sidebar{width:260px;flex:0 0 260px;background:#0b1a2e;border-right:1px solid #294967;padding:20px 13px;display:flex;flex-direction:column;gap:8px;transition:margin .25s}
@@ -1043,7 +1051,7 @@ async function showMember(user){
   el("memberPanel").style.display = "flex";
   el("uyelik").classList.add("modal-open");
   el("uyelik").setAttribute("aria-hidden","false");
-  document.body.classList.add("auth-modal-active");
+  document.body.classList.add("auth-modal-active","member-session-active");
   el("uyelik").querySelector(".section-title").textContent="Üye Ana Sayfası";
 
   el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
@@ -1071,6 +1079,7 @@ async function logout(){
   }
 
   activeUser = false;
+  document.body.classList.remove("member-session-active");
   syncHeaderMemberLink(null);
   toggleMemberProfileMenu(false);
   el("memberPanel").style.display = "none";
@@ -1121,6 +1130,7 @@ db.auth.onAuthStateChange((event,session)=>{
       setTimeout(()=>completeMemberTransfer(true),0);
     }
   }else{
+    document.body.classList.remove("member-session-active");
     syncHeaderMemberLink(null);
     el("memberPanel").style.display = "none";
     el("memberPanel").classList.add("hidden");
