@@ -321,6 +321,23 @@ body:has(#corporateNav) .mobile-nav-toggle{display:none!important}
  .clock-local-note{justify-content:center}
 }
 
+/* Üye panelinde logo ve analog saat kemeri saydamlaşır; içerik ve menüler görünür kalır. */
+body.member-session-active>header.site-header{
+ background:rgba(8,23,41,.14)!important;
+ border-bottom-color:rgba(85,207,255,.12)!important;
+ box-shadow:none!important;
+ backdrop-filter:blur(3px)!important;
+}
+body.member-session-active>header.site-header .header-clock{
+ background:rgba(16,45,73,.12)!important;
+ border-color:rgba(44,102,137,.22)!important;
+ box-shadow:none!important;
+}
+body.member-session-active>header.site-header .logo,
+body.member-session-active>header.site-header .header-clock-text{
+ text-shadow:0 1px 5px #000b;
+}
+
 /* 2026-12-19: Üst kutular ile saat kemeri arasındaki boşluk */
 .home-dashboard{position:relative;z-index:1;transform:none!important}
 .home-clock-panel{
