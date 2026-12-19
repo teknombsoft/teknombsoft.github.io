@@ -147,6 +147,8 @@ footer strong{color:#45c2f6}
 }
 body.auth-modal-active{overflow:hidden}
 body.member-session-active #uyelik.modal-open{padding:0!important;min-height:100vh;background:#091426;overflow-x:hidden}
+/* Ortak sabit üst kemer (z-index:10050) üye panelinin üzerine çıkmasın. */
+body.member-session-active #uyelik.modal-open{z-index:10070!important;isolation:isolate}
 body.member-session-active #uyelik>.section-title,
 body.member-session-active #uyelik>.section-desc,
 body.member-session-active #uyelik>.access-small,
