@@ -1018,7 +1018,7 @@ async function register(){
 
     if(data.session){
       message("Üyeliğiniz oluşturuldu. Hoş geldiniz!");
-      await showMember(data.user);
+      await showMember(data.user,false);
     }else{
       message("Kayıt isteğiniz alındı. E-posta adresinize gönderilen doğrulama bağlantısına tıklayın. Ardından giriş yapabilirsiniz.");
     }
@@ -1217,7 +1217,7 @@ function initHomeClock(){
   }
   update();if(!window.teknombClockTimer)window.teknombClockTimer=setInterval(update,250);
 }
-async function showMember(user){
+async function showMember(user,restoreSavedView=true){
   if(!user) return;
   if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
   activeUser = true;
@@ -1244,7 +1244,7 @@ async function showMember(user){
   el("memberPanel").classList.add("menu-collapsed");
   el("memberSidebar").setAttribute("aria-hidden","true");
   el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
-  const savedMemberView=sessionStorage.getItem("teknomb_member_last_view");
+  const savedMemberView=restoreSavedView?sessionStorage.getItem("teknomb_member_last_view"):null;
   const validMemberViews=["dashboard","profile","solutions","ai","projects","premium","account"];
   memberNavigate(validMemberViews.includes(savedMemberView)?savedMemberView:"dashboard");
 
@@ -1307,7 +1307,7 @@ db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!session?.user;
   syncHeaderMemberLink(session?.user || null);
   if(session?.user){
-    showMember(session.user);
+    showMember(session.user,event !== "SIGNED_IN");
     if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
       setTimeout(()=>completeMemberTransfer(true),0);
     }
