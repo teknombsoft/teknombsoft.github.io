@@ -277,6 +277,45 @@ footer{border-top:1px solid #24445f}
 
 </style>
 <link rel="stylesheet" href="/assets/site-shell.css?v=8">
+<style id="homepage-layout-repair">
+/* Ana sayfa kendi kurumsal başlığını kullanır; ortak iç sayfa menüsü burada gizlidir. */
+body{padding:0!important;padding-left:0!important;padding-top:0!important;overflow-x:hidden}
+body>.tm-sidebar,body>.tm-topbar,body>.tm-overlay{display:none!important}
+body>header.site-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;width:100%;z-index:1200!important;margin:0;transform:none}
+body:has(#corporateNav) #corporateNav{display:flex!important}
+body:has(#corporateNav) .mobile-nav-toggle{display:none!important}
+.site-header nav{display:flex!important;flex:1 1 auto;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;min-width:0}
+.site-header nav>a,.site-header .nav-group-toggle{font-size:12px}
+.site-header .nav-group{position:relative}
+.site-header .nav-dropdown{display:none}
+.site-header .nav-group.is-open .nav-dropdown{display:grid}
+@media(max-width:1100px){
+ .site-header{gap:10px;padding:10px 16px}
+ .site-header .logo{font-size:16px}
+ .header-clock{gap:6px;padding:4px 7px}
+ .header-clock svg{width:42px;height:42px;flex-basis:42px}
+ .header-clock-text{min-width:88px}
+ .header-clock-text strong{font-size:15px}
+ .site-header nav{gap:3px}
+ .site-header nav>a,.site-header .nav-group-toggle{padding:8px 9px;font-size:11px}
+}
+@media(max-width:760px){
+ body>header.site-header{display:flex;flex-wrap:wrap;min-height:0;padding:9px 12px;gap:8px}
+ .site-header .logo{font-size:15px}
+ .header-clock{margin-left:auto}
+ .mobile-nav-toggle{display:block!important}
+ body:has(#corporateNav) #corporateNav{display:none!important;order:5;flex:1 0 100%;width:100%;margin:0;padding:9px 0 4px;align-items:stretch;flex-direction:column;gap:5px}
+ body:has(#corporateNav) #corporateNav.is-open{display:flex!important}
+ .site-header nav>a,.site-header .nav-group-toggle{width:100%;text-align:left;justify-content:space-between}
+ .site-header .nav-group{width:100%}
+ .site-header .nav-dropdown{position:static;min-width:0;margin:4px 0 6px 10px;box-shadow:none}
+ .hero{padding:55px 18px 42px}
+ .home-dashboard{grid-template-columns:1fr;margin-top:30px}
+ .home-clock-panel{grid-template-columns:1fr;text-align:center}
+ .clock-face-wrap{grid-row:1;width:min(75vw,280px)}
+ .clock-local-note{justify-content:center}
+}
+</style>
 </head>
 <body>
 
