@@ -1050,7 +1050,7 @@ async function showMember(user){
   el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
   el("memberEmail").textContent = user.email || "-";
   el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
-  el("memberWelcomeName").textContent = (user.user_metadata?.full_name || user.email?.split("@")[0] || "Üyemiz").split(" ")[0];
+  el("memberWelcomeName").textContent = "Üyemiz";
   renderMemberAvatar(user);
   toggleMemberProfileMenu(false);
   el("profileNameInput").value = user.user_metadata?.full_name || "";
