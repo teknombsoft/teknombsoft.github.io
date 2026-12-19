@@ -317,9 +317,16 @@ body:has(#corporateNav) .mobile-nav-toggle{display:none!important}
 }
 
 /* 2026-12-19: Üst kutular ile saat kemeri arasındaki boşluk */
-.home-clock-panel{margin-top:64px!important}
+.home-dashboard{position:relative;z-index:1;transform:none!important}
+.home-clock-panel{
+ position:relative!important;
+ z-index:0;
+ clear:both;
+ margin-top:64px!important;
+ transform:translateY(1px);
+}
 @media(max-width:760px){
- .home-clock-panel{margin-top:42px!important}
+ .home-clock-panel{margin-top:42px!important;transform:translateY(1px)}
 }
 
 </style>
