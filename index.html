@@ -278,6 +278,9 @@ footer{border-top:1px solid #24445f}
 </style>
 <link rel="stylesheet" href="/assets/site-shell.css?v=8">
 <style id="homepage-layout-repair">
+/* Üye paneli, sabit kurumsal üst başlığın üzerinde açılır. */
+body.member-session-active #uyelik.modal-open{z-index:1300!important}
+body.member-session-active #memberPanel{position:relative;z-index:1301}
 /* Ana sayfa kendi kurumsal başlığını kullanır; ortak iç sayfa menüsü burada gizlidir. */
 body{padding:0!important;padding-left:0!important;padding-top:0!important;overflow-x:hidden}
 body>.tm-sidebar,body>.tm-topbar,body>.tm-overlay{display:none!important}
