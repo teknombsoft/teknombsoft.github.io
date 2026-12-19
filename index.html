@@ -473,15 +473,15 @@ body.member-session-active>header.site-header .header-clock-text{
 <a class="nav-button admin-nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetim</a>
 <div class="header-member-actions" id="headerMemberActions">
   <button type="button" class="member-home-link" onclick="goHome()">Site Ana Sayfası</button>
-  <div class="member-profile-menu" id="memberProfileMenuHeader">
+  <div class="member-profile-menu" id="memberProfileMenu">
     <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
-      <img id="memberAvatarImageHeader" alt="" hidden>
-      <span id="memberAvatarInitialsHeader">Ü</span>
+      <img id="memberAvatarImage" alt="" hidden>
+      <span id="memberAvatarInitials">Ü</span>
       <span class="member-profile-trigger-label">Hesabım</span>
       <span aria-hidden="true">▾</span>
     </button>
-    <div class="member-profile-dropdown" id="memberProfileDropdownHeader" hidden>
-      <div class="member-profile-summary"><strong id="memberMenuNameHeader">Üye</strong><small id="memberMenuEmailHeader"></small></div>
+    <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
+      <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
       <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
       <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
       <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
@@ -642,25 +642,8 @@ body.member-session-active>header.site-header .header-clock-text{
     <button type="button" class="member-nav-item logout-nav" onclick="logout()">↪ <span>Güvenli Çıkış</span></button>
   </aside>
   <div class="member-main">
-    <div class="member-topbar" aria-hidden="true" style="display:none!important">
-      <div class="member-profile-menu" id="memberProfileMenu">
-        <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
-          <img id="memberAvatarImage" alt="" hidden>
-          <span id="memberAvatarInitials">Ü</span>
-          <span class="member-profile-trigger-label">Hesabım</span>
-          <span aria-hidden="true">▾</span>
-        </button>
-        <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
-          <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
-          <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
-          <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
-          <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
-          <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
-        </div>
-        <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
-      </div>
-    </div>
-    <div class="member-view active" id="memberView-dashboard">
+    <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
+        <div class="member-view active" id="memberView-dashboard">
       <div class="member-quick-grid">
         <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
         <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
