@@ -146,9 +146,9 @@ footer strong{color:#45c2f6}
  font-size:25px;cursor:pointer
 }
 body.auth-modal-active{overflow:hidden}
-body.member-session-active #uyelik.modal-open{padding:0!important;min-height:100vh;background:#091426;overflow-x:hidden}
-/* Ortak sabit üst kemer (z-index:10050) üye panelinin üzerine çıkmasın. */
-body.member-session-active #uyelik.modal-open{z-index:10070!important;isolation:isolate}
+/* Ortak site üst menüsü görünür ve kullanılabilir kalsın; üye içeriği başlığın altından başlasın. */
+body.member-session-active #uyelik.modal-open{z-index:1000!important;padding:76px 0 0!important;min-height:100vh;background:#091426;overflow-x:hidden}
+@media(max-width:900px){body.member-session-active #uyelik.modal-open{padding-top:68px!important}}
 body.member-session-active #uyelik>.section-title,
 body.member-session-active #uyelik>.section-desc,
 body.member-session-active #uyelik>.access-small,
