@@ -321,6 +321,25 @@ body:has(#corporateNav) .mobile-nav-toggle{display:none!important}
  .clock-local-note{justify-content:center}
 }
 
+/* Üye hesabı kimliği üst çubuğun en sağında sabitlenir. */
+body.member-session-active #memberPanel .member-topbar{
+ display:flex!important;align-items:center!important;width:100%!important;
+}
+body.member-session-active #memberPanel .member-topbar>div:first-of-type{
+ flex:1 1 auto!important;min-width:0!important;
+}
+body.member-session-active #memberPanel .member-home-link{margin-left:auto!important;flex:0 0 auto!important}
+body.member-session-active #memberPanel .member-profile-menu{
+ margin-left:auto!important;flex:0 0 auto!important;
+ order:10!important;
+}
+body.member-session-active #memberPanel .member-profile-trigger{
+ justify-content:flex-end!important;white-space:nowrap!important;
+}
+@media(max-width:700px){
+ body.member-session-active #memberPanel .member-profile-menu{margin-left:auto!important}
+}
+
 /* Üye paneli üst alanı: Google benzeri sade, tek satırlı ve alçak gezinme çubuğu. */
 body.member-session-active>header.site-header{
  display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
