@@ -1098,6 +1098,8 @@ async function uploadMemberAvatar(event){
   renderMemberAvatar(updated.user);el("profileMessage").textContent="Profil fotoğrafın güncellendi.";
 }
 function memberNavigate(view,button){
+  const validMemberViews=["dashboard","profile","solutions","ai","projects","premium","account"];
+  if(validMemberViews.includes(view)) sessionStorage.setItem("teknomb_member_last_view",view);
   document.querySelectorAll("#memberPanel .member-view").forEach(item=>item.classList.remove("active"));
   const target=el("memberView-"+view);
   if(target) target.classList.add("active");
@@ -1242,7 +1244,9 @@ async function showMember(user){
   el("memberPanel").classList.add("menu-collapsed");
   el("memberSidebar").setAttribute("aria-hidden","true");
   el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
-  memberNavigate("dashboard");
+  const savedMemberView=sessionStorage.getItem("teknomb_member_last_view");
+  const validMemberViews=["dashboard","profile","solutions","ai","projects","premium","account"];
+  memberNavigate(validMemberViews.includes(savedMemberView)?savedMemberView:"dashboard");
 
   el("memberMessage").textContent = "Hesabınız başarıyla açıldı.";
 }
@@ -1256,6 +1260,7 @@ async function logout(){
   }
 
   activeUser = false;
+  sessionStorage.removeItem("teknomb_member_last_view");
   document.body.classList.remove("member-session-active");
   syncHeaderMemberLink(null);
   toggleMemberProfileMenu(false);
