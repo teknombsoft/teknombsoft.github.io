@@ -1050,7 +1050,7 @@ async function login(){
     if(error) throw error;
 
     message("Giriş başarılı.");
-    await showMember(data.user);
+    await showMember(data.user,false);
   }catch(error){
     message("Giriş hatası: " + error.message);
   }finally{
