@@ -475,7 +475,6 @@ footer{border-top:1px solid #24445f}
       </div>
     </div>
     <div class="member-view active" id="memberView-dashboard">
-      <div class="member-welcome"><span class="tag">TEKNOMB SOFT ÜYELİK ALANI</span><h2>Hoş geldin, <span id="memberWelcomeName">Üyemiz</span>!</h2><p>Kişisel alanına hoş geldin. Sol üstteki üç çizgili menüden bölümler arasında geçiş yapabilirsin.</p></div>
       <div class="member-quick-grid">
         <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
         <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
@@ -947,7 +946,7 @@ async function saveMemberProfile(){
   if(error){el("profileMessage").textContent="Kaydedilemedi: "+error.message;return;}
   el("memberName").textContent=data.user.user_metadata?.full_name||fullName;
   el("memberPhone").textContent=data.user.user_metadata?.phone||phone||"Belirtilmedi";
-  el("memberWelcomeName").textContent=fullName.split(" ")[0]||"Üyemiz";
+  
   renderMemberAvatar(data.user);
   el("profileMessage").textContent="Profil bilgilerin güncellendi.";
 }
@@ -1050,7 +1049,6 @@ async function showMember(user){
   el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
   el("memberEmail").textContent = user.email || "-";
   el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
-  el("memberWelcomeName").textContent = "Üyemiz";
   renderMemberAvatar(user);
   toggleMemberProfileMenu(false);
   el("profileNameInput").value = user.user_metadata?.full_name || "";
