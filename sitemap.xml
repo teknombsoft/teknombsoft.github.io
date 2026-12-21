@@ -8,13 +8,13 @@
   </url>
   <url>
     <loc>https://teknombsoft.github.io/gizlilik.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://teknombsoft.github.io/kullanim-kosullari.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -32,5 +32,6 @@
   <url><loc>https://teknombsoft.github.io/mb-radyo.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teknombsoft.github.io/mb-kanal.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teknombsoft.github.io/calisma-surecimiz.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://teknombsoft.github.io/site-kurucu.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  
+  <url><loc>https://teknombsoft.github.io/navigasyon.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
