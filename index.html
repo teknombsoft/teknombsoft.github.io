@@ -1243,6 +1243,11 @@ function initHomeClock(){
 }
 async function showMember(user,restoreSavedView=true){
   if(!user) return;
+  if(sessionStorage.getItem("teknomb_teknocut_redirect")==="1"){
+    sessionStorage.removeItem("teknomb_teknocut_redirect");
+    location.replace("/teknocut.html");
+    return;
+  }
   if(sessionStorage.getItem("teknomb_drive_redirect")==="1"){
     sessionStorage.removeItem("teknomb_drive_redirect");
     location.replace("/drive.html");
@@ -1350,6 +1355,10 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
+if(new URLSearchParams(location.search).get("teknocut")==="login"){
+  sessionStorage.setItem("teknomb_teknocut_redirect","1");
+  if(!activeUser) openMemberLogin();
+}
 if(new URLSearchParams(location.search).get("drive")==="login"){
   sessionStorage.setItem("teknomb_drive_redirect","1");
   if(!activeUser) openMemberLogin();
