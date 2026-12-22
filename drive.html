@@ -68,7 +68,7 @@ const FREE_QUOTA=5000000000;
 let currentQuota=FREE_QUOTA,currentPlanLabel="Ücretsiz 5 GB",currentUser=null,files=[],backups=[],adminTargetUser=null,availablePlans=[];
 const $=id=>document.getElementById(id);
 function setStatus(id,text,type){const node=$(id);node.textContent=text;node.className="status"+(type?" "+type:"");}
-function bytes(n){if(!n)return "0 B";const units=["B","KB","MB","GB","TB"];let i=0,v=n;while(v>=1024&&i<units.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+units[i];}
+function bytes(n){if(!n)return "0 B";const units=["B","KB","MB","GB","TB"];let i=0,v=n;while(v>=1000&&i<units.length-1){v/=1000;i++;}return v.toFixed(i?1:0)+" "+units[i];}
 function renderPlans(plans){
  availablePlans=plans||[];
  const planSelect=$("adminPlanSelect");
