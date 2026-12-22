@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07162b">
+<meta name="description" content="TeknoMB Drive - özel bulut dosya alanı ve dosya yedekleme.">
+<title>TeknoMB Drive | TeknoMB Soft</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#102943;--panel2:#0b2037;--line:#285372;--blue:#29b8f2;--cyan:#8cddff;--muted:#aec5d8;--danger:#ff9292;--ok:#72e2bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#17466a 0,transparent 38%),var(--bg);color:#f4f9ff;font-family:Arial,sans-serif;min-height:100vh}
+a{color:var(--cyan);text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+header{height:72px;padding:0 clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#08192deF;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.7px}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#38c8ff,#1164a5);font-size:23px}.brand span:last-child{color:#5ccfff}
+.header-actions{display:flex;gap:10px;align-items:center}.header-actions a,.header-actions button,.primary,.secondary,.danger{border:1px solid #3d789e;border-radius:10px;padding:10px 14px;background:#123552;color:#eef9ff;font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 70px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.intro h1{font-size:clamp(30px,5vw,44px);margin:10px 0}.intro p{margin:0;color:var(--muted);line-height:1.65;max-width:680px}
+.notice{padding:13px 15px;border:1px solid #6b5831;background:#332b19;color:#f6dfae;border-radius:12px;font-size:13px;line-height:1.6;margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}.stat,.panel{background:linear-gradient(145deg,#112d49,#0b1d32);border:1px solid var(--line);border-radius:16px}.stat{padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:7px;font-variant-numeric:tabular-nums}.quota-track{height:8px;background:#071a2d;border:1px solid #315b79;border-radius:20px;overflow:hidden;margin-top:12px}.quota-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1596d0,#55d7bd);transition:width .2s}.quota-caption{display:block;color:var(--muted);font-size:11px;margin-top:7px}
+.panel{padding:20px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel h2{font-size:18px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px;line-height:1.6;margin:5px 0 0}
+.upload-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:17px}.file-input{max-width:100%;color:var(--muted);font-size:13px}.primary{background:linear-gradient(110deg,#087dbb,#27b5e9);border:0}.secondary{background:#143552}.danger{background:#48272d;border-color:#8a454d;color:#ffd6d6}.primary:disabled,button:disabled{opacity:.55;cursor:wait}
+.search{min-width:190px;max-width:100%;padding:10px 12px;border:1px solid #315b79;border-radius:10px;background:#071a2d;color:#fff}
+.file-list{margin-top:15px;display:grid;gap:9px}.file-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #234866;border-radius:12px;background:#0a1d31;min-width:0}.file-icon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;background:#153b59;color:#8bdcff;font-size:19px}.file-info{min-width:0;flex:1}.file-info strong{display:block;overflow-wrap:anywhere;font-size:14px}.file-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.file-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.file-actions button{padding:8px 10px;font-size:12px}.empty{padding:26px 12px;text-align:center;color:var(--muted);border:1px dashed #315b79;border-radius:12px;margin-top:15px}
+.status{min-height:22px;color:var(--cyan);font-size:13px;margin-top:12px}.status.error{color:var(--danger)}.status.success{color:var(--ok)}
+.auth-gate{max-width:580px;margin:70px auto;padding:30px;text-align:center;border:1px solid var(--line);border-radius:18px;background:#102943}.auth-gate h1{margin-top:0}.auth-gate p{color:var(--muted);line-height:1.7}
+footer{text-align:center;color:#829bb0;font-size:12px;padding:25px;border-top:1px solid #1d3a55}
+@media(max-width:680px){header{height:auto;min-height:64px;padding:10px 14px}.brand{font-size:13px}.brand-mark{width:34px;height:34px}.header-actions a,.header-actions button{padding:8px 10px;font-size:12px}.intro{display:block}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.panel{padding:15px}.file-row{align-items:flex-start;flex-wrap:wrap}.file-actions{width:100%;padding-left:54px;justify-content:flex-start}.search{width:100%;max-width:none}}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:16px}.plan-card{border:1px solid #315b79;border-radius:13px;padding:15px;background:#0a1e33}.plan-card.featured{border-color:#29b8f2;box-shadow:0 0 0 1px #29b8f233}.plan-card h3{margin:0 0 7px;font-size:18px}.plan-price{font-size:20px;font-weight:900;color:#8cddff}.plan-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0}.plan-card small{color:#aec5d8}.plan-card .annual{display:block;margin-top:8px;color:#72e2bd;font-size:12px;font-weight:700}.plan-state{display:inline-block;margin-top:10px;border:1px solid #46647c;border-radius:20px;padding:5px 9px;font-size:10px;color:#c5d8e8;letter-spacing:.3px}@media(max-width:680px){.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="brand-mark">T</span><span>TEKNOMB <span>SOFT</span></span></a><div class="header-actions"><a href="/">Ana Sayfa</a><button id="logoutBtn" type="button" hidden>Güvenli Çıkış</button></div></header>
+<main>
+<div id="authGate" class="auth-gate" hidden><div class="brand-mark" style="margin:0 auto 16px">☁</div><h1>TeknoMB Drive</h1><p>Dosyalarına erişmek için TeknoMB Soft üyeliğinle giriş yapmalısın. Her üyenin dosyaları ayrı ve özel tutulur.</p><a class="primary" style="display:inline-block" href="/?drive=login">Üye Girişi Yap</a></div>
+<div id="driveApp" hidden>
+<div class="intro"><div><div class="eyebrow">KİŞİSEL BULUT ALANIN</div><h1>TeknoMB Drive</h1><p>Dosyalarını güvenli özel alanında sakla, istediğinde indir ve dosyalarının yedek kopyalarını oluştur.</p></div></div>
+<div class="notice"><strong>Depolama kotası:</strong> Her üyeye <strong>5 GB ücretsiz</strong> alan sunulur. Aktif ücretli abonelikte satın alınan kota otomatik uygulanır; süre bittiğinde kota 5 GB'a döner. Dosyaların ve yedek kopyaların tamamı kotaya dahildir. Dosya başına yükleme sınırı 25 MB'tır.</div>
+<section class="panel" id="drivePackages"><div class="panel-head"><div><h2>TeknoMB Drive Resmî Depolama Paketleri</h2><p class="muted">İlk 5 GB ücretsiz. Daha fazla alana ihtiyaç duyduğunda sana uygun paketi seçebilirsin.</p></div></div>
+<div class="plans-grid" id="packageGrid"><div class="empty">Paketler yükleniyor...</div></div>
+<p class="muted">Paket fiyatları TeknoMB Soft'un resmî fiyat listesi olarak belirlenmiştir. Ücretli kota, abonelik ve ödeme altyapısı devreye alınana kadar hesaplara tanımlanmaz; mevcut ücretsiz kota 5 GB olarak devam eder. Fiyatlara ilişkin vergi ve faturalandırma bilgileri ödeme öncesinde ayrıca gösterilecektir.</p></section>
+<section class="panel" id="driveAdminPanel" hidden>
+ <div class="panel-head"><div><h2>Drive Abonelik Yönetimi</h2><p class="muted">Bu alan yalnızca ana yönetici hesabına açıktır. Üye e-postasıyla hesabı bulup paketi tanımlayabilirsin.</p></div></div>
+ <div class="upload-row"><input class="search" id="adminMemberEmail" type="email" placeholder="Üye e-posta adresi"><button class="primary" id="adminLookupBtn" type="button">Üyeyi Bul</button></div>
+ <div class="status" id="adminStatus" role="status" aria-live="polite"></div>
+ <div id="adminMemberControls" hidden>
+  <p class="muted" id="adminMemberLabel"></p>
+  <div class="upload-row">
+   <select class="search" id="adminPlanSelect" aria-label="Depolama paketi"><option value="drive_100gb">100 GB</option></select>
+   <select class="search" id="adminBillingPeriod" aria-label="Abonelik süresi"><option value="monthly">Aylık</option><option value="yearly">Yıllık</option></select>
+   <button class="primary" id="adminAssignBtn" type="button">Paketi Tanımla</button>
+   <button class="secondary" id="adminCancelBtn" type="button">Dönem Sonunda İptal</button>
+  </div>
+ </div>
+</section>
+<div class="stats"><div class="stat"><small>Aktif dosya</small><strong id="fileCount">0</strong></div><div class="stat"><small>Kota kullanımı</small><strong id="usedSpace">0 B / 5 GB</strong><div class="quota-track"><span id="quotaFill"></span></div><small class="quota-caption" id="quotaPercent">0% kullanıldı</small><small class="quota-caption" id="planSummary">Ücretsiz 5 GB paket</small></div><div class="stat"><small>Yedek sayısı</small><strong id="backupCount">0</strong></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Dosyalarım</h2><p class="muted">Dosya yükle, indir veya çöp kutusuna taşı.</p></div><input class="search" id="searchInput" type="search" placeholder="Dosyalarda ara..." aria-label="Dosyalarda ara"></div>
+<div class="upload-row"><input class="file-input" id="fileInput" type="file" multiple><button class="primary" id="uploadBtn" type="button">Dosyaları Yükle</button><button class="secondary" id="refreshBtn" type="button">Yenile</button></div><div class="status" id="fileStatus" role="status" aria-live="polite"></div><div class="file-list" id="fileList"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Dosya Yedekleri</h2><p class="muted">Aktif dosyalarının ayrı kopyalarını oluşturur. Bu işlem otomatik değildir.</p></div><button class="primary" id="backupBtn" type="button">Şimdi Yedek Oluştur</button></div><div class="status" id="backupStatus" role="status" aria-live="polite"></div><div class="file-list" id="backupList"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Çöp Kutusu</h2><p class="muted">Buradaki dosyaları geri yükleyebilir veya kalıcı olarak silebilirsin.</p></div></div><div class="file-list" id="trashList"></div></section>
+</div>
+</main>
+<footer>© 2026 TeknoMB Soft · Özel bulut dosya alanı</footer>
+<script>
+const SUPABASE_URL="https://ebzjskccvyzpvcgwugqg.supabase.co";
+const SUPABASE_KEY="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const BUCKET="teknomb-drive";
+const FREE_QUOTA=5000000000;
+let currentQuota=FREE_QUOTA,currentPlanLabel="Ücretsiz 5 GB",currentUser=null,files=[],backups=[],adminTargetUser=null,availablePlans=[];
+const $=id=>document.getElementById(id);
+function setStatus(id,text,type){const node=$(id);node.textContent=text;node.className="status"+(type?" "+type:"");}
+function bytes(n){if(!n)return "0 B";const units=["B","KB","MB","GB","TB"];let i=0,v=n;while(v>=1000&&i<units.length-1){v/=1000;i++;}return v.toFixed(i?1:0)+" "+units[i];}
+function renderPlans(plans){
+ availablePlans=plans||[];
+ const planSelect=$("adminPlanSelect");
+ if(planSelect){planSelect.replaceChildren();availablePlans.forEach(plan=>{const option=document.createElement("option");option.value=plan.plan_code;option.textContent=plan.display_name+" · "+Number(plan.monthly_price_try).toLocaleString("tr-TR",{minimumFractionDigits:2})+" TL/ay";planSelect.append(option);});}
+ const host=$("packageGrid");host.replaceChildren();
+ if(!plans||!plans.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Paket bilgileri şu anda alınamıyor.";host.append(empty);return;}
+ plans.forEach(plan=>{
+  const card=document.createElement("div");card.className="plan-card"+(plan.plan_code==="drive_100gb"?" featured":"");
+  const title=document.createElement("h3");title.textContent=plan.display_name;
+  const monthly=document.createElement("div");monthly.className="plan-price";monthly.textContent=Number(plan.monthly_price_try).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL / ay";
+  const yearly=document.createElement("span");yearly.className="annual";yearly.textContent=Number(plan.yearly_price_try).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL / yıl";
+  const desc=document.createElement("p");desc.textContent=plan.plan_code==="drive_100gb"?"Günlük kullanım için dengeli alan":plan.plan_code==="drive_50gb"?"Başlangıç paketi":plan.plan_code==="drive_250gb"?"Geniş dosya arşivleri":plan.plan_code==="drive_500gb"?"Yoğun depolama ve yedekleme":"Büyük arşivler ve kapsamlı yedekler";
+  const state=document.createElement("span");state.className="plan-state";state.textContent="Satın alma altyapısı hazırlanıyor";
+  card.append(title,monthly,yearly,desc,state);host.append(card);
+ });
+}
+function safeName(name){return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/-+/g,"-").slice(0,120)||"dosya";}
+function dateText(value){return new Intl.DateTimeFormat("tr-TR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value));}
+function makeButton(label,action,kind){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=kind||"secondary";b.addEventListener("click",action);return b;}
+function renderRows(targetId,rows,mode){
+ const host=$(targetId);host.replaceChildren();
+ if(!rows.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=mode==="trash"?"Çöp kutun boş.":mode==="backup"?"Henüz yedek oluşturulmadı.":"Henüz dosya yüklemedin.";host.append(empty);return;}
+ rows.forEach(row=>{
+  const item=document.createElement("div");item.className="file-row";
+  const ico=document.createElement("div");ico.className="file-icon";ico.textContent=mode==="backup"?"▣":(row.mime_type||"").startsWith("image/")?"▧":(row.mime_type||"").includes("pdf")?"PDF":"▤";
+  const info=document.createElement("div");info.className="file-info";
+  const title=document.createElement("strong");title.textContent=mode==="backup"?row.label:row.original_name;
+  const meta=document.createElement("small");meta.textContent=mode==="backup"?row.object_count+" dosya · "+bytes(Number(row.total_bytes))+" · "+dateText(row.created_at):bytes(Number(row.size_bytes))+" · "+dateText(row.created_at);
+  info.append(title,meta);const actions=document.createElement("div");actions.className="file-actions";
+  if(mode==="active"){actions.append(makeButton("İndir",()=>downloadFile(row),"secondary"),makeButton("Çöp Kutusu",()=>moveToTrash(row),"danger"));}
+  if(mode==="trash"){actions.append(makeButton("Geri Yükle",()=>restoreFile(row),"secondary"),makeButton("Kalıcı Sil",()=>deleteFile(row),"danger"));}
+  if(mode==="backup"){actions.append(makeButton("Yedeği Geri Yükle",()=>restoreBackup(row),"secondary"),makeButton("Yedeği Sil",()=>deleteBackup(row),"danger"));}
+  item.append(ico,info,actions);host.append(item);
+ });
+}
+function usedBytes(){return files.reduce((sum,x)=>sum+Number(x.size_bytes||0),0)+backups.reduce((sum,x)=>sum+Number(x.total_bytes||0),0);}
+function render(){
+ const active=files.filter(x=>x.status==="active"),trash=files.filter(x=>x.status==="trash");
+ $("fileCount").textContent=String(active.length);
+ const used=usedBytes(),percent=Math.min(100,used/currentQuota*100);
+ $("usedSpace").textContent=bytes(used)+" / "+bytes(currentQuota);
+ $("quotaFill").style.width=percent.toFixed(1)+"%";
+ $("quotaPercent").textContent=percent.toFixed(1)+"% kullanıldı · "+bytes(Math.max(0,currentQuota-used))+" boş alan";
+ $("planSummary").textContent=currentPlanLabel;
+ $("backupCount").textContent=String(backups.length);
+ const q=$("searchInput").value.trim().toLocaleLowerCase("tr-TR");
+ renderRows("fileList",active.filter(x=>x.original_name.toLocaleLowerCase("tr-TR").includes(q)),"active");
+ renderRows("trashList",trash,"trash");renderRows("backupList",backups,"backup");
+}
+async function loadAll(){
+ if(!currentUser)return;
+ setStatus("fileStatus","Dosyaların yükleniyor...");
+ const [f,b,s,p]=await Promise.all([
+  db.from("drive_files").select("id,user_id,object_path,original_name,mime_type,size_bytes,status,created_at,deleted_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+  db.from("drive_backups").select("id,user_id,label,manifest_path,object_count,total_bytes,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+  db.from("drive_subscriptions").select("plan_code,status,billing_period,current_period_end,cancel_at_period_end").eq("user_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(1),
+  db.from("drive_plan_catalog").select("plan_code,display_name,quota_bytes,monthly_price_try,yearly_price_try,sort_order").eq("is_available",true).order("sort_order")
+ ]);
+ if(f.error||b.error){setStatus("fileStatus","Veriler alınamadı: "+(f.error||b.error).message,"error");return;}
+ files=f.data||[];backups=b.data||[];
+ const catalog=p.data||[];renderPlans(catalog);
+ const sub=(s.data||[])[0],validSub=sub&&new Date(sub.current_period_end).getTime()>Date.now();
+ const selectedPlan=validSub?catalog.find(x=>x.plan_code===sub.plan_code):null;
+ currentQuota=selectedPlan?Number(selectedPlan.quota_bytes):FREE_QUOTA;
+ currentPlanLabel=selectedPlan?selectedPlan.display_name+" paketi · "+(sub.billing_period==="yearly"?"Yıllık":"Aylık")+" abonelik":"Ücretsiz 5 GB paket";
+ if(selectedPlan&&sub.cancel_at_period_end)currentPlanLabel+=" · "+new Date(sub.current_period_end).toLocaleDateString("tr-TR")+" tarihinde sona erecek";
+ if(validSub&&!selectedPlan){currentQuota=FREE_QUOTA;currentPlanLabel="Ücretsiz 5 GB · paket kaydı kontrol edilmeli";}
+ render();setStatus("fileStatus","Dosyaların güncel.","success");
+}
+async function uploadFiles(){
+ const chosen=Array.from($("fileInput").files||[]);if(!chosen.length){setStatus("fileStatus","Önce yüklenecek dosyaları seç.","error");return;}
+ $("uploadBtn").disabled=true;
+ try{
+  let pendingBytes=0;
+  for(let i=0;i<chosen.length;i++){
+   const file=chosen[i];if(file.size>25*1024*1024)throw new Error(file.name+" dosyası 25 MB sınırını aşıyor.");
+   if(usedBytes()+pendingBytes+file.size>currentQuota)throw new Error("Depolama kotan dolacak. Önce alan boşalt veya daha yüksek paket edin.");
+   pendingBytes+=file.size;
+   setStatus("fileStatus","Yükleniyor: "+file.name+" ("+(i+1)+"/"+chosen.length+")");
+   const path=currentUser.id+"/files/"+crypto.randomUUID()+"-"+safeName(file.name);
+   const up=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+   if(up.error)throw up.error;
+   const ins=await db.from("drive_files").insert({user_id:currentUser.id,object_path:path,original_name:file.name,mime_type:file.type||"application/octet-stream",size_bytes:file.size});
+   if(ins.error){await db.storage.from(BUCKET).remove([path]);throw ins.error;}
+  }
+  $("fileInput").value="";setStatus("fileStatus","Dosyalar yüklendi.","success");await loadAll();
+ }catch(e){setStatus("fileStatus","Yükleme tamamlanamadı: "+e.message,"error");}
+ finally{$("uploadBtn").disabled=false;}
+}
+async function downloadFile(row){
+ const {data,error}=await db.storage.from(BUCKET).download(row.object_path);
+ if(error){setStatus("fileStatus","İndirme başarısız: "+error.message,"error");return;}
+ const url=URL.createObjectURL(data),a=document.createElement("a");a.href=url;a.download=row.original_name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function moveToTrash(row){
+ const {error}=await db.from("drive_files").update({status:"trash",deleted_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",row.id).eq("user_id",currentUser.id);
+ if(error){setStatus("fileStatus","Taşınamadı: "+error.message,"error");return;}await loadAll();
+}
+async function restoreFile(row){
+ const {error}=await db.from("drive_files").update({status:"active",deleted_at:null,updated_at:new Date().toISOString()}).eq("id",row.id).eq("user_id",currentUser.id);
+ if(error){setStatus("fileStatus","Geri yüklenemedi: "+error.message,"error");return;}await loadAll();
+}
+async function deleteFile(row){
+ if(!confirm(row.original_name+" dosyası kalıcı olarak silinsin mi?"))return;
+ const {error}=await db.storage.from(BUCKET).remove([row.object_path]);
+ if(error){setStatus("fileStatus","Dosya silinemedi: "+error.message,"error");return;}
+ const del=await db.from("drive_files").delete().eq("id",row.id).eq("user_id",currentUser.id);
+ if(del.error){setStatus("fileStatus","Dosya nesnesi silindi ancak kayıt temizlenemedi: "+del.error.message,"error");return;}await loadAll();
+}
+async function createBackup(){
+ const active=files.filter(x=>x.status==="active");
+ const backupSize=active.reduce((sum,x)=>sum+Number(x.size_bytes||0),0);
+ if(usedBytes()+backupSize>currentQuota){setStatus("backupStatus","Bu yedek için mevcut kotan yeterli değil. Önce alan boşalt veya paketi yükselt.","error");return;}
+ $("backupBtn").disabled=true;setStatus("backupStatus","Dosya listesi hazırlanıyor...");
+ const backupId=crypto.randomUUID(),copied=[];
+ try{
+  for(let i=0;i<active.length;i++){
+   const row=active[i],dest=currentUser.id+"/backups/"+backupId+"/"+row.id+"-"+safeName(row.original_name);
+   setStatus("backupStatus","Yedekleniyor: "+row.original_name+" ("+(i+1)+"/"+active.length+")");
+   const cp=await db.storage.from(BUCKET).copy(row.object_path,dest);
+   if(cp.error)throw cp.error;
+   copied.push({original_name:row.original_name,mime_type:row.mime_type,size_bytes:Number(row.size_bytes),backup_path:dest});
+  }
+  const manifestPath=currentUser.id+"/backups/"+backupId+"/manifest.json";
+  const manifest=new Blob([JSON.stringify({version:1,created_at:new Date().toISOString(),files:copied},null,2)],{type:"application/json"});
+  const put=await db.storage.from(BUCKET).upload(manifestPath,manifest,{upsert:false,contentType:"application/json"});
+  if(put.error)throw put.error;
+  const total=active.reduce((s,x)=>s+Number(x.size_bytes||0),0);
+  const ins=await db.from("drive_backups").insert({user_id:currentUser.id,label:"Dosya yedeği · "+new Date().toLocaleDateString("tr-TR"),manifest_path:manifestPath,object_count:copied.length,total_bytes:total});
+  if(ins.error)throw ins.error;
+  setStatus("backupStatus","Yedek oluşturuldu. "+copied.length+" dosya kopyalandı.","success");await loadAll();
+ }catch(e){
+  if(copied.length)await db.storage.from(BUCKET).remove(copied.map(x=>x.backup_path));
+  setStatus("backupStatus","Yedek oluşturulamadı: "+e.message,"error");
+ }finally{$("backupBtn").disabled=false;}
+}
+async function restoreBackup(row){
+ if(!confirm("Bu yedekteki dosyalar Drive alanına yeni kopyalar olarak geri yüklensin mi?"))return;
+ setStatus("backupStatus","Yedek okunuyor...");
+ const {data:blob,error}=await db.storage.from(BUCKET).download(row.manifest_path);
+ if(error){setStatus("backupStatus","Yedek okunamadı: "+error.message,"error");return;}
+ try{
+  const manifest=JSON.parse(await blob.text()),restored=[];
+  const restoreSize=(manifest.files||[]).reduce((sum,item)=>sum+Number(item.size_bytes||0),0);
+  if(usedBytes()+restoreSize>currentQuota)throw new Error("Geri yükleme için mevcut kotan yeterli değil. Önce alan boşalt veya paketi yükselt.");
+  for(const item of (manifest.files||[])){
+   const path=currentUser.id+"/files/restore-"+crypto.randomUUID()+"-"+safeName(item.original_name);
+   const cp=await db.storage.from(BUCKET).copy(item.backup_path,path);if(cp.error)throw cp.error;
+   const ins=await db.from("drive_files").insert({user_id:currentUser.id,object_path:path,original_name:item.original_name,mime_type:item.mime_type||"application/octet-stream",size_bytes:Number(item.size_bytes||0)});
+   if(ins.error){await db.storage.from(BUCKET).remove([path]);throw ins.error;}restored.push(path);
+  }
+  setStatus("backupStatus",restored.length+" dosya geri yüklendi.","success");await loadAll();
+ }catch(e){setStatus("backupStatus","Geri yükleme başarısız: "+e.message,"error");}
+}
+async function deleteBackup(row){
+ if(!confirm("Bu yedek ve içindeki kopyalar kalıcı olarak silinsin mi?"))return;
+ const {data:blob,error}=await db.storage.from(BUCKET).download(row.manifest_path);
+ if(error){setStatus("backupStatus","Yedek okunamadı: "+error.message,"error");return;}
+ let paths=[row.manifest_path];try{const m=JSON.parse(await blob.text());paths=paths.concat((m.files||[]).map(x=>x.backup_path));}catch(e){}
+ const rm=await db.storage.from(BUCKET).remove(paths);if(rm.error){setStatus("backupStatus","Yedek silinemedi: "+rm.error.message,"error");return;}
+ const del=await db.from("drive_backups").delete().eq("id",row.id).eq("user_id",currentUser.id);
+ if(del.error){setStatus("backupStatus","Dosyalar silindi ancak kayıt temizlenemedi: "+del.error.message,"error");return;}await loadAll();
+}
+async function lookupDriveMember(){
+ const email=$("adminMemberEmail").value.trim().toLowerCase();
+ if(!email){setStatus("adminStatus","Üye e-posta adresini gir.","error");return;}
+ $("adminLookupBtn").disabled=true;setStatus("adminStatus","Üye aranıyor...");
+ try{
+  const {data,error}=await db.functions.invoke("teknomb-drive-admin",{body:{action:"lookup_member",email}});
+  if(error||!data?.found)throw new Error(data?.error||error?.message||"Üye bulunamadı.");
+  adminTargetUser=data.member;
+  $("adminMemberLabel").textContent="Bulunan üye: "+adminTargetUser.email;
+  $("adminMemberControls").hidden=false;
+  setStatus("adminStatus","Üye bulundu. Paket ve süre seçebilirsin.","success");
+ }catch(e){adminTargetUser=null;$("adminMemberControls").hidden=true;setStatus("adminStatus",e.message,"error");}
+ finally{$("adminLookupBtn").disabled=false;}
+}
+async function assignDrivePlan(){
+ if(!adminTargetUser)return;
+ $("adminAssignBtn").disabled=true;setStatus("adminStatus","Abonelik tanımlanıyor...");
+ try{
+  const {data,error}=await db.functions.invoke("teknomb-drive-admin",{body:{action:"assign",user_id:adminTargetUser.id,plan_code:$("adminPlanSelect").value,billing_period:$("adminBillingPeriod").value}});
+  if(error||!data?.success)throw new Error(data?.error||error?.message||"Paket tanımlanamadı.");
+  setStatus("adminStatus",data.plan.display_name+" paketi "+adminTargetUser.email+" hesabına tanımlandı. Bitiş: "+new Date(data.subscription.current_period_end).toLocaleDateString("tr-TR"),"success");
+  if(currentUser?.id===adminTargetUser.id)await loadAll();
+ }catch(e){setStatus("adminStatus",e.message,"error");}
+ finally{$("adminAssignBtn").disabled=false;}
+}
+async function cancelDrivePlan(){
+ if(!adminTargetUser)return;
+ if(!confirm(adminTargetUser.email+" hesabının ücretli paketi dönem sonunda iptal edilsin mi?"))return;
+ $("adminCancelBtn").disabled=true;setStatus("adminStatus","İptal isteği kaydediliyor...");
+ try{
+  const {data,error}=await db.functions.invoke("teknomb-drive-admin",{body:{action:"cancel_at_period_end",user_id:adminTargetUser.id}});
+  if(error||!data?.success)throw new Error(data?.error||error?.message||"İptal işlemi yapılamadı.");
+  setStatus("adminStatus","Paket dönem sonunda sona erecek: "+new Date(data.subscription.current_period_end).toLocaleDateString("tr-TR"),"success");
+  if(currentUser?.id===adminTargetUser.id)await loadAll();
+ }catch(e){setStatus("adminStatus",e.message,"error");}
+ finally{$("adminCancelBtn").disabled=false;}
+}
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error){$("authGate").hidden=false;return;}
+ currentUser=data.session?.user||null;
+ if(!currentUser){$("authGate").hidden=false;return;}
+ $("driveApp").hidden=false;$("logoutBtn").hidden=false;$("driveAdminPanel").hidden=currentUser.email?.toLowerCase()!=="teknombsoft@gmail.com";await loadAll();
+}
+$("uploadBtn").addEventListener("click",uploadFiles);
+$("refreshBtn").addEventListener("click",loadAll);
+$("backupBtn").addEventListener("click",createBackup);
+$("adminLookupBtn").addEventListener("click",lookupDriveMember);
+$("adminAssignBtn").addEventListener("click",assignDrivePlan);
+$("adminCancelBtn").addEventListener("click",cancelDrivePlan);
+$("searchInput").addEventListener("input",render);
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.href="/";});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){location.href="/";}else if(session?.user){currentUser=session.user;$("authGate").hidden=true;$("driveApp").hidden=false;$("logoutBtn").hidden=false;$("driveAdminPanel").hidden=currentUser.email?.toLowerCase()!=="teknombsoft@gmail.com";loadAll();}});
+init();
+</script>
+</body>
+</html>

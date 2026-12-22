@@ -471,6 +471,7 @@ body.member-session-active>header.site-header .header-clock-text{
 }
 
 </style>
+<link rel="stylesheet" href="/assets/home-refresh.css?v=1">
 </head>
 <body>
 
@@ -497,6 +498,7 @@ body.member-session-active>header.site-header .header-clock-text{
 <div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Hizmetler <span>⌄</span></button><div class="nav-dropdown"><a href="/yazilim.html">Yazılım ve Web Çözümleri</a><a href="/mobil-uygulamalar.html">Mobil Uygulamalar</a><a href="/yapay-zeka.html">Yapay Zekâ</a><a href="/dijital-merkez.html">Dijital Merkez</a></div></div>
 <a href="/site-kurucu.html" style="color:#82dcff;font-weight:700">Site Kurucu</a>
 <a href="/gelir-gider.html" style="color:#82dcff;font-weight:700">Gelir-Gider Takibi</a>
+<a href="/drive.html" style="color:#82dcff;font-weight:700">TeknoMB Drive</a>
 <div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Medya <span>⌄</span></button><div class="nav-dropdown"><a href="/gazete.html">MB Gazetesi</a><a href="/mb-radyo.html">MB Radyo <small>Yakında</small></a><a href="/mb-kanal.html">MB Kanal <small>Yakında</small></a></div></div>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium</a>
@@ -666,6 +668,7 @@ body.member-session-active>header.site-header .header-clock-text{
     <button type="button" class="member-nav-item active" onclick="memberNavigate('dashboard',this)">⌂ <span>Ana Sayfa</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('profile',this)">◉ <span>Profilim</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('solutions',this)">✧ <span>Çözümler</span></button>
+    <button type="button" class="member-nav-item" onclick="window.location.href='/drive.html'">☁ <span>TeknoMB Drive</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('ai',this)">✦ <span>Yapay Zekâ Asistanı</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('projects',this)">▣ <span>Projeler</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('premium',this)">◆ <span>Premium</span></button>
@@ -681,6 +684,7 @@ body.member-session-active>header.site-header .header-clock-text{
         <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
         <button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>AI ile sohbet et</small></button>
         <button type="button" onclick="goHome();openSectionModal('projeler')"><b>▣</b><strong>Dijital Merkez</strong><small>Resmî hizmetler ve MB medya</small></button>
+        <button type="button" onclick="window.location.href='/drive.html'"><b>☁</b><strong>TeknoMB Drive</strong><small>Dosyalarını sakla ve yedekle</small></button>
         <button type="button" onclick="memberNavigate('premium')"><b>◆</b><strong>Premium</strong><small>Premium üyelik bilgileri</small></button>
       </div>
     </div>
@@ -1236,6 +1240,11 @@ function initHomeClock(){
 }
 async function showMember(user,restoreSavedView=true){
   if(!user) return;
+  if(sessionStorage.getItem("teknomb_drive_redirect")==="1"){
+    sessionStorage.removeItem("teknomb_drive_redirect");
+    location.replace("/drive.html");
+    return;
+  }
   if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
   activeUser = true;
   syncHeaderMemberLink(user);
@@ -1338,6 +1347,10 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
+if(new URLSearchParams(location.search).get("drive")==="login"){
+  sessionStorage.setItem("teknomb_drive_redirect","1");
+  if(!activeUser) openMemberLogin();
+}
 initHomeClock();
 (async function checkSession(){
   const {data,error} = await db.auth.getSession();
