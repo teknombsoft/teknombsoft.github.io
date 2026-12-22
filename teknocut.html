@@ -169,7 +169,7 @@ async function exportVideo(){
    const start=Math.max(0,Number(c.start)||0),end=Math.min(c.duration,Number(c.end)||c.duration);
    const rotate=Number(settings.rotate),rotation=rotate===1?",transpose=1":rotate===3?",transpose=2":rotate===2?",hflip,vflip":"";
    const speed=Number(settings.speed)||1;
-   const vf="trim=start="+start+":end="+end+",setpts=(PTS-STARTPTS)/"+speed+",scale="+w+":"+h+":force_original_aspect_ratio=decrease,pad="+w+":"+h+":(ow-iw)/2:(oh-ih)/2:black,setsar=1"+rotation+",eq=brightness="+settings.brightness+":contrast="+settings.contrast+":saturation="+settings.saturation;
+   const vf="trim=start="+start+":end="+end+",setpts=(PTS-STARTPTS)/"+speed+",scale="+w+":"+h+":force_original_aspect_ratio=decrease,pad="+w+":"+h+":(ow-iw)/2:(oh-ih)/2:black,fps=30,setsar=1"+rotation+",format=yuv420p,eq=brightness="+settings.brightness+":contrast="+settings.contrast+":saturation="+settings.saturation;
    const label="[v"+i+"]";labels.push(label);args.push("-filter_complex", ""); // placeholder removed below
    args.pop();args.pop();
    if(i===0)window.__tcFilters=[];
