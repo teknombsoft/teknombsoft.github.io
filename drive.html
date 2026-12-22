@@ -37,6 +37,20 @@ footer{text-align:center;color:#829bb0;font-size:12px;padding:25px;border-top:1p
 <section class="panel" id="drivePackages"><div class="panel-head"><div><h2>TeknoMB Drive Resmî Depolama Paketleri</h2><p class="muted">İlk 5 GB ücretsiz. Daha fazla alana ihtiyaç duyduğunda sana uygun paketi seçebilirsin.</p></div></div>
 <div class="plans-grid" id="packageGrid"><div class="empty">Paketler yükleniyor...</div></div>
 <p class="muted">Paket fiyatları TeknoMB Soft'un resmî fiyat listesi olarak belirlenmiştir. Ücretli kota, abonelik ve ödeme altyapısı devreye alınana kadar hesaplara tanımlanmaz; mevcut ücretsiz kota 5 GB olarak devam eder. Fiyatlara ilişkin vergi ve faturalandırma bilgileri ödeme öncesinde ayrıca gösterilecektir.</p></section>
+<section class="panel" id="driveAdminPanel" hidden>
+ <div class="panel-head"><div><h2>Drive Abonelik Yönetimi</h2><p class="muted">Bu alan yalnızca ana yönetici hesabına açıktır. Üye e-postasıyla hesabı bulup paketi tanımlayabilirsin.</p></div></div>
+ <div class="upload-row"><input class="search" id="adminMemberEmail" type="email" placeholder="Üye e-posta adresi"><button class="primary" id="adminLookupBtn" type="button">Üyeyi Bul</button></div>
+ <div class="status" id="adminStatus" role="status" aria-live="polite"></div>
+ <div id="adminMemberControls" hidden>
+  <p class="muted" id="adminMemberLabel"></p>
+  <div class="upload-row">
+   <select class="search" id="adminPlanSelect" aria-label="Depolama paketi"><option value="drive_100gb">100 GB</option></select>
+   <select class="search" id="adminBillingPeriod" aria-label="Abonelik süresi"><option value="monthly">Aylık</option><option value="yearly">Yıllık</option></select>
+   <button class="primary" id="adminAssignBtn" type="button">Paketi Tanımla</button>
+   <button class="secondary" id="adminCancelBtn" type="button">Dönem Sonunda İptal</button>
+  </div>
+ </div>
+</section>
 <div class="stats"><div class="stat"><small>Aktif dosya</small><strong id="fileCount">0</strong></div><div class="stat"><small>Ücretsiz alan kullanımı</small><strong id="usedSpace">0 B / 5 GB</strong><div class="quota-track"><span id="quotaFill"></span></div><small class="quota-caption" id="quotaPercent">0% kullanıldı</small><small class="quota-caption" id="planSummary">Ücretsiz 5 GB paket</small></div><div class="stat"><small>Yedek sayısı</small><strong id="backupCount">0</strong></div></div>
 <section class="panel"><div class="panel-head"><div><h2>Dosyalarım</h2><p class="muted">Dosya yükle, indir veya çöp kutusuna taşı.</p></div><input class="search" id="searchInput" type="search" placeholder="Dosyalarda ara..." aria-label="Dosyalarda ara"></div>
 <div class="upload-row"><input class="file-input" id="fileInput" type="file" multiple><button class="primary" id="uploadBtn" type="button">Dosyaları Yükle</button><button class="secondary" id="refreshBtn" type="button">Yenile</button></div><div class="status" id="fileStatus" role="status" aria-live="polite"></div><div class="file-list" id="fileList"></div></section>
@@ -51,11 +65,14 @@ const SUPABASE_KEY="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const BUCKET="teknomb-drive";
 const FREE_QUOTA=5000000000;
-let currentQuota=FREE_QUOTA,currentPlanLabel="Ücretsiz 5 GB",currentUser=null,files=[],backups=[];
+let currentQuota=FREE_QUOTA,currentPlanLabel="Ücretsiz 5 GB",currentUser=null,files=[],backups=[],adminTargetUser=null,availablePlans=[];
 const $=id=>document.getElementById(id);
 function setStatus(id,text,type){const node=$(id);node.textContent=text;node.className="status"+(type?" "+type:"");}
 function bytes(n){if(!n)return "0 B";const units=["B","KB","MB","GB","TB"];let i=0,v=n;while(v>=1024&&i<units.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+units[i];}
 function renderPlans(plans){
+ availablePlans=plans||[];
+ const planSelect=$("adminPlanSelect");
+ if(planSelect){planSelect.replaceChildren();availablePlans.forEach(plan=>{const option=document.createElement("option");option.value=plan.plan_code;option.textContent=plan.display_name+" · "+Number(plan.monthly_price_try).toLocaleString("tr-TR",{minimumFractionDigits:2})+" TL/ay";planSelect.append(option);});}
  const host=$("packageGrid");host.replaceChildren();
  if(!plans||!plans.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Paket bilgileri şu anda alınamıyor.";host.append(empty);return;}
  plans.forEach(plan=>{
@@ -215,19 +232,59 @@ async function deleteBackup(row){
  const del=await db.from("drive_backups").delete().eq("id",row.id).eq("user_id",currentUser.id);
  if(del.error){setStatus("backupStatus","Dosyalar silindi ancak kayıt temizlenemedi: "+del.error.message,"error");return;}await loadAll();
 }
+async function lookupDriveMember(){
+ const email=$("adminMemberEmail").value.trim().toLowerCase();
+ if(!email){setStatus("adminStatus","Üye e-posta adresini gir.","error");return;}
+ $("adminLookupBtn").disabled=true;setStatus("adminStatus","Üye aranıyor...");
+ try{
+  const {data,error}=await db.functions.invoke("teknomb-drive-admin",{body:{action:"lookup_member",email}});
+  if(error||!data?.found)throw new Error(data?.error||error?.message||"Üye bulunamadı.");
+  adminTargetUser=data.member;
+  $("adminMemberLabel").textContent="Bulunan üye: "+adminTargetUser.email;
+  $("adminMemberControls").hidden=false;
+  setStatus("adminStatus","Üye bulundu. Paket ve süre seçebilirsin.","success");
+ }catch(e){adminTargetUser=null;$("adminMemberControls").hidden=true;setStatus("adminStatus",e.message,"error");}
+ finally{$("adminLookupBtn").disabled=false;}
+}
+async function assignDrivePlan(){
+ if(!adminTargetUser)return;
+ $("adminAssignBtn").disabled=true;setStatus("adminStatus","Abonelik tanımlanıyor...");
+ try{
+  const {data,error}=await db.functions.invoke("teknomb-drive-admin",{body:{action:"assign",user_id:adminTargetUser.id,plan_code:$("adminPlanSelect").value,billing_period:$("adminBillingPeriod").value}});
+  if(error||!data?.success)throw new Error(data?.error||error?.message||"Paket tanımlanamadı.");
+  setStatus("adminStatus",data.plan.display_name+" paketi "+adminTargetUser.email+" hesabına tanımlandı. Bitiş: "+new Date(data.subscription.current_period_end).toLocaleDateString("tr-TR"),"success");
+  if(currentUser?.id===adminTargetUser.id)await loadAll();
+ }catch(e){setStatus("adminStatus",e.message,"error");}
+ finally{$("adminAssignBtn").disabled=false;}
+}
+async function cancelDrivePlan(){
+ if(!adminTargetUser)return;
+ if(!confirm(adminTargetUser.email+" hesabının ücretli paketi dönem sonunda iptal edilsin mi?"))return;
+ $("adminCancelBtn").disabled=true;setStatus("adminStatus","İptal isteği kaydediliyor...");
+ try{
+  const {data,error}=await db.functions.invoke("teknomb-drive-admin",{body:{action:"cancel_at_period_end",user_id:adminTargetUser.id}});
+  if(error||!data?.success)throw new Error(data?.error||error?.message||"İptal işlemi yapılamadı.");
+  setStatus("adminStatus","Paket dönem sonunda sona erecek: "+new Date(data.subscription.current_period_end).toLocaleDateString("tr-TR"),"success");
+  if(currentUser?.id===adminTargetUser.id)await loadAll();
+ }catch(e){setStatus("adminStatus",e.message,"error");}
+ finally{$("adminCancelBtn").disabled=false;}
+}
 async function init(){
  const {data,error}=await db.auth.getSession();
  if(error){$("authGate").hidden=false;return;}
  currentUser=data.session?.user||null;
  if(!currentUser){$("authGate").hidden=false;return;}
- $("driveApp").hidden=false;$("logoutBtn").hidden=false;await loadAll();
+ $("driveApp").hidden=false;$("logoutBtn").hidden=false;$("driveAdminPanel").hidden=currentUser.email?.toLowerCase()!=="teknombsoft@gmail.com";await loadAll();
 }
 $("uploadBtn").addEventListener("click",uploadFiles);
 $("refreshBtn").addEventListener("click",loadAll);
 $("backupBtn").addEventListener("click",createBackup);
+$("adminLookupBtn").addEventListener("click",lookupDriveMember);
+$("adminAssignBtn").addEventListener("click",assignDrivePlan);
+$("adminCancelBtn").addEventListener("click",cancelDrivePlan);
 $("searchInput").addEventListener("input",render);
 $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.href="/";});
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){location.href="/";}else if(session?.user){currentUser=session.user;$("authGate").hidden=true;$("driveApp").hidden=false;$("logoutBtn").hidden=false;loadAll();}});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){location.href="/";}else if(session?.user){currentUser=session.user;$("authGate").hidden=true;$("driveApp").hidden=false;$("logoutBtn").hidden=false;$("driveAdminPanel").hidden=currentUser.email?.toLowerCase()!=="teknombsoft@gmail.com";loadAll();}});
 init();
 </script>
 </body>
