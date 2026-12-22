@@ -33,17 +33,11 @@ footer{text-align:center;color:#829bb0;font-size:12px;padding:25px;border-top:1p
 <div id="authGate" class="auth-gate" hidden><div class="brand-mark" style="margin:0 auto 16px">☁</div><h1>TeknoMB Drive</h1><p>Dosyalarına erişmek için TeknoMB Soft üyeliğinle giriş yapmalısın. Her üyenin dosyaları ayrı ve özel tutulur.</p><a class="primary" style="display:inline-block" href="/?drive=login">Üye Girişi Yap</a></div>
 <div id="driveApp" hidden>
 <div class="intro"><div><div class="eyebrow">KİŞİSEL BULUT ALANIN</div><h1>TeknoMB Drive</h1><p>Dosyalarını güvenli özel alanında sakla, istediğinde indir ve dosyalarının yedek kopyalarını oluştur.</p></div></div>
-<div class="notice"><strong>Ücretsiz depolama:</strong> Her üyeye toplam <strong>5 GB</strong> alan sunulur. Dosyaların ve oluşturduğun yedek kopyaların tamamı bu kotadan düşer. Dosya başına yükleme sınırı 25 MB'tır. TeknoMB Soft hesap/veritabanı yedeklemesi bu dosya alanından ayrı geliştirilecektir.</div>
+<div class="notice"><strong>Depolama kotası:</strong> Her üyeye <strong>5 GB ücretsiz</strong> alan sunulur. Aktif ücretli abonelikte satın alınan kota otomatik uygulanır; süre bittiğinde kota 5 GB'a döner. Dosyaların ve yedek kopyaların tamamı kotaya dahildir. Dosya başına yükleme sınırı 25 MB'tır.</div>
 <section class="panel" id="drivePackages"><div class="panel-head"><div><h2>TeknoMB Drive Resmî Depolama Paketleri</h2><p class="muted">İlk 5 GB ücretsiz. Daha fazla alana ihtiyaç duyduğunda sana uygun paketi seçebilirsin.</p></div></div>
-<div class="plans-grid">
-<div class="plan-card"><h3>50 GB</h3><div class="plan-price">49,90 TL <small>/ ay</small></div><span class="annual">499 TL / yıl</span><p>Başlangıç paketi</p><span class="plan-state">Satışa hazırlık aşamasında</span></div>
-<div class="plan-card featured"><h3>100 GB</h3><div class="plan-price">69,90 TL <small>/ ay</small></div><span class="annual">699 TL / yıl</span><p>Günlük kullanım için dengeli alan</p><span class="plan-state">Önerilen paket</span></div>
-<div class="plan-card"><h3>250 GB</h3><div class="plan-price">119,90 TL <small>/ ay</small></div><span class="annual">1.199 TL / yıl</span><p>Geniş dosya arşivleri</p><span class="plan-state">Satışa hazırlık aşamasında</span></div>
-<div class="plan-card"><h3>500 GB</h3><div class="plan-price">199,90 TL <small>/ ay</small></div><span class="annual">1.999 TL / yıl</span><p>Yoğun depolama ve yedekleme</p><span class="plan-state">Satışa hazırlık aşamasında</span></div>
-<div class="plan-card"><h3>1 TB</h3><div class="plan-price">299,90 TL <small>/ ay</small></div><span class="annual">2.999 TL / yıl</span><p>Büyük arşivler ve kapsamlı yedekler</p><span class="plan-state">Satışa hazırlık aşamasında</span></div>
-</div>
+<div class="plans-grid" id="packageGrid"><div class="empty">Paketler yükleniyor...</div></div>
 <p class="muted">Paket fiyatları TeknoMB Soft'un resmî fiyat listesi olarak belirlenmiştir. Ücretli kota, abonelik ve ödeme altyapısı devreye alınana kadar hesaplara tanımlanmaz; mevcut ücretsiz kota 5 GB olarak devam eder. Fiyatlara ilişkin vergi ve faturalandırma bilgileri ödeme öncesinde ayrıca gösterilecektir.</p></section>
-<div class="stats"><div class="stat"><small>Aktif dosya</small><strong id="fileCount">0</strong></div><div class="stat"><small>Ücretsiz alan kullanımı</small><strong id="usedSpace">0 B / 5 GB</strong><div class="quota-track"><span id="quotaFill"></span></div><small class="quota-caption" id="quotaPercent">0% kullanıldı</small></div><div class="stat"><small>Yedek sayısı</small><strong id="backupCount">0</strong></div></div>
+<div class="stats"><div class="stat"><small>Aktif dosya</small><strong id="fileCount">0</strong></div><div class="stat"><small>Ücretsiz alan kullanımı</small><strong id="usedSpace">0 B / 5 GB</strong><div class="quota-track"><span id="quotaFill"></span></div><small class="quota-caption" id="quotaPercent">0% kullanıldı</small><small class="quota-caption" id="planSummary">Ücretsiz 5 GB paket</small></div><div class="stat"><small>Yedek sayısı</small><strong id="backupCount">0</strong></div></div>
 <section class="panel"><div class="panel-head"><div><h2>Dosyalarım</h2><p class="muted">Dosya yükle, indir veya çöp kutusuna taşı.</p></div><input class="search" id="searchInput" type="search" placeholder="Dosyalarda ara..." aria-label="Dosyalarda ara"></div>
 <div class="upload-row"><input class="file-input" id="fileInput" type="file" multiple><button class="primary" id="uploadBtn" type="button">Dosyaları Yükle</button><button class="secondary" id="refreshBtn" type="button">Yenile</button></div><div class="status" id="fileStatus" role="status" aria-live="polite"></div><div class="file-list" id="fileList"></div></section>
 <section class="panel"><div class="panel-head"><div><h2>Dosya Yedekleri</h2><p class="muted">Aktif dosyalarının ayrı kopyalarını oluşturur. Bu işlem otomatik değildir.</p></div><button class="primary" id="backupBtn" type="button">Şimdi Yedek Oluştur</button></div><div class="status" id="backupStatus" role="status" aria-live="polite"></div><div class="file-list" id="backupList"></div></section>
@@ -57,10 +51,23 @@ const SUPABASE_KEY="sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const BUCKET="teknomb-drive";
 const FREE_QUOTA=5000000000;
-let currentUser=null,files=[],backups=[];
+let currentQuota=FREE_QUOTA,currentPlanLabel="Ücretsiz 5 GB",currentUser=null,files=[],backups=[];
 const $=id=>document.getElementById(id);
 function setStatus(id,text,type){const node=$(id);node.textContent=text;node.className="status"+(type?" "+type:"");}
-function bytes(n){if(!n)return "0 B";const units=["B","KB","MB","GB"];let i=0,v=n;while(v>=1024&&i<units.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+units[i];}
+function bytes(n){if(!n)return "0 B";const units=["B","KB","MB","GB","TB"];let i=0,v=n;while(v>=1024&&i<units.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+units[i];}
+function renderPlans(plans){
+ const host=$("packageGrid");host.replaceChildren();
+ if(!plans||!plans.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Paket bilgileri şu anda alınamıyor.";host.append(empty);return;}
+ plans.forEach(plan=>{
+  const card=document.createElement("div");card.className="plan-card"+(plan.plan_code==="drive_100gb"?" featured":"");
+  const title=document.createElement("h3");title.textContent=plan.display_name;
+  const monthly=document.createElement("div");monthly.className="plan-price";monthly.textContent=Number(plan.monthly_price_try).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL / ay";
+  const yearly=document.createElement("span");yearly.className="annual";yearly.textContent=Number(plan.yearly_price_try).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL / yıl";
+  const desc=document.createElement("p");desc.textContent=plan.plan_code==="drive_100gb"?"Günlük kullanım için dengeli alan":plan.plan_code==="drive_50gb"?"Başlangıç paketi":plan.plan_code==="drive_250gb"?"Geniş dosya arşivleri":plan.plan_code==="drive_500gb"?"Yoğun depolama ve yedekleme":"Büyük arşivler ve kapsamlı yedekler";
+  const state=document.createElement("span");state.className="plan-state";state.textContent="Satın alma altyapısı hazırlanıyor";
+  card.append(title,monthly,yearly,desc,state);host.append(card);
+ });
+}
 function safeName(name){return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/-+/g,"-").slice(0,120)||"dosya";}
 function dateText(value){return new Intl.DateTimeFormat("tr-TR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value));}
 function makeButton(label,action,kind){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=kind||"secondary";b.addEventListener("click",action);return b;}
@@ -84,10 +91,11 @@ function usedBytes(){return files.reduce((sum,x)=>sum+Number(x.size_bytes||0),0)
 function render(){
  const active=files.filter(x=>x.status==="active"),trash=files.filter(x=>x.status==="trash");
  $("fileCount").textContent=String(active.length);
- const used=usedBytes(),percent=Math.min(100,used/FREE_QUOTA*100);
- $("usedSpace").textContent=bytes(used)+" / 5 GB";
+ const used=usedBytes(),percent=Math.min(100,used/currentQuota*100);
+ $("usedSpace").textContent=bytes(used)+" / "+bytes(currentQuota);
  $("quotaFill").style.width=percent.toFixed(1)+"%";
- $("quotaPercent").textContent=percent.toFixed(1)+"% kullanıldı · "+bytes(Math.max(0,FREE_QUOTA-used))+" boş alan";
+ $("quotaPercent").textContent=percent.toFixed(1)+"% kullanıldı · "+bytes(Math.max(0,currentQuota-used))+" boş alan";
+ $("planSummary").textContent=currentPlanLabel;
  $("backupCount").textContent=String(backups.length);
  const q=$("searchInput").value.trim().toLocaleLowerCase("tr-TR");
  renderRows("fileList",active.filter(x=>x.original_name.toLocaleLowerCase("tr-TR").includes(q)),"active");
@@ -96,12 +104,22 @@ function render(){
 async function loadAll(){
  if(!currentUser)return;
  setStatus("fileStatus","Dosyaların yükleniyor...");
- const [f,b]=await Promise.all([
+ const [f,b,s,p]=await Promise.all([
   db.from("drive_files").select("id,user_id,object_path,original_name,mime_type,size_bytes,status,created_at,deleted_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("drive_backups").select("id,user_id,label,manifest_path,object_count,total_bytes,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false})
+  db.from("drive_backups").select("id,user_id,label,manifest_path,object_count,total_bytes,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+  db.from("drive_subscriptions").select("plan_code,status,billing_period,current_period_end,cancel_at_period_end").eq("user_id",currentUser.id).eq("status","active").order("created_at",{ascending:false}).limit(1),
+  db.from("drive_plan_catalog").select("plan_code,display_name,quota_bytes,monthly_price_try,yearly_price_try,sort_order").eq("is_available",true).order("sort_order")
  ]);
  if(f.error||b.error){setStatus("fileStatus","Veriler alınamadı: "+(f.error||b.error).message,"error");return;}
- files=f.data||[];backups=b.data||[];render();setStatus("fileStatus","Dosyaların güncel.","success");
+ files=f.data||[];backups=b.data||[];
+ const catalog=p.data||[];renderPlans(catalog);
+ const sub=(s.data||[])[0],validSub=sub&&new Date(sub.current_period_end).getTime()>Date.now();
+ const selectedPlan=validSub?catalog.find(x=>x.plan_code===sub.plan_code):null;
+ currentQuota=selectedPlan?Number(selectedPlan.quota_bytes):FREE_QUOTA;
+ currentPlanLabel=selectedPlan?selectedPlan.display_name+" paketi · "+(sub.billing_period==="yearly"?"Yıllık":"Aylık")+" abonelik":"Ücretsiz 5 GB paket";
+ if(selectedPlan&&sub.cancel_at_period_end)currentPlanLabel+=" · "+new Date(sub.current_period_end).toLocaleDateString("tr-TR")+" tarihinde sona erecek";
+ if(validSub&&!selectedPlan){currentQuota=FREE_QUOTA;currentPlanLabel="Ücretsiz 5 GB · paket kaydı kontrol edilmeli";}
+ render();setStatus("fileStatus","Dosyaların güncel.","success");
 }
 async function uploadFiles(){
  const chosen=Array.from($("fileInput").files||[]);if(!chosen.length){setStatus("fileStatus","Önce yüklenecek dosyaları seç.","error");return;}
@@ -110,7 +128,7 @@ async function uploadFiles(){
   let pendingBytes=0;
   for(let i=0;i<chosen.length;i++){
    const file=chosen[i];if(file.size>25*1024*1024)throw new Error(file.name+" dosyası 25 MB sınırını aşıyor.");
-   if(usedBytes()+pendingBytes+file.size>FREE_QUOTA)throw new Error("5 GB ücretsiz depolama kotan dolacak. Önce alan boşalt.");
+   if(usedBytes()+pendingBytes+file.size>currentQuota)throw new Error("Depolama kotan dolacak. Önce alan boşalt veya daha yüksek paket edin.");
    pendingBytes+=file.size;
    setStatus("fileStatus","Yükleniyor: "+file.name+" ("+(i+1)+"/"+chosen.length+")");
    const path=currentUser.id+"/files/"+crypto.randomUUID()+"-"+safeName(file.name);
@@ -146,7 +164,7 @@ async function deleteFile(row){
 async function createBackup(){
  const active=files.filter(x=>x.status==="active");
  const backupSize=active.reduce((sum,x)=>sum+Number(x.size_bytes||0),0);
- if(usedBytes()+backupSize>FREE_QUOTA){setStatus("backupStatus","Bu yedek için 5 GB ücretsiz alanın yeterli değil. Önce alan boşalt.","error");return;}
+ if(usedBytes()+backupSize>currentQuota){setStatus("backupStatus","Bu yedek için mevcut kotan yeterli değil. Önce alan boşalt veya paketi yükselt.","error");return;}
  $("backupBtn").disabled=true;setStatus("backupStatus","Dosya listesi hazırlanıyor...");
  const backupId=crypto.randomUUID(),copied=[];
  try{
@@ -178,7 +196,7 @@ async function restoreBackup(row){
  try{
   const manifest=JSON.parse(await blob.text()),restored=[];
   const restoreSize=(manifest.files||[]).reduce((sum,item)=>sum+Number(item.size_bytes||0),0);
-  if(usedBytes()+restoreSize>FREE_QUOTA)throw new Error("Geri yükleme için 5 GB ücretsiz alanın yeterli değil. Önce alan boşalt.");
+  if(usedBytes()+restoreSize>currentQuota)throw new Error("Geri yükleme için mevcut kotan yeterli değil. Önce alan boşalt veya paketi yükselt.");
   for(const item of (manifest.files||[])){
    const path=currentUser.id+"/files/restore-"+crypto.randomUUID()+"-"+safeName(item.original_name);
    const cp=await db.storage.from(BUCKET).copy(item.backup_path,path);if(cp.error)throw cp.error;
