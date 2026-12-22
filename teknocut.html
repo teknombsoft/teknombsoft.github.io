@@ -136,7 +136,7 @@ function saveProject(){
 }
 $("saveProject").addEventListener("click",saveProject);
 $("loadProject").addEventListener("click",()=>$("projectFile").click());
-$("projectFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.version!==1)throw new Error("Bu proje sürümü desteklenmiyor.");settings=Object.assign(settings,p.settings||{});["speed","brightness","contrast","saturation","rotate","overlayText","textPosition","audioVolume","aspect","quality"].forEach(k=>{if($(k))$(k).value=settings[k];});status("Proje ayarları yüklendi. Medya dosyalarını yeniden eklemen gerekiyor.","success");}catch(err){status(err.message,"error");}e.target.value="";});
+$("projectFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.version!==1)throw new Error("Bu proje sürümü desteklenmiyor.");Object.assign(settings,p.settings||{});["speed","brightness","contrast","saturation","rotate","overlayText","textPosition","audioVolume","aspect","quality"].forEach(k=>{if($(k))$(k).value=settings[k];});status("Proje ayarları yüklendi. Medya dosyalarını yeniden eklemen gerekiyor.","success");}catch(err){status(err.message,"error");}e.target.value="";});
 async function ensureEngine(){
  if(ffmpeg)return ffmpeg;
  if(!window.FFmpeg?.createFFmpeg)throw new Error("Video motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
@@ -183,7 +183,7 @@ async function exportVideo(){
    filter+=";[base]["+nextInput+":v]overlay=0:0:format=auto[vout]";videoLabel="[vout]";nextInput++;
   }
   if(audio){
-   engine.FS("writeFile","teknocut_audio",await fetchFile(audio));args.push("-i","teknocut_audio");
+   engine.FS("writeFile","teknocut_audio",await fetchFile(audio));args.push("-stream_loop","-1","-i","teknocut_audio");
    filter+=";["+nextInput+":a]volume="+settings.audioVolume+"[aout]";
   }
   args.unshift("-filter_complex",filter);
