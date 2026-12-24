@@ -512,6 +512,7 @@ body.member-session-active>header.site-header .header-clock-text{
 <a href="/site-kurucu.html" style="color:#82dcff;font-weight:700">Site Kurucu</a>
 <a href="/gelir-gider.html" style="color:#82dcff;font-weight:700">Gelir-Gider Takibi</a>
 <a href="/drive.html" style="color:#82dcff;font-weight:700">TeknoMB Drive</a>
+<a href="/teknocut.html" style="color:#82dcff;font-weight:700">TeknoCut</a>
 <div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Medya <span>⌄</span></button><div class="nav-dropdown"><a href="/gazete.html">MB Gazetesi</a><a href="/mb-radyo.html">MB Radyo <small>Yakında</small></a><a href="/mb-kanal.html">MB Kanal <small>Yakında</small></a></div></div>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
 <a href="#premium" onclick="openSectionModal('premium',event)">Premium</a>
@@ -682,6 +683,7 @@ body.member-session-active>header.site-header .header-clock-text{
     <button type="button" class="member-nav-item" onclick="memberNavigate('profile',this)">◉ <span>Profilim</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('solutions',this)">✧ <span>Çözümler</span></button>
     <button type="button" class="member-nav-item" onclick="window.location.href='/drive.html'">☁ <span>TeknoMB Drive</span></button>
+    <button type="button" class="member-nav-item" onclick="window.location.href='/teknocut.html'">✂ <span>TeknoCut</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('ai',this)">✦ <span>Yapay Zekâ Asistanı</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('projects',this)">▣ <span>Projeler</span></button>
     <button type="button" class="member-nav-item" onclick="memberNavigate('premium',this)">◆ <span>Premium</span></button>
@@ -698,6 +700,7 @@ body.member-session-active>header.site-header .header-clock-text{
         <button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>AI ile sohbet et</small></button>
         <button type="button" onclick="goHome();openSectionModal('projeler')"><b>▣</b><strong>Dijital Merkez</strong><small>Resmî hizmetler ve MB medya</small></button>
         <button type="button" onclick="window.location.href='/drive.html'"><b>☁</b><strong>TeknoMB Drive</strong><small>Dosyalarını sakla ve yedekle</small></button>
+        <button type="button" onclick="window.location.href='/teknocut.html'"><b>✂</b><strong>TeknoCut</strong><small>Ücretsiz video düzenleme stüdyosu</small></button>
         <button type="button" onclick="memberNavigate('premium')"><b>◆</b><strong>Premium</strong><small>Premium üyelik bilgileri</small></button>
       </div>
     </div>
@@ -1253,6 +1256,11 @@ function initHomeClock(){
 }
 async function showMember(user,restoreSavedView=true){
   if(!user) return;
+  if(sessionStorage.getItem("teknomb_teknocut_redirect")==="1"){
+    sessionStorage.removeItem("teknomb_teknocut_redirect");
+    location.replace("/teknocut.html");
+    return;
+  }
   if(sessionStorage.getItem("teknomb_drive_redirect")==="1"){
     sessionStorage.removeItem("teknomb_drive_redirect");
     location.replace("/drive.html");
@@ -1360,6 +1368,10 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
+if(new URLSearchParams(location.search).get("teknocut")==="login"){
+  sessionStorage.setItem("teknomb_teknocut_redirect","1");
+  if(!activeUser) openMemberLogin();
+}
 if(new URLSearchParams(location.search).get("drive")==="login"){
   sessionStorage.setItem("teknomb_drive_redirect","1");
   if(!activeUser) openMemberLogin();
