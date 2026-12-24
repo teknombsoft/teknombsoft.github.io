@@ -161,7 +161,7 @@ async function exportVideo(){
  if(!clips.length){status("Önce en az bir video ekle.","error");return;}
  const btn=$("exportBtn");btn.disabled=true;$("progressFill").style.width="0%";
  try{
-  const engine=await ensureEngine(),{fetchFile}=FFmpeg;
+  if(clips.some(c=>!Number.isFinite(c.duration)||c.duration<=0))throw new Error("Videoların süre bilgisi henüz yüklenmedi. Birkaç saniye bekleyip tekrar dene.");\n  const engine=await ensureEngine(),{fetchFile}=FFmpeg;
   const w=settings.quality==="best"?(settings.aspect==="portrait"?1080:settings.aspect==="square"?1080:1920):(settings.aspect==="portrait"?720:settings.aspect==="square"?720:1280);
   const h=settings.quality==="best"?(settings.aspect==="portrait"?1920:settings.aspect==="square"?1080:1080):(settings.aspect==="portrait"?1280:settings.aspect==="square"?720:720);
   const args=["-y"],labels=[],filters=[];
@@ -170,7 +170,7 @@ async function exportVideo(){
    const start=Math.max(0,Number(c.start)||0),end=Math.min(c.duration,Number(c.end)||c.duration);
    const rotate=Number(settings.rotate),rotation=rotate===1?",transpose=1":rotate===3?",transpose=2":rotate===2?",hflip,vflip":"";
    const speed=Number(settings.speed)||1;
-   const vf="trim=start="+start+":end="+end+",setpts=(PTS-STARTPTS)/"+speed+",scale="+w+":"+h+":force_original_aspect_ratio=decrease,pad="+w+":"+h+":(ow-iw)/2:(oh-ih)/2:black,fps=30,setsar=1"+rotation+",format=yuv420p,eq=brightness="+settings.brightness+":contrast="+settings.contrast+":saturation="+settings.saturation;
+   if(!Number.isFinite(c.duration)||c.duration<=0||end<=start)throw new Error("Klip bilgileri henüz yüklenmedi veya kesim aralığı geçersiz: "+c.file.name);\n   const vf="trim=start="+start+":end="+end+",setpts=(PTS-STARTPTS)/"+speed+rotation+",scale="+w+":"+h+":force_original_aspect_ratio=decrease,pad="+w+":"+h+":(ow-iw)/2:(oh-ih)/2:black,fps=30,setsar=1,format=yuv420p,eq=brightness="+settings.brightness+":contrast="+settings.contrast+":saturation="+settings.saturation;
    const label="[v"+i+"]";labels.push(label);
    filters.push("["+i+":v]"+vf+label);
   }
