@@ -138,12 +138,13 @@ $("saveProject").addEventListener("click",saveProject);
 $("loadProject").addEventListener("click",()=>$("projectFile").click());
 $("projectFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.version!==1)throw new Error("Bu proje sürümü desteklenmiyor.");Object.assign(settings,p.settings||{});["speed","brightness","contrast","saturation","rotate","overlayText","textPosition","audioVolume","aspect","quality"].forEach(k=>{if($(k))$(k).value=settings[k];});status("Proje ayarları yüklendi. Medya dosyalarını yeniden eklemen gerekiyor.","success");}catch(err){status(err.message,"error");}e.target.value="";});
 async function ensureEngine(){
- if(ffmpeg)return ffmpeg;
+ if(ffmpeg&&ffmpeg.isLoaded())return ffmpeg;
  if(!window.FFmpeg?.createFFmpeg)throw new Error("Video motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
  status("Video düzenleme motoru indiriliyor (ilk kullanımda biraz sürebilir)...");
- ffmpeg=FFmpeg.createFFmpeg({log:false,corePath:"https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"});
- ffmpeg.setProgress(({ratio})=>{$("progressFill").style.width=Math.max(0,Math.min(100,ratio*100))+"%";});
- await ffmpeg.load();return ffmpeg;
+ const engine=FFmpeg.createFFmpeg({log:false,corePath:"https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"});
+ engine.setProgress(({ratio})=>{$("progressFill").style.width=Math.max(0,Math.min(100,ratio*100))+"%";});
+ try{await engine.load();ffmpeg=engine;return ffmpeg;}
+ catch(error){try{engine.exit();}catch(_){}ffmpeg=null;throw error;}
 }
 function safeFile(name,index){return "clip_"+index+"_"+name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-50);}
 function makeTextPng(text,w,h,position){
@@ -163,19 +164,17 @@ async function exportVideo(){
   const engine=await ensureEngine(),{fetchFile}=FFmpeg;
   const w=settings.quality==="best"?(settings.aspect==="portrait"?1080:settings.aspect==="square"?1080:1920):(settings.aspect==="portrait"?720:settings.aspect==="square"?720:1280);
   const h=settings.quality==="best"?(settings.aspect==="portrait"?1920:settings.aspect==="square"?1080:1080):(settings.aspect==="portrait"?1280:settings.aspect==="square"?720:720);
-  const args=[],labels=[];
+  const args=["-y"],labels=[],filters=[];
   for(let i=0;i<clips.length;i++){
    const c=clips[i],input=safeFile(c.file.name,i);engine.FS("writeFile",input,await fetchFile(c.file));args.push("-i",input);
    const start=Math.max(0,Number(c.start)||0),end=Math.min(c.duration,Number(c.end)||c.duration);
    const rotate=Number(settings.rotate),rotation=rotate===1?",transpose=1":rotate===3?",transpose=2":rotate===2?",hflip,vflip":"";
    const speed=Number(settings.speed)||1;
    const vf="trim=start="+start+":end="+end+",setpts=(PTS-STARTPTS)/"+speed+",scale="+w+":"+h+":force_original_aspect_ratio=decrease,pad="+w+":"+h+":(ow-iw)/2:(oh-ih)/2:black,fps=30,setsar=1"+rotation+",format=yuv420p,eq=brightness="+settings.brightness+":contrast="+settings.contrast+":saturation="+settings.saturation;
-   const label="[v"+i+"]";labels.push(label);args.push("-filter_complex", ""); // placeholder removed below
-   args.pop();args.pop();
-   if(i===0)window.__tcFilters=[];
-   window.__tcFilters.push("["+i+":v]"+vf+label);
+   const label="[v"+i+"]";labels.push(label);
+   filters.push("["+i+":v]"+vf+label);
   }
-  let filter=window.__tcFilters.join(";")+";"+labels.join("")+"concat=n="+clips.length+":v=1:a=0[base]";
+  let filter=filters.join(";")+";"+labels.join("")+"concat=n="+clips.length+":v=1:a=0[base]";
   let videoLabel="[base]",nextInput=clips.length;
   if(settings.overlayText.trim()){
    const png=await makeTextPng(settings.overlayText,w,h,settings.textPosition);if(!png)throw new Error("Yazı katmanı hazırlanamadı.");
