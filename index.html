@@ -497,6 +497,41 @@ body.member-session-active>header.site-header .header-clock-text{
 body.member-session-active #accountHubShortcuts,body.member-session-active #accountHubPremium{display:none!important}
 @media(max-width:680px){.account-hub-shortcuts{grid-template-columns:1fr;gap:9px}.account-hub-tile{min-height:0;padding:14px;display:grid;grid-template-columns:34px 1fr;column-gap:11px}.account-hub-tile>span{grid-row:span 2}.account-hub-tile small{grid-column:2}.account-hub-premium{align-items:stretch;flex-direction:column;padding:17px}.account-hub-back{width:100%}}
 
+/* Tek açılır menü: bağlantılar tek listede, ana sayfaya dönüş logo üzerinden. */
+.site-header{position:relative!important}
+.site-header .mobile-nav-toggle{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+ border:1px solid #3d789d;border-radius:11px;padding:11px 16px;
+ background:linear-gradient(135deg,#123c5c,#0d2942);color:#eaf8ff;
+ font-weight:700;cursor:pointer;box-shadow:0 8px 22px #0003;
+}
+.site-header #corporateNav{
+ display:none!important;position:absolute!important;top:calc(100% + 10px)!important;
+ right:clamp(12px,4vw,58px)!important;left:auto!important;z-index:1600!important;
+ width:min(340px,calc(100vw - 24px))!important;max-height:min(72vh,620px)!important;
+ overflow:auto!important;padding:10px!important;margin:0!important;
+ border:1px solid #356482!important;border-radius:16px!important;
+ background:rgba(7,23,40,.98)!important;box-shadow:0 22px 55px #000b!important;
+ backdrop-filter:blur(18px)!important;flex-direction:column!important;
+ align-items:stretch!important;gap:3px!important;
+}
+.site-header #corporateNav.is-open{display:flex!important}
+.site-header #corporateNav>a{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;padding:12px 13px!important;margin:0!important;
+ border:1px solid transparent!important;border-radius:9px!important;
+ color:#e2f2ff!important;font-size:13px!important;font-weight:500!important;
+ white-space:normal!important;background:transparent!important;
+}
+.site-header #corporateNav>a:hover{background:#143a57!important;border-color:#2c6689!important;color:#8cddff!important}
+.site-header #corporateNav>a.nav-button{margin-top:5px!important;background:linear-gradient(100deg,#138cc9,#37bff3)!important;color:#fff!important;font-weight:700!important}
+.site-header #corporateNav .header-member-actions{padding:8px 5px}
+@media(max-width:760px){
+ body>header.site-header{display:flex!important;flex-wrap:wrap!important}
+ .site-header .mobile-nav-toggle{margin-left:auto}
+ .site-header #corporateNav{right:0!important;left:0!important;top:calc(100% + 7px)!important;width:100%!important}
+ .site-header .header-clock{margin-left:auto}
+}
 </style>
 <link rel="stylesheet" href="/assets/home-refresh.css?v=1">
 </head>
@@ -518,19 +553,25 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 </svg>
 <div class="header-clock-text"><strong id="headerClockDigital">00:00:00</strong><small id="headerClockDate">Tarih yükleniyor...</small><span><i></i> Canlı saat</span></div>
 </div>
-<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="corporateNav" onclick="toggleCorporateNav(this)"><span aria-hidden="true">☰</span> Menü</button>
-<nav id="corporateNav" aria-label="Ana menü">
-<a class="home-tab" href="#anasayfa" onclick="goHome(event)">Ana Sayfa</a>
-<div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Kurumsal <span>⌄</span></button><div class="nav-dropdown"><a href="/hakkimizda.html">Hakkımızda</a><a href="/gizlilik.html">Gizlilik Politikası</a><a href="/kullanim-kosullari.html">Kullanım Koşulları</a><a href="/calisma-surecimiz.html">Çalışma Sürecimiz</a></div></div>
-<div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Hizmetler <span>⌄</span></button><div class="nav-dropdown"><a href="/yazilim.html">Yazılım ve Web Çözümleri</a><a href="/mobil-uygulamalar.html">Mobil Uygulamalar</a><a href="/yapay-zeka.html">Yapay Zekâ</a><a href="/dijital-merkez.html">Dijital Merkez</a></div></div>
-<a href="/site-kurucu.html" style="color:#82dcff;font-weight:700">Site Kurucu</a>
-<a href="/gelir-gider.html" style="color:#82dcff;font-weight:700">Gelir-Gider Takibi</a>
-<a href="/drive.html" style="color:#82dcff;font-weight:700">TeknoMB Drive</a>
-<div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Medya <span>⌄</span></button><div class="nav-dropdown"><a href="/gazete.html">MB Gazetesi</a><a href="/mb-radyo.html">MB Radyo <small>Yakında</small></a><a href="/mb-kanal.html">MB Kanal <small>Yakında</small></a></div></div>
+<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="corporateNav" onclick="toggleCorporateNav(this)"><span aria-hidden="true">☰</span> Menü <span aria-hidden="true">⌄</span></button>
+<nav id="corporateNav" aria-label="Site bağlantıları">
+<a href="/hakkimizda.html">Hakkımızda</a>
+<a href="/yazilim.html">Yazılım ve Web Çözümleri</a>
+<a href="/mobil-uygulamalar.html">Mobil Uygulamalar</a>
+<a href="/yapay-zeka.html">Yapay Zekâ</a>
+<a href="/dijital-merkez.html">Dijital Merkez</a>
+<a href="/site-kurucu.html">Site Kurucu</a>
+<a href="/gelir-gider.html">Gelir-Gider Takibi</a>
+<a href="/drive.html">TeknoMB Drive</a>
+<a href="/gazete.html">MB Gazetesi</a>
+<a href="/mb-radyo.html">MB Radyo <small>Yakında</small></a>
+<a href="/mb-kanal.html">MB Kanal <small>Yakında</small></a>
+<a href="/gizlilik.html">Gizlilik Politikası</a>
+<a href="/kullanim-kosullari.html">Kullanım Koşulları</a>
+<a href="/calisma-surecimiz.html">Çalışma Sürecimiz</a>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
 <a class="nav-button account-hub-nav" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Hesap Merkezi</a>
 <div class="header-member-actions" id="headerMemberActions" hidden>
-  <button type="button" class="header-home-button" onclick="goHome()">Site Ana Sayfası</button>
   <div class="member-profile-menu" id="memberProfileMenu">
         <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
           <img id="memberAvatarImage" alt="" hidden>
