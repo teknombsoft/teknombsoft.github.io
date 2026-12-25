@@ -12,7 +12,8 @@ body:has(.hero){
     radial-gradient(ellipse at 50% 0%,rgba(24,91,139,.28),transparent 42%),
     linear-gradient(180deg,#07162b 0%,#091a31 48%,#071426 100%);
 }
-body:has(.hero) main{overflow:hidden}
+/* Açılan sabit içerik pencerelerinin ana kapsayıcı tarafından kırpılmasını önle. */
+body:has(.hero) main{overflow:visible}
 body:has(.hero) .hero{
   position:relative;
   isolation:isolate;
