@@ -56,6 +56,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>TeknoMB Soft | Yazılım, Yapay Zekâ ve Mobil Uygulamalar</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Ana CDN erişilemezse alternatif CDN'i senkron olarak dene; ana sayfa kodu SDK hazır olmadan başlamasın. */
+if (!window.supabase?.createClient) {
+  document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>');
+}
+</script>
 <style>
 :root{--bg:#091426;--panel:#11223b;--blue:#29b8f2;--white:#fff;--muted:#b9c9db}
 *{box-sizing:border-box;scroll-behavior:smooth}
@@ -830,8 +836,24 @@ Yazılım • Teknoloji • Dijital Hizmetler • MB Medya<br>
 const SUPABASE_URL = "https://ebzjskccvyzpvcgwugqg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseAvailable = !!window.supabase?.createClient;
+const unavailableError = () => new Error("Üyelik servisine şu anda bağlanılamıyor. İnternet bağlantınızı kontrol edip yeniden deneyin.");
+const unavailableResult = async () => ({data:null,error:unavailableError()});
+const db = supabaseAvailable
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : {
+      auth: {
+        getSession: unavailableResult, getUser: unavailableResult,
+        signInWithOtp: unavailableResult, signUp: unavailableResult,
+        signInWithPassword: unavailableResult, updateUser: unavailableResult,
+        signOut: unavailableResult, resetPasswordForEmail: unavailableResult,
+        onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}})
+      },
+      functions: {invoke: unavailableResult},
+      storage: {from: () => ({upload: unavailableResult, getPublicUrl: () => ({data:{publicUrl:""}})})}
+    };
 window.__tmSupabaseClient = db;
+if (!supabaseAvailable) console.error("Supabase SDK yüklenemedi; üyelik işlemleri geçici olarak devre dışı.");
 
 // Ziyaretçi sayacı: aynı tarayıcıyı tekrar tekrar saymamak için kalıcı bir kimlik kullanılır.
 try{
