@@ -974,6 +974,9 @@ function openMemberLogin(event){
   document.body.classList.add("auth-modal-active");
   if(activeUser){
     section.querySelector(".section-title").textContent="Üye Alanı";
+    db.auth.getSession().then(({data,error})=>{
+      if(!error && data.session?.user) showMember(data.session.user);
+    });
   }else{
     section.querySelector(".section-title").textContent="Hesap Merkezi";
     el("accountHubShortcuts").hidden=false;
@@ -1422,7 +1425,7 @@ db.auth.onAuthStateChange((event,session)=>{
   activeUser = !!session?.user;
   syncHeaderMemberLink(session?.user || null);
   if(session?.user){
-    showMember(session.user,event !== "SIGNED_IN");
+    if(event === "SIGNED_IN") showMember(session.user,false);
     if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
       setTimeout(()=>completeMemberTransfer(true),0);
     }
@@ -1453,14 +1456,16 @@ initHomeClock();
   syncHeaderMemberLink(data.session?.user || null);
   if(!error && data.session){
     if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
-    showMember(data.session.user);
+    // Sayfa yenilendiğinde ziyaretçiyi otomatik olarak üye paneline yönlendirme.
+    // Bekleyen hesap aktarımı varsa güvenli biçimde tamamla.
     if(localStorage.getItem("teknomb_transfer_pending") === "1"){
+      showMember(data.session.user);
       completeMemberTransfer(true);
     }
   }else if(!error && new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){
     openMemberRegister("Site Kurucu");
   }
-})();
+})();;
 </script>
 
 <script>
