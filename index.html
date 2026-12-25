@@ -609,7 +609,7 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 <div class="hero-proof"><span><i></i> Mobil uyumlu deneyim</span><span><i></i> Güvenliğe önem veren yaklaşım</span><span><i></i> Sürekli gelişen projeler</span></div>
 </div>
 <div class="home-dashboard">
- <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openMemberRegister()">Üye Ol</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
+ <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openSectionModal('hizmetler')">Hizmetleri Keşfet</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
  <div class="site-map-box"><h2>Site Şeması</h2><div class="site-map-links">
  <button onclick="openSectionModal('hakkimizda')">Hakkımızda</button><button onclick="openSectionModal('hizmetler')">Çözümler</button><button onclick="openSectionModal('projeler')">Dijital Merkez</button><button onclick="openSectionModal('premium')">Premium Üyelik</button><button onclick="openSectionModal('iletisim')">İletişim</button><button onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button><button onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
  </div></div>
@@ -635,7 +635,7 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 <h2 class="section-title">TeknoMB Soft Üyelik Sistemi</h2>
 <p class="section-desc">TeknoMB Soft; resmî dijital hizmet kısayollarını, kendi medya yayınlarını ve geliştirdiği yazılım ürünlerini tek merkezde bir araya getiren bağımsız bir teknoloji platformudur.</p>
 <a class="btn" href="#uye-giris" onclick="openMemberLogin(event)">Ücretsiz Üye Ol / Giriş Yap</a>
-<p class="access-small">Üye olmadan özellikler çalıştırılamaz; yalnızca bilgilendirme içerikleri görüntülenir.</p>
+<p class="access-small">Hizmetlerin tanıtımını ve herkese açık içerikleri üye olmadan inceleyebilirsiniz. Kişisel özellikler için ücretsiz üyelik, gelişmiş ayrıcalıklar için Premium üyelik gerekir.</p>
 </section>
 
 <section class="about content-modal" id="hakkimizda">
@@ -925,21 +925,16 @@ function openSectionModal(id,event){
   const section=el(id);
   if(!section) return;
 
-  // Oturum açmış üyeler içerik alanlarına doğrudan erişir.
-  if(activeUser){
-    document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(item=>{
-      item.classList.remove("modal-open");
-      item.setAttribute("aria-hidden","true");
-    });
-    section.classList.add("modal-open");
-    section.setAttribute("aria-hidden","false");
-    document.body.classList.remove("auth-modal-active");
-    history.replaceState(null,"",location.pathname+location.search);
-    return;
-  }
-
-  const heading=section.querySelector(".section-title")?.textContent?.trim() || section.getAttribute("aria-label") || "TeknoMB Soft";
-  openMemberRegister(heading);
+  // Ziyaretçiler de hizmet ve tanıtım içeriklerini üye olmadan inceleyebilir.
+  // Üyelik kontrolü yalnızca üyeye özel işlem başlatıldığında requireMember() ile yapılır.
+  document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(item=>{
+    item.classList.remove("modal-open");
+    item.setAttribute("aria-hidden","true");
+  });
+  section.classList.add("modal-open");
+  section.setAttribute("aria-hidden","false");
+  document.body.classList.remove("auth-modal-active");
+  history.replaceState(null,"",location.pathname+location.search);
 }
 function openMemberRegister(selectedHeading="TeknoMB Soft"){
   document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
