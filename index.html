@@ -483,6 +483,20 @@ body.member-session-active>header.site-header .header-clock-text{
  .home-clock-panel{margin-top:42px!important;transform:translateY(1px)}
 }
 
+
+/* Unified account center: registration, premium information and admin entry */
+.account-hub-shortcuts{width:min(920px,100%);margin:0 auto 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.account-hub-tile{min-width:0;min-height:118px;padding:18px 16px;border:1px solid #315b7b;border-radius:16px;background:linear-gradient(145deg,#142f4b,#0c1d32);color:#f3f9ff;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:7px;transition:transform .18s,border-color .18s,background .18s}
+.account-hub-tile:hover{transform:translateY(-2px);border-color:#62cfff;background:linear-gradient(145deg,#1a4263,#10243c)}
+.account-hub-tile>span{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#1a5273;color:#8be0ff;font-size:18px}
+.account-hub-tile strong{font-size:14px}.account-hub-tile small{color:#a9c1d6;font-size:12px;line-height:1.5}
+.account-hub-premium{width:min(920px,100%);margin:0 auto 22px;padding:20px 22px;border:1px solid #705b9b;border-radius:16px;background:linear-gradient(120deg,#1c2545,#172b42);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.account-hub-premium[hidden]{display:none}
+.account-hub-premium h3{margin:10px 0 6px;color:#e9e3ff}.account-hub-premium p{margin:0;color:#c3cde0;line-height:1.7;font-size:13px}
+.account-hub-back{flex:0 0 auto;padding:11px 14px;border:1px solid #7463a4;border-radius:10px;background:#30294d;color:#fff;cursor:pointer}
+body.member-session-active #accountHubShortcuts,body.member-session-active #accountHubPremium{display:none!important}
+@media(max-width:680px){.account-hub-shortcuts{grid-template-columns:1fr;gap:9px}.account-hub-tile{min-height:0;padding:14px;display:grid;grid-template-columns:34px 1fr;column-gap:11px}.account-hub-tile>span{grid-row:span 2}.account-hub-tile small{grid-column:2}.account-hub-premium{align-items:stretch;flex-direction:column;padding:17px}.account-hub-back{width:100%}}
+
 </style>
 <link rel="stylesheet" href="/assets/home-refresh.css?v=1">
 </head>
@@ -514,9 +528,7 @@ body.member-session-active>header.site-header .header-clock-text{
 <a href="/drive.html" style="color:#82dcff;font-weight:700">TeknoMB Drive</a>
 <div class="nav-group"><button type="button" class="nav-group-toggle" aria-expanded="false" onclick="toggleNavGroup(this)">Medya <span>⌄</span></button><div class="nav-dropdown"><a href="/gazete.html">MB Gazetesi</a><a href="/mb-radyo.html">MB Radyo <small>Yakında</small></a><a href="/mb-kanal.html">MB Kanal <small>Yakında</small></a></div></div>
 <a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
-<a href="#premium" onclick="openSectionModal('premium',event)">Premium</a>
-<a class="nav-button" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Üye Girişi</a>
-<a class="nav-button admin-nav-button" href="/admin.html" onclick="openAdminPanel(event)">Yönetim</a>
+<a class="nav-button account-hub-nav" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Hesap Merkezi</a>
 <div class="header-member-actions" id="headerMemberActions" hidden>
   <button type="button" class="header-home-button" onclick="goHome()">Site Ana Sayfası</button>
   <div class="member-profile-menu" id="memberProfileMenu">
@@ -637,7 +649,18 @@ body.member-session-active>header.site-header .header-clock-text{
 <h2 class="section-title">Ücretsiz Üyelik</h2>
 <p class="section-desc" id="selectedSectionHeading" style="color:#58caff;font-weight:bold;margin-bottom:10px">TeknoMB Soft</p>
 <p class="section-desc">Bu alanın ayrıntılarını görüntülemek ve kullanmak için ücretsiz üyeliğinizi oluşturun.</p>
-<p class="access-small" style="text-align:center;margin:0 auto 22px">Üyelik oluşturduktan sonra hesabınızla giriş yaparak devam edebilirsiniz.</p>
+<p class="access-small" style="text-align:center;margin:0 auto 22px">Ücretsiz üyelik, Premium bilgileri ve yönetici girişi tek Hesap Merkezi'nde.</p>
+
+<div class="account-hub-shortcuts" id="accountHubShortcuts" aria-label="Hesap merkezi kısayolları">
+  <button type="button" class="account-hub-tile" onclick="showRegister()"><span>＋</span><strong>Ücretsiz Üyelik</strong><small>Hesap oluştur veya giriş yap</small></button>
+  <button type="button" class="account-hub-tile" onclick="showPremiumInfo()"><span>◆</span><strong>Premium Üyelik</strong><small>Paket ve üyelik bilgileri</small></button>
+  <button type="button" class="account-hub-tile" onclick="openAdminPanel(event)"><span>⚙</span><strong>Yönetici Paneli</strong><small>Yetkili yönetici girişi</small></button>
+</div>
+<div class="account-hub-premium" id="accountHubPremium" hidden>
+  <div><span class="premium-label">PREMIUM ÜYELİK</span><h3>Gelişmiş dijital deneyim</h3>
+  <p>Premium üyelik hazırlık aşamasındadır. Fiyat ve ödeme altyapısı kesinleşmeden satış veya ödeme alınmaz.</p></div>
+  <button type="button" class="account-hub-back" onclick="hidePremiumInfo()">Hesap Merkezi'ne dön</button>
+</div>
 
 <div class="auth-card" id="accountRecoveryChoices" style="margin-bottom:20px">
 <h2>Hesap Seçenekleri</h2>
@@ -887,11 +910,25 @@ function openMemberRegister(selectedHeading="TeknoMB Soft"){
   membership.setAttribute("aria-hidden","false");
   document.body.classList.add("auth-modal-active");
   el("selectedSectionHeading").textContent=selectedHeading;
-  membership.querySelector(".section-title").textContent="Ücretsiz Üyelik";
+  membership.querySelector(".section-title").textContent="Hesap Merkezi";
+  el("accountHubShortcuts").hidden=false;
+  el("accountHubPremium").hidden=true;
   el("accountRecoveryChoices").classList.add("hidden");
   el("memberPanel").classList.add("hidden");
   el("authForm").classList.remove("hidden");
   showRegister();
+}
+function showPremiumInfo(){
+  el("accountHubShortcuts").hidden=true;
+  el("accountHubPremium").hidden=false;
+  el("accountRecoveryChoices").classList.add("hidden");
+  el("authForm").classList.add("hidden");
+}
+function hidePremiumInfo(){
+  el("accountHubShortcuts").hidden=false;
+  el("accountHubPremium").hidden=true;
+  el("accountRecoveryChoices").classList.remove("hidden");
+  if(currentMode==="register")showRegister();else showLogin();
 }
 function openMemberLogin(event){
   if(event) event.preventDefault();
@@ -902,7 +939,10 @@ function openMemberLogin(event){
   if(activeUser){
     section.querySelector(".section-title").textContent="Üye Alanı";
   }else{
-    section.querySelector(".section-title").textContent="Üyelik ve Hesap İşlemleri";
+    section.querySelector(".section-title").textContent="Hesap Merkezi";
+    el("accountHubShortcuts").hidden=false;
+    el("accountHubPremium").hidden=true;
+    el("accountRecoveryChoices").classList.remove("hidden");
     showLogin();
   }
   history.replaceState(null,"",location.pathname+location.search);
