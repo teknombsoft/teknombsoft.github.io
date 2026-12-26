@@ -47,7 +47,7 @@ jobs:
           await page.locator('.tm-menu-toggle').waitFor({ state: 'attached' });
           await page.locator('#uyelik').waitFor({ state: 'attached' });
           if (await page.locator('.tm-menu-toggle').isVisible()) throw new Error('Mobile menu toggle should be hidden on desktop');
-          await page.getByRole('link', { name: /Ücretsiz Üye Ol \/ Giriş Yap/i }).click();
+          await page.getByRole('button', { name: 'Üye Girişi' }).click();
           if (!(await page.locator('#uyelik').evaluate(el => el.classList.contains('modal-open')))) throw new Error('Membership modal did not open');
           await page.setViewportSize({ width: 390, height: 844 });
           await page.reload({ waitUntil: 'domcontentloaded', timeout: 90000 });
