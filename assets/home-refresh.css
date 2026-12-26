@@ -141,3 +141,9 @@ body:has(.hero) .site-map-links button:hover{
   body:has(.hero) .site-map-box{margin-top:18px;padding:16px 4px 6px}
   body:has(.hero) .site-map-links{gap:6px 16px}
 }
+
+
+/* Ana sayfa mobil menüsü: ortak iç sayfa menüsünün gizleme kuralını geçersiz kıl. */
+body:has(#corporateNav) .site-header .mobile-nav-toggle{
+  display:inline-flex!important;
+}
