@@ -147,3 +147,60 @@ body:has(.hero) .site-map-links button:hover{
 body:has(#corporateNav) .site-header .mobile-nav-toggle{
   display:inline-flex!important;
 }
+
+
+/* Ana sayfa kurumsal menüsü: tüm ekranlarda tek sütunlu, taşmasız açılır panel. */
+body:has(#corporateNav) > .site-header{position:sticky;isolation:isolate}
+body:has(#corporateNav) > .site-header #corporateNav:not(.is-open){display:none!important}
+body:has(#corporateNav) > .site-header #corporateNav.is-open{
+  position:absolute!important;
+  top:calc(100% + 8px)!important;
+  right:clamp(12px,4vw,48px)!important;
+  left:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:3px!important;
+  width:min(340px,calc(100vw - 24px))!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:min(72vh,620px)!important;
+  margin:0!important;
+  padding:10px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  background:linear-gradient(160deg,#0b2035,#081727)!important;
+  border:1px solid #315a77!important;
+  border-radius:14px!important;
+  box-shadow:0 18px 48px #000b!important;
+  z-index:1300!important;
+}
+body:has(#corporateNav) > .site-header #corporateNav.is-open>a{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:40px!important;
+  padding:10px 12px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  text-align:left!important;
+  border-radius:8px!important;
+}
+body:has(#corporateNav) > .site-header #corporateNav.is-open .header-member-actions{
+  width:100%!important;
+  min-width:0!important;
+}
+body:has(#corporateNav) > .site-header #corporateNav.is-open .header-member-actions[hidden]{display:none!important}
+@media(max-width:760px){
+  body:has(#corporateNav) > .site-header #corporateNav.is-open{
+    top:calc(100% + 6px)!important;
+    right:12px!important;
+    width:min(340px,calc(100vw - 24px))!important;
+  }
+}
