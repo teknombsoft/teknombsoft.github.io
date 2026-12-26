@@ -51,11 +51,11 @@ jobs:
           if (!(await page.locator('#uyelik').evaluate(el => el.classList.contains('modal-open')))) throw new Error('Membership modal did not open');
           await page.setViewportSize({ width: 390, height: 844 });
           await page.reload({ waitUntil: 'domcontentloaded', timeout: 90000 });
-          await page.locator('.tm-menu-toggle').waitFor({ state: 'visible' });
-          await page.locator('.tm-menu-toggle').click();
-          if (!(await page.locator('body').evaluate(el => el.classList.contains('tm-menu-open')))) throw new Error('Mobile menu did not open');
-          await page.locator('.tm-overlay').click({ force: true });
-          if (await page.locator('body').evaluate(el => el.classList.contains('tm-menu-open'))) throw new Error('Mobile menu overlay did not close menu');
+          await page.locator('.mobile-nav-toggle').waitFor({ state: 'visible' });
+          await page.locator('.mobile-nav-toggle').click();
+          if (!(await page.locator('#corporateNav').evaluate(el => el.classList.contains('is-open')))) throw new Error('Homepage mobile navigation did not open');
+          await page.locator('.mobile-nav-toggle').click();
+          if (await page.locator('#corporateNav').evaluate(el => el.classList.contains('is-open'))) throw new Error('Homepage mobile navigation did not close');
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
           if (overflow) throw new Error('Homepage has horizontal overflow on mobile');
           if (failures.length) throw new Error('Browser JavaScript errors: ' + failures.join(' | '));
