@@ -616,11 +616,8 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 </div>
 <div class="home-dashboard">
  <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openSectionModal('hizmetler')">Hizmetleri Keşfet</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
- <div class="site-map-box"><h2>Site Şeması</h2><div class="site-map-links">
- <button onclick="openSectionModal('hakkimizda')">Hakkımızda</button><button onclick="openSectionModal('hizmetler')">Çözümler</button><button onclick="openSectionModal('projeler')">Dijital Merkez</button><button onclick="openSectionModal('premium')">Premium Üyelik</button><button onclick="openSectionModal('iletisim')">İletişim</button><button onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button><button onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
- </div></div>
-</div>
-<div class="home-clock-panel" aria-label="Canlı analog saat">
+ </div>
+ <div class="home-clock-panel" aria-label="Canlı analog saat">
   <div class="home-clock-copy"><span class="clock-eyebrow">TEKNOMB SOFT • ZAMANIN NABZI</span><h2>Her an, <span>yeni bir başlangıç.</span></h2><p>Şu anki zamanı zarif ve canlı analog saatimizle takip et.</p><div class="clock-digital" id="homeClockDigital">00:00:00</div><div class="clock-date" id="homeClockDate">Tarih yükleniyor...</div><div class="clock-local-note"><span></span> Yerel saatine göre canlı</div></div>
   <div class="clock-face-wrap"><div class="clock-glow"></div><svg class="clock-face" viewBox="0 0 400 400" role="img" aria-label="Canlı analog saat">
     <defs><radialGradient id="clockMetal" cx="35%" cy="25%"><stop offset="0%" stop-color="#244c70"/><stop offset="65%" stop-color="#102a45"/><stop offset="100%" stop-color="#071526"/></radialGradient><linearGradient id="clockRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9efff"/><stop offset=".45" stop-color="#277eae"/><stop offset="1" stop-color="#d5f8ff"/></linearGradient></defs>
@@ -634,6 +631,19 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
     <circle cx="200" cy="200" r="10" fill="#dff9ff" stroke="#4cbde9" stroke-width="4"/>
   </svg></div>
 </div>
+<nav class="site-map-box" aria-label="Ana sayfa bağlantıları">
+ <h2>Keşfet</h2>
+ <div class="site-map-links">
+  <button type="button" onclick="openSectionModal('hakkimizda')">Hakkımızda</button>
+  <button type="button" onclick="openSectionModal('hizmetler')">Çözümler</button>
+  <button type="button" onclick="openSectionModal('projeler')">Dijital Merkez</button>
+  <button type="button" onclick="openSectionModal('premium')">Premium Üyelik</button>
+  <button type="button" onclick="openSectionModal('iletisim')">İletişim</button>
+  <button type="button" onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button>
+  <button type="button" onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
+ </div>
+</nav>
+
 <div class="animated-showcase" aria-label="TeknoMB Soft teknoloji tanıtım animasyonu"><div class="animated-orbit"><div class="orbit-node">AI</div><div class="orbit-line"></div><div class="orbit-node">⌘</div><div class="orbit-line"></div><div class="orbit-node">▣</div><div class="orbit-line"></div><div class="orbit-node">✦</div></div><p>Yapay Zekâ · Yazılım · Mobil Teknoloji · Dijital Çözümler</p></div>
 </div>
 
