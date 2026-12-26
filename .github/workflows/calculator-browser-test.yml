@@ -45,7 +45,7 @@ jobs:
           page.on('pageerror', error => failures.push(error.message));
           await page.goto('https://teknombsoft.github.io/', { waitUntil: 'domcontentloaded', timeout: 90000 });
           await page.locator('.tm-menu-toggle').waitFor({ state: 'attached' });
-          await page.locator('#uyelik').waitFor();
+          await page.locator('#uyelik').waitFor({ state: 'attached' });
           if (await page.locator('.tm-menu-toggle').isVisible()) throw new Error('Mobile menu toggle should be hidden on desktop');
           await page.getByRole('link', { name: /Ücretsiz Üye Ol \/ Giriş Yap/i }).click();
           if (!(await page.locator('#uyelik').evaluate(el => el.classList.contains('modal-open')))) throw new Error('Membership modal did not open');
