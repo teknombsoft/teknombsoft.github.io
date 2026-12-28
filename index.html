@@ -633,7 +633,7 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 </svg>
 <div class="header-clock-text"><strong id="headerClockDigital">00:00:00</strong><small id="headerClockDate">Tarih yükleniyor...</small><span><i></i> Canlı saat</span></div>
 </div>
-<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="corporateNav" onclick="toggleCorporateNav(this)"><span aria-hidden="true">☰</span> Menü <span aria-hidden="true">⌄</span></button>
+<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="corporateNav" onclick="toggleCorporateNav(this)"><span aria-hidden="true">☰</span> Menü <span aria-hidden="true" data-menu-arrow>⌄</span></button>
 <nav id="corporateNav" aria-label="Site bağlantıları">
 <a href="/hakkimizda.html">Hakkımızda</a>
 <a href="/yazilim.html">Yazılım ve Web Çözümleri</a>
@@ -1575,13 +1575,24 @@ initHomeClock();
 </script>
 
 <script>
+function setCorporateNavOpen(open){
+ const nav=document.getElementById('corporateNav');
+ const button=document.querySelector('.mobile-nav-toggle[aria-controls="corporateNav"]');
+ if(!nav||!button)return;
+ nav.classList.toggle('is-open',!!open);
+ button.setAttribute('aria-expanded',String(!!open));
+ button.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
+ const arrow=button.querySelector('[data-menu-arrow]');
+ if(arrow)arrow.textContent=open?'⌃':'⌄';
+}
 function toggleCorporateNav(button){
  const nav=document.getElementById('corporateNav');
- const open=nav.classList.toggle('is-open');
- button.setAttribute('aria-expanded',String(open));
+ if(!nav)return;
+ setCorporateNavOpen(!nav.classList.contains('is-open'));
 }
 function toggleNavGroup(button){
  const group=button.closest('.nav-group');
+ if(!group)return;
  const open=group.classList.toggle('is-open');
  button.setAttribute('aria-expanded',String(open));
  document.querySelectorAll('.nav-group').forEach(item=>{
@@ -1589,7 +1600,14 @@ function toggleNavGroup(button){
  });
 }
 document.addEventListener('click',event=>{
+ const nav=document.getElementById('corporateNav');
+ const toggle=event.target.closest('.mobile-nav-toggle');
+ if(nav && nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle) setCorporateNavOpen(false);
+ if(event.target.closest('#corporateNav a')) setCorporateNavOpen(false);
  if(!event.target.closest('.nav-group')) document.querySelectorAll('.nav-group').forEach(item=>{item.classList.remove('is-open');const b=item.querySelector('.nav-group-toggle');if(b)b.setAttribute('aria-expanded','false');});
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape')setCorporateNavOpen(false);
 });
 </script>
 <script src="/assets/site-shell.js?v=7" defer></script>
