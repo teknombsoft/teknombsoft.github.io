@@ -477,6 +477,17 @@ body>header.site-header>.corporate-nav-menu>#corporateNav{
  body>header.site-header>.logo>span:last-child{display:none!important}
  body>header.site-header>.header-clock{max-width:clamp(112px,39vw,145px)!important}
 }
+
+/* Seheriz tanıtım alanı — ana sayfanın mevcut akışını bozmayan bağımsız kart. */
+.seheriz-feature{max-width:1060px;margin:26px auto 0;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid rgba(87,190,235,.38);border-radius:20px;background:radial-gradient(ellipse at 8% 50%,rgba(39,122,170,.24),transparent 42%),linear-gradient(125deg,#102c49,#0b1d34 72%);box-shadow:0 16px 38px rgba(0,0,0,.16)}
+.seheriz-mark{width:66px;height:66px;display:grid;place-items:center;border-radius:19px;border:1px solid rgba(113,215,255,.45);background:linear-gradient(145deg,#174a6a,#0a223b);color:#a5e7ff;font-size:38px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 24px #0003}
+.seheriz-copy{min-width:0}.seheriz-kicker{color:#83d9fa;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.seheriz-copy h2{margin:7px 0 5px;color:#f1f9ff;font-size:clamp(21px,3vw,29px);letter-spacing:-.6px}.seheriz-copy h2 span{color:#6bd0fa}
+.seheriz-copy p{max-width:620px;margin:0;color:#bfd2e3;font-size:14px;line-height:1.7}
+.seheriz-status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 11px;border:1px solid rgba(77,211,177,.25);border-radius:999px;background:rgba(20,91,79,.2);color:#b8f4df;font-size:11px;font-weight:700}
+.seheriz-status span{width:7px;height:7px;border-radius:50%;background:#54d9ae;box-shadow:0 0 10px #54d9ae}
+.seheriz-side-note{padding-left:18px;border-left:1px solid rgba(116,183,219,.22);color:#a9c5d9;font-size:12px;line-height:1.7;text-align:right;white-space:nowrap}.seheriz-side-note strong{color:#dff5ff}
+@media(max-width:760px){.seheriz-feature{grid-template-columns:auto minmax(0,1fr);gap:13px;margin:20px 16px 0;padding:17px;border-radius:16px}.seheriz-mark{width:50px;height:50px;border-radius:14px;font-size:30px}.seheriz-copy h2{font-size:22px}.seheriz-copy p{font-size:13px}.seheriz-side-note{grid-column:1/-1;padding:10px 0 0;border-left:0;border-top:1px solid rgba(116,183,219,.22);text-align:left;white-space:normal}}
 </style>
 <link rel="stylesheet" href="/assets/site-shell.css?v=8">
 <style id="homepage-layout-repair">
@@ -766,7 +777,17 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 <div class="home-dashboard">
  <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openSectionModal('hizmetler')">Hizmetleri Keşfet</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
  </div>
- <div class="home-clock-panel" aria-label="Canlı analog saat">
+ <section class="seheriz-feature" aria-labelledby="seheriz-title">
+  <div class="seheriz-mark" aria-hidden="true">☾</div>
+  <div class="seheriz-copy">
+    <span class="seheriz-kicker">TEKNOMB SOFT · YENİ MOBİL UYGULAMA</span>
+    <h2 id="seheriz-title">Seheriz <span>Namaz Vakti</span></h2>
+    <p>Namaz vakitlerini takip etmeyi kolaylaştırmak için geliştirdiğimiz Seheriz, Google Play test sürecinde.</p>
+    <div class="seheriz-status"><span></span> Google Play · Test aşamasında</div>
+  </div>
+  <div class="seheriz-side-note">Manevi zamanlarınız için<br><strong>TeknoMB Soft imzasıyla</strong></div>
+</section>
+<div class="home-clock-panel" aria-label="Canlı analog saat">
   <div class="home-clock-copy"><span class="clock-eyebrow">TEKNOMB SOFT • ZAMANIN NABZI</span><h2>Her an, <span>yeni bir başlangıç.</span></h2><p>Şu anki zamanı zarif ve canlı analog saatimizle takip et.</p><div class="clock-digital" id="homeClockDigital">00:00:00</div><div class="clock-date" id="homeClockDate">Tarih yükleniyor...</div><div class="clock-local-note"><span></span> Yerel saatine göre canlı</div></div>
   <div class="clock-face-wrap"><div class="clock-glow"></div><svg class="clock-face" viewBox="0 0 400 400" role="img" aria-label="Canlı analog saat">
     <defs><radialGradient id="clockMetal" cx="35%" cy="25%"><stop offset="0%" stop-color="#244c70"/><stop offset="65%" stop-color="#102a45"/><stop offset="100%" stop-color="#071526"/></radialGradient><linearGradient id="clockRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9efff"/><stop offset=".45" stop-color="#277eae"/><stop offset="1" stop-color="#d5f8ff"/></linearGradient></defs>
