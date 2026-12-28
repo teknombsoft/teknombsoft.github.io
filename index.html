@@ -414,6 +414,20 @@ section{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
  font:600 13px Arial,sans-serif!important;cursor:pointer!important;
 }
 .site-header #corporateNav .corporate-nav-close:active{background:#1a4c6b!important}
+
+/* Menü native details/summary ile çalışır; JavaScript bağımlılığı yoktur. */
+.site-header .corporate-nav-menu{position:relative!important;display:block!important;margin-left:auto!important;flex:0 0 auto!important}
+.site-header .corporate-nav-menu>.mobile-nav-toggle{list-style:none!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;min-width:86px!important;padding:10px 16px!important;cursor:pointer!important;user-select:none!important}
+.site-header .corporate-nav-menu>.mobile-nav-toggle::-webkit-details-marker{display:none!important}
+.site-header .corporate-nav-menu>#corporateNav{display:none!important}
+.site-header .corporate-nav-menu[open]>#corporateNav{display:flex!important}
+.site-header .corporate-nav-menu>#corporateNav .corporate-nav-close{display:none!important}
+@media(max-width:760px){
+ body>header.site-header{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+ .site-header .corporate-nav-menu{order:3!important;width:100%!important;margin:0!important}
+ .site-header .corporate-nav-menu>.mobile-nav-toggle{width:auto!important;margin-left:auto!important}
+ .site-header .corporate-nav-menu>#corporateNav{position:static!important;width:100%!important;max-height:calc(100dvh - 130px)!important;overflow-y:auto!important;margin-top:8px!important}
+}
 </style>
 <link rel="stylesheet" href="/assets/site-shell.css?v=8">
 <style id="homepage-layout-repair">
@@ -643,9 +657,9 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 </svg>
 <div class="header-clock-text"><strong id="headerClockDigital">00:00:00</strong><small id="headerClockDate">Tarih yükleniyor...</small><span><i></i> Canlı saat</span></div>
 </div>
-<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="corporateNav" onclick="toggleCorporateNav(this)"><span aria-hidden="true">☰</span> Menü <span aria-hidden="true" data-menu-arrow>⌄</span></button>
+<details class="corporate-nav-menu">
+<summary class="mobile-nav-toggle">Menü</summary>
 <nav id="corporateNav" aria-label="Site bağlantıları">
-<button class="corporate-nav-close" type="button" onclick="setCorporateNavOpen(false)" aria-label="Menüyü kapat">✕ Menüyü Kapat</button>
 <a href="/hakkimizda.html">Hakkımızda</a>
 <a href="/yazilim.html">Yazılım ve Web Çözümleri</a>
 <a href="/mobil-uygulamalar.html">Mobil Uygulamalar</a>
@@ -681,6 +695,7 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
       </div>
 </div>
 </nav>
+</details>
 </header>
 
 <div id="adminDrawer" class="admin-drawer" aria-hidden="true">
@@ -1585,44 +1600,7 @@ initHomeClock();
 })();;
 </script>
 
-<script>
-function setCorporateNavOpen(open){
- const nav=document.getElementById('corporateNav');
- const button=document.querySelector('.mobile-nav-toggle[aria-controls="corporateNav"]');
- if(!nav||!button)return;
- nav.classList.toggle('is-open',!!open);
- button.setAttribute('aria-expanded',String(!!open));
- button.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
- const arrow=button.querySelector('[data-menu-arrow]');
- if(arrow)arrow.textContent=open?'⌃':'⌄';
-}
-function toggleCorporateNav(button){
- const nav=document.getElementById('corporateNav');
- if(!nav)return;
- setCorporateNavOpen(!nav.classList.contains('is-open'));
-}
-function toggleNavGroup(button){
- const group=button.closest('.nav-group');
- if(!group)return;
- const open=group.classList.toggle('is-open');
- button.setAttribute('aria-expanded',String(open));
- document.querySelectorAll('.nav-group').forEach(item=>{
-  if(item!==group){item.classList.remove('is-open');const b=item.querySelector('.nav-group-toggle');if(b)b.setAttribute('aria-expanded','false');}
- });
-}
-document.addEventListener('pointerdown',event=>{
- const nav=document.getElementById('corporateNav');
- const toggle=event.target.closest?.('.mobile-nav-toggle');
- if(nav && nav.classList.contains('is-open') && !nav.contains(event.target) && !toggle) setCorporateNavOpen(false);
-},{capture:true});
-document.addEventListener('click',event=>{
- if(event.target.closest?.('#corporateNav a')) setCorporateNavOpen(false);
- if(!event.target.closest?.('.nav-group')) document.querySelectorAll('.nav-group').forEach(item=>{item.classList.remove('is-open');const b=item.querySelector('.nav-group-toggle');if(b)b.setAttribute('aria-expanded','false');});
-});
-document.addEventListener('keydown',event=>{
- if(event.key==='Escape')setCorporateNavOpen(false);
-});
-</script>
+
 <script src="/assets/site-shell.js?v=7" defer></script>
 </body>
 </html>
