@@ -1770,6 +1770,31 @@ initHomeClock();
 </script>
 
 
+<script id="corporate-menu-click-fix">
+/* Mobil/masaüstü ana menü: tıklamayı doğrudan ve tek noktadan yönet. */
+(function(){
+  function bindCorporateMenu(){
+    const menu=document.querySelector("header.site-header details.corporate-nav-menu");
+    const trigger=menu?.querySelector(":scope > summary.mobile-nav-toggle");
+    if(!menu||!trigger||trigger.dataset.menuBound==="1") return;
+    trigger.dataset.menuBound="1";
+    trigger.addEventListener("click",function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      menu.open=!menu.open;
+      trigger.setAttribute("aria-expanded",String(menu.open));
+    },true);
+    document.addEventListener("click",function(event){
+      if(menu.open&&!menu.contains(event.target)){
+        menu.open=false;
+        trigger.setAttribute("aria-expanded","false");
+      }
+    },true);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",bindCorporateMenu,{once:true});
+  else bindCorporateMenu();
+})();
+</script>
 <script src="/assets/site-shell.js?v=7" defer></script>
 </body>
 </html>
