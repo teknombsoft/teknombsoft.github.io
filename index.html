@@ -874,7 +874,7 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 <div class="hero-proof"><span><i></i> Mobil uyumlu deneyim</span><span><i></i> Güvenliğe önem veren yaklaşım</span><span><i></i> Sürekli gelişen projeler</span></div>
 </div>
 <div class="home-dashboard">
- <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openSectionModal('hizmetler')">Hizmetleri Keşfet</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
+ <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="home-member-actions"><button class="btn home-register-btn" type="button" onclick="openMemberLogin();showRegister()">Üye Ol <span aria-hidden="true">→</span></button><button class="btn secondary home-login-btn" type="button" onclick="openMemberLogin();showLogin()">Üye Girişi</button></div><button class="home-discover-btn" type="button" onclick="openSectionModal('hizmetler')">Hizmetleri Keşfet</button></div>
  </div>
  <section class="seheriz-feature" aria-labelledby="seheriz-title">
   <div class="seheriz-mark" aria-hidden="true">☾</div>
@@ -978,7 +978,8 @@ body.member-session-active #accountHubShortcuts,body.member-session-active #acco
 <p class="access-small" style="text-align:center;margin:0 auto 22px">Ücretsiz üyelik, Premium bilgileri ve yönetici girişi tek Hesap Merkezi'nde.</p>
 
 <div class="account-hub-shortcuts" id="accountHubShortcuts" aria-label="Hesap merkezi kısayolları">
-  <button type="button" class="account-hub-tile" onclick="showRegister()"><span>＋</span><strong>Ücretsiz Üyelik</strong><small>Hesap oluştur veya giriş yap</small></button>
+  <button type="button" class="account-hub-tile" onclick="showRegister()"><span>＋</span><strong>Üye Ol</strong><small>Yeni ücretsiz TeknoMB Soft hesabı oluştur</small></button>
+  <button type="button" class="account-hub-tile" onclick="showLogin()"><span>↪</span><strong>Üye Girişi</strong><small>Mevcut hesabınla güvenli şekilde giriş yap</small></button>
   <button type="button" class="account-hub-tile" onclick="showPremiumInfo()"><span>◆</span><strong>Premium Üyelik</strong><small>Paket ve üyelik bilgileri</small></button>
   <button type="button" class="account-hub-tile" onclick="openAdminPanel(event)"><span>⚙</span><strong>Yönetici Paneli</strong><small>Yetkili yönetici girişi</small></button>
 </div>
@@ -1810,7 +1811,7 @@ initHomeClock();
     overflow-y:auto!important;
   }
 }
-</style>
+\n/* Hesap girişleri: kayıt ve giriş birbirinden açıkça ayrılır. */\n.home-member-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}\n.home-member-actions .btn{margin:0;min-width:145px;text-align:center}\n.home-register-btn{background:linear-gradient(110deg,#168fc7,#159eaa 55%,#7555bd)!important}\n.home-login-btn{border-color:#65cfff!important;background:#102b45!important}\n.home-discover-btn{padding:9px 2px;border:0;background:transparent;color:#8edfff;font-size:13px;font-weight:700;cursor:pointer}\n.home-discover-btn:hover{text-decoration:underline}\n@media(max-width:520px){.home-member-actions{display:grid;grid-template-columns:1fr}.home-member-actions .btn{width:100%}}\n</style>
 <script src="/assets/site-shell.js?v=7" defer></script>
 </body>
 </html>
