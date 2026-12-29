@@ -1,0 +1,1816 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="c5zV_y7eabsMe62MGAVROwjjIuhRj6tLS4GW74m7luY" />
+<meta name="theme-color" content="#091426">
+<meta name="description" content="TeknoMB Soft resmi web sitesi: yazılım geliştirme, web çözümleri, Android mobil uygulamalar, yapay zekâ projeleri, dijital hizmetler ve MB Gazetesi. TeknoMB Soft dijital dünyasını keşfedin.">
+<meta name="application-name" content="TeknoMB Soft">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="TeknoMB Soft, TeknoMB, yazılım, teknoloji, yapay zekâ, mobil uygulama, Android uygulama, web yazılım, web tasarım, dijital çözümler, dijital hizmetler, MB Gazetesi, dijital medya">
+<meta name="author" content="TeknoMB Soft">
+<link rel="canonical" href="https://teknombsoft.github.io/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TeknoMB Soft",
+  "url": "https://teknombsoft.github.io/",
+  "description": "TeknoMB Soft resmi web sitesi. Yazılım, yapay zekâ, dijital çözümler ve MB Gazetesi.",
+  "logo": "https://teknombsoft.github.io/assets/mb-gazetesi-social.svg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TeknoMB Soft",
+  "alternateName": "TeknoMB",
+  "url": "https://teknombsoft.github.io/",
+  "inLanguage": "tr-TR",
+  "publisher": {
+    "@type": "Organization",
+    "name": "TeknoMB Soft",
+    "url": "https://teknombsoft.github.io/"
+  }
+}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="TeknoMB Soft">
+<meta property="og:title" content="TeknoMB Soft | Yazılım, Yapay Zekâ ve Mobil Uygulamalar">
+<meta property="og:description" content="TeknoMB Soft resmi web sitesi. Yazılım geliştirme, Android mobil uygulamalar, yapay zekâ projeleri, dijital hizmetler ve MB Gazetesi.">
+<meta property="og:url" content="https://teknombsoft.github.io/">
+<meta property="og:image" content="https://teknombsoft.github.io/assets/mb-gazetesi-social.svg">
+<meta property="og:image:alt" content="TeknoMB Soft ve MB Gazetesi dijital yayın görseli">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TeknoMB Soft | Yazılım, Yapay Zekâ ve Mobil Uygulamalar">
+<meta name="twitter:description" content="TeknoMB Soft resmi web sitesi: yazılım, Android mobil uygulamalar, yapay zekâ, dijital çözümler ve MB Gazetesi.">
+<meta name="twitter:image" content="https://teknombsoft.github.io/assets/mb-gazetesi-social.svg">
+<link rel="preconnect" href="https://ebzjskccvyzpvcgwugqg.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<title>TeknoMB Soft | Yazılım, Yapay Zekâ ve Mobil Uygulamalar</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Ana CDN erişilemezse alternatif CDN'i senkron olarak dene; ana sayfa kodu SDK hazır olmadan başlamasın. */
+if (!window.supabase?.createClient) {
+  document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');
+}
+</script>
+<style>
+:root{--bg:#091426;--panel:#11223b;--blue:#29b8f2;--white:#fff;--muted:#b9c9db}
+*{box-sizing:border-box;scroll-behavior:smooth}
+:focus-visible{outline:3px solid #8de3ff;outline-offset:3px}
+button,a,input,select,textarea{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{min-height:76px;padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(8,23,41,.97);position:sticky;top:0;z-index:100;border-bottom:1px solid #2b5272;backdrop-filter:blur(18px);box-shadow:0 8px 28px #0003}
+.site-header{flex-wrap:wrap}.site-header .logo{flex:0 0 auto}.header-clock{display:flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid #2c6689;border-radius:14px;background:linear-gradient(135deg,#102d49,#0b1d32);box-shadow:inset 0 1px #b3edff18}.header-clock svg{width:54px;height:54px;flex:0 0 54px;filter:drop-shadow(0 0 9px #29b8f244)}.header-clock-text{display:flex;flex-direction:column;gap:3px;min-width:104px}.header-clock-text strong{font-size:19px;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#f2fbff}.header-clock-text small{font-size:10px;color:#b7d0e4;text-transform:capitalize;white-space:nowrap}.header-clock-text span{font-size:9px;color:#73dfb7;letter-spacing:.6px}.header-clock-text i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#65e5b0;margin-right:4px;box-shadow:0 0 8px #65e5b0}
+.site-header nav{flex:1;justify-content:flex-end;gap:9px}.site-header nav a{white-space:nowrap}.site-header nav .nav-button{padding:10px 12px;border-radius:9px;box-shadow:0 5px 15px #0002}
+.site-header nav #headerMemberLink{background:linear-gradient(100deg,#138cc9,#37bff3)}.site-header nav a[href="/admin.html"]{background:#183b5b;border:1px solid #4a91bd}
+.logo{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:1px}
+.symbol{height:42px;width:42px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#37c8ff,#1163a7);display:grid;place-items:center;font-size:24px}
+.logo span:last-child{color:#42c5ff}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:#d9e7f5;align-items:center}
+nav a.home-tab{background:#173b5b;border:1px solid #3289b8;padding:9px 12px;border-radius:7px}
+.content-modal:not(.modal-open){display:none}
+.content-modal.modal-open{position:fixed;inset:0;z-index:1000;display:block;overflow-y:auto;min-height:100vh;padding:82px 7% 55px;background:rgba(3,10,22,.97);backdrop-filter:blur(12px)}
+.modal-home-actions{position:fixed;top:12px;left:12px;z-index:1003;display:flex;gap:8px;flex-wrap:wrap}
+.modal-home-actions button{border:1px solid #4a91bd;border-radius:8px;background:#112d49;color:#fff;padding:10px 13px;font-weight:bold;cursor:pointer}
+.modal-close-button{position:fixed;top:12px;right:12px;z-index:1004;width:42px;height:42px;border:1px solid #4a91bd;border-radius:50%;background:#11223b;color:#fff;font-size:24px;cursor:pointer}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto 30px}
+.hero-actions .btn{margin:0}
+.home-dashboard{max-width:1050px;margin:35px auto 0;display:grid;grid-template-columns:1fr 1.4fr;gap:18px;text-align:left}
+.home-member-box,.site-map-box{background:#10243d;border:1px solid #2c5274;border-radius:16px;padding:22px}
+.home-member-box h2,.site-map-box h2{margin:0 0 14px;color:#58caff;font-size:20px}
+.home-member-box p{color:#b9c9db;line-height:1.7;font-size:14px}
+.site-map-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.site-map-links button{padding:12px;text-align:left;border-radius:9px;border:1px solid #315777;background:#0b1a2e;color:#e7f4ff;cursor:pointer}
+.site-map-links button:hover{border-color:#43c7ff;background:#143657}
+.home-clock-panel{max-width:1050px;margin:30px auto 0;padding:clamp(22px,4vw,42px);display:grid;grid-template-columns:1fr minmax(230px,360px);align-items:center;gap:22px;text-align:left;position:relative;overflow:hidden;border:1px solid #367da5;border-radius:24px;background:radial-gradient(ellipse at 78% 45%,#17476b 0%,#102943 42%,#09182a 100%);box-shadow:0 22px 65px #0006,inset 0 1px #b3edff25}
+.home-clock-copy{position:relative;z-index:1}.clock-eyebrow{font-size:11px;letter-spacing:3px;color:#8edfff;font-weight:800}.home-clock-copy h2{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:17px 0 12px;color:#f2faff}.home-clock-copy h2 span{color:#69d3ff}.home-clock-copy p{margin:0;color:#b6cde0;line-height:1.8;font-size:14px}.clock-digital{font-variant-numeric:tabular-nums;font-size:clamp(30px,5vw,48px);font-weight:700;letter-spacing:3px;color:#f1fbff;margin-top:24px;text-shadow:0 0 24px #52caff55}.clock-date{color:#a9c9df;font-size:14px;margin-top:4px;text-transform:capitalize}.clock-local-note{display:flex;align-items:center;gap:9px;margin-top:20px;color:#a9c9df;font-size:12px}.clock-local-note span{width:8px;height:8px;border-radius:50%;background:#66e6b3;box-shadow:0 0 12px #66e6b3}
+.clock-face-wrap{position:relative;width:100%;max-width:350px;justify-self:center;filter:drop-shadow(0 15px 24px #0007)}.clock-glow{position:absolute;inset:12%;border-radius:50%;background:#48caff22;filter:blur(32px)}.clock-face{position:relative;display:block;width:100%;height:auto}.clock-hand{transform:none}
+@media(max-width:700px){.home-clock-panel{grid-template-columns:1fr;text-align:center;gap:14px;padding:25px 20px}.clock-face-wrap{width:min(78vw,290px);grid-row:1}.clock-local-note{justify-content:center}.clock-digital{margin-top:16px}}
+.animated-showcase{max-width:900px;margin:34px auto 0;padding:20px;border:1px solid #28618a;border-radius:18px;background:linear-gradient(120deg,#0c1e35,#143e62,#0c1e35);background-size:200% 200%;animation:glowShift 8s ease infinite;overflow:hidden}
+.animated-orbit{height:125px;position:relative;display:flex;align-items:center;justify-content:center;gap:18px}
+.orbit-node{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;background:#153c5c;border:1px solid #49caff;color:#7cdbff;font-size:26px;box-shadow:0 0 22px #29b8f255;animation:floatNode 3s ease-in-out infinite}
+.orbit-node:nth-child(2){animation-delay:.35s}.orbit-node:nth-child(3){animation-delay:.7s}.orbit-node:nth-child(4){animation-delay:1.05s}
+.orbit-line{height:2px;width:35px;background:linear-gradient(90deg,transparent,#53d2ff,transparent);animation:pulseLine 1.8s ease-in-out infinite}
+.animated-showcase p{margin:6px 0 0;color:#d1e8fa;font-size:14px}
+@keyframes floatNode{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulseLine{0%,100%{opacity:.35;transform:scaleX(.65)}50%{opacity:1;transform:scaleX(1.15)}}
+@keyframes glowShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body.auth-modal-active{overflow:hidden}
+@media(max-width:700px){.home-dashboard{grid-template-columns:1fr}.content-modal.modal-open{padding:78px 5% 40px}.site-map-links{grid-template-columns:1fr 1fr}.modal-home-actions button{font-size:12px;padding:9px}.animated-orbit{gap:8px}.orbit-node{width:52px;height:52px}.orbit-line{width:15px}}
+nav a:hover{color:var(--blue)}
+nav .nav-button{background:#138cc9;padding:10px 14px;border-radius:7px;color:white}
+.hero{text-align:center;padding:105px 20px 90px;background:radial-gradient(ellipse at 50% 10%,#174b76 0%,#102743 40%,#091426 80%)}
+.tag{color:#52caff;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);margin:24px 0 15px;line-height:1.12}
+h1 span{color:var(--blue)}
+.hero p{max-width:690px;margin:auto;color:#d1dfef;line-height:1.9;font-size:17px}
+.btn{display:inline-block;background:linear-gradient(100deg,#138cc9,#37bff3);padding:15px 25px;border-radius:8px;margin:28px 7px 0;font-weight:bold;color:white;border:0;cursor:pointer}
+.btn.secondary{background:transparent;border:1px solid #4a91bd}
+section{padding:75px 8%;text-align:center}
+.section-title{font-size:32px;margin:0 0 14px}
+.section-desc{color:var(--muted);line-height:1.8;max-width:720px;margin:0 auto 35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #203a59;padding:30px 23px;border-radius:15px;text-align:left;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.card .symbol{margin-bottom:20px}
+.card h3{color:#51c7ff}
+.card p{color:var(--muted);line-height:1.8;font-size:14px}
+.about{background:#0e1d32}
+.contact{background:linear-gradient(135deg,#123759,#0b1930)}
+.contact a{color:#57c9ff}
+footer{padding:30px 7%;text-align:center;background:#07101e;color:#aebfd2;font-size:13px;line-height:2}
+footer strong{color:#45c2f6}
+.auth-section{background:linear-gradient(135deg,#102b49,#091426)}
+.premium-section{background:linear-gradient(135deg,#101f38,#091426)}
+.access-note{background:#0d2038;border-top:1px solid #244765;border-bottom:1px solid #244765}
+.access-small{color:#8faec8;font-size:13px;margin-top:18px}
+.premium-card{max-width:760px;margin:auto;text-align:center;border:1px solid #39749a;background:linear-gradient(145deg,#142d4a,#0d1c31)}
+.premium-label{display:inline-block;padding:7px 13px;border:1px solid #3aaee2;border-radius:20px;color:#67d3ff;font-size:12px;letter-spacing:1px;font-weight:bold}
+.premium-list{list-style:none;padding:0;margin:22px auto;max-width:440px;text-align:left;color:#d1dfef;line-height:2}
+.premium-list li::before{content:"✓";color:#52caff;font-weight:bold;margin-right:10px}
+.auth-card{max-width:480px;margin:auto;background:#11223b;border:1px solid #294967;border-radius:17px;padding:28px;text-align:left;box-shadow:0 15px 40px #0004}
+.auth-card h2{text-align:center;color:#53c9ff;margin-top:0}
+.auth-card label{display:block;margin:15px 0 7px;color:#d9e7f5;font-size:14px}
+.auth-card input{width:100%;padding:14px;border-radius:8px;border:1px solid #34516e;background:#091426;color:white;font-size:15px}
+.auth-card input:focus{outline:1px solid #29b8f2}
+.auth-card button{width:100%;padding:14px;border:0;border-radius:8px;background:linear-gradient(100deg,#138cc9,#37bff3);color:white;font-weight:bold;font-size:15px;margin-top:15px;cursor:pointer}
+.auth-card button.alt{background:#29425f}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+.auth-links{text-align:center;margin-top:18px;color:#b9c9db;font-size:14px}
+.auth-links a{color:#52caff;cursor:pointer}
+#authMessage{margin-top:17px;line-height:1.6;color:#65d5ff;font-size:14px;overflow-wrap:anywhere}
+#memberPanel{display:none}
+.member-info{background:#091426;padding:18px;border-radius:10px;line-height:1.9;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.auth-section:not(.modal-open){display:none}
+.auth-section.modal-open{
+ position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+ z-index:1300!important;display:flex!important;flex-direction:column;
+ align-items:center;justify-content:center;
+ width:100%;height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;
+ margin:0!important;padding:76px 18px 28px!important;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ background:rgba(3,10,22,.96);backdrop-filter:blur(12px);
+}
+.auth-section.modal-open>.section-title,
+.auth-section.modal-open>.section-desc{width:100%;flex:0 0 auto;text-align:center}
+.auth-section.modal-open .auth-card{width:100%;flex:0 0 auto;margin:14px auto 24px!important}
+@media(max-height:700px){
+ .auth-section.modal-open{justify-content:flex-start;padding-top:68px!important}
+}
+@media(max-width:700px){
+ .auth-section.modal-open{padding-left:14px!important;padding-right:14px!important}
+}
+.auth-section.modal-open>.section-title,
+.auth-section.modal-open>.section-desc{max-width:720px;margin-left:auto;margin-right:auto}
+.auth-section.modal-open .auth-card{max-width:520px;margin:18px auto;text-align:left}
+.auth-section.modal-open .auth-card h2{text-align:center}
+.auth-modal-close{
+ position:fixed;top:14px;right:16px;z-index:1002;width:44px;height:44px;
+ border:1px solid #4a91bd;border-radius:50%;background:#11223b;color:#fff;
+ font-size:25px;cursor:pointer
+}
+body.auth-modal-active{overflow:hidden}
+/* Ortak site üst menüsü görünür ve kullanılabilir kalsın; üye içeriği başlığın altından başlasın. */
+body.member-session-active #uyelik.modal-open{z-index:1000!important;padding:76px 0 0!important;min-height:100vh;background:#091426;overflow-x:hidden}
+@media(max-width:900px){body.member-session-active #uyelik.modal-open{padding-top:68px!important}}
+body.member-session-active #uyelik>.section-title,
+body.member-session-active #uyelik>.section-desc,
+body.member-session-active #uyelik>.access-small,
+body.member-session-active #uyelik>.auth-modal-close{display:none!important}
+body.member-session-active #memberPanel.member-workspace{width:100%;max-width:none;min-height:100vh;margin:0;border:0;border-radius:0;box-shadow:none}
+body.member-session-active #memberPanel.member-workspace:not(.hidden){min-height:100vh}
+body.member-session-active #memberPanel .member-main{min-height:100vh}
+#memberPanel.member-workspace{display:none;position:relative;width:100%;max-width:1100px;margin:18px auto 0;padding:0;background:#091426;border:1px solid #294967;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 18px 55px #0006}
+#memberPanel.member-workspace:not(.hidden){display:flex;min-height:min(690px,calc(100vh - 120px))}
+.member-sidebar{width:260px;flex:0 0 260px;background:#0b1a2e;border-right:1px solid #294967;padding:20px 13px;display:flex;flex-direction:column;gap:8px;transition:margin .25s}
+.member-sidebar-brand{display:flex;align-items:center;gap:10px;padding:8px 8px 20px;margin-bottom:8px;border-bottom:1px solid #294967}
+.member-sidebar-brand strong,.member-sidebar-brand small{display:block}.member-sidebar-brand strong{font-size:13px;letter-spacing:.7px}.member-sidebar-brand small{font-size:10px;color:#69cfff;margin-top:5px;letter-spacing:1.5px}
+.member-nav-item{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#d7e9f8;text-align:left;font-size:15px;cursor:pointer}
+.member-nav-item:hover,.member-nav-item.active{background:#153653;border-color:#2b6d96;color:#67d1ff}
+.member-nav-item.logout-nav{margin-top:auto;color:#ffb7b7}
+.member-main{min-width:0;flex:1;background:linear-gradient(145deg,#0d1d33,#091426);padding:0 24px 30px}
+.member-topbar{height:68px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #29435f;margin-bottom:26px}
+.member-topbar>div{flex:1}.member-topbar strong,.member-topbar small{display:block}.member-topbar small{font-size:11px;color:#9db5cc;margin-top:4px}
+.member-menu-toggle{width:42px;height:42px;border:1px solid #3c7196;border-radius:9px;background:#112d49;color:#fff;font-size:22px;cursor:pointer}
+.member-home-link{border:1px solid #3c7196;border-radius:8px;background:#112d49;color:#dff4ff;padding:9px 12px;cursor:pointer;font-size:12px}
+.nav-button.member-signed-in{background:#126c9a;border:1px solid #55caff}.member-profile-menu{position:relative;flex:0 0 auto}
+.member-profile-trigger{display:flex;align-items:center;gap:8px;padding:5px 9px;border:1px solid #3c7196;border-radius:30px;background:#112d49;color:#eaf7ff;cursor:pointer;font-size:12px}
+.member-profile-trigger img,.member-profile-trigger>span:first-of-type{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#168fc9;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.member-profile-trigger img[hidden]{display:none}
+.member-profile-dropdown{position:absolute;right:0;top:calc(100% + 10px);z-index:1000;width:220px;padding:9px;border:1px solid #345a78;border-radius:12px;background:#0c1d31;box-shadow:0 14px 35px #0008}
+.member-profile-dropdown[hidden]{display:none}
+.member-profile-summary{padding:9px 10px 12px;border-bottom:1px solid #29435f;margin-bottom:6px;overflow:hidden}
+.member-profile-summary strong,.member-profile-summary small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-profile-summary small{color:#9db5cc;font-size:11px;margin-top:4px}
+.member-profile-dropdown button{display:block;width:100%;padding:11px 10px;border:0;border-radius:7px;background:transparent;color:#e5f4ff;text-align:left;cursor:pointer;font-size:13px}
+.member-profile-dropdown button:hover{background:#153653}
+.member-profile-dropdown button.member-profile-logout{color:#ffb7b7}
+@media(max-width:700px){.member-topbar{gap:8px}.member-home-link{display:none}.member-profile-trigger-label{display:none}.member-profile-trigger{gap:5px;padding:4px}.member-profile-dropdown{right:0;width:205px}}
+
+.member-view{display:none;max-width:850px;margin:0 auto}.member-view.active{display:block}.member-view h2{color:#61ceff;margin:0 0 12px;font-size:26px}
+.member-welcome{padding:26px;border:1px solid #28577a;border-radius:15px;background:linear-gradient(120deg,#123451,#10243d);margin-bottom:20px}
+.member-welcome h2{font-size:clamp(24px,4vw,34px);margin:12px 0}.member-welcome h2 span{color:#5acbff}.member-welcome p,.member-muted{color:#b9c9db;line-height:1.8;font-size:14px}
+.member-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.member-quick-grid button{min-height:120px;padding:18px;text-align:left;border:1px solid #294967;border-radius:12px;background:#10243d;color:#fff;cursor:pointer}
+.member-quick-grid button:hover{border-color:#42c5ff}.member-quick-grid b,.member-quick-grid strong,.member-quick-grid small{display:block}.member-quick-grid b{font-size:23px;color:#5acbff;margin-bottom:9px}.member-quick-grid small{font-size:12px;color:#a9bfd4;margin-top:6px}
+.member-view .member-info{margin-top:20px}.member-view label{display:block;margin:18px 0 7px;color:#d9e7f5;font-size:14px}.member-view input{width:100%;max-width:480px;padding:14px;border-radius:8px;border:1px solid #34516e;background:#091426;color:white;font-size:15px}.member-view button:not(.member-nav-item){padding:12px 16px;border:0;border-radius:8px;background:#168fc9;color:#fff;font-weight:bold;cursor:pointer;margin:10px 8px 0 0}.member-view button.alt{background:#29425f}.member-logout-button{background:#783d4a!important}
+#memberPanel.menu-collapsed .member-sidebar{display:none}
+.member-ai-chat{border:1px solid #294967;border-radius:13px;background:#0b1a2e;padding:14px}.member-ai-messages{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:5px}.member-ai-bubble{max-width:88%;padding:11px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.member-ai-bubble.assistant{align-self:flex-start;background:#153653;color:#e7f4ff;border:1px solid #2a587a}.member-ai-bubble.user{align-self:flex-end;background:#116b9b;color:#fff}.member-ai-compose{display:flex;gap:10px;align-items:flex-end;margin-top:12px}.member-ai-compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:140px;padding:12px;border-radius:9px;border:1px solid #34516e;background:#091426;color:white;font:inherit}.member-ai-compose button{margin:0!important;min-width:88px}.member-announcement{padding:15px;margin:12px 0;border:1px solid #294967;border-radius:11px;background:#10243d}.member-announcement h3{margin:0 0 7px;color:#62cfff;font-size:16px}.member-announcement p{margin:0;color:#c1d1e1;font-size:13px;line-height:1.7}.member-announcement a{display:inline-block;margin-top:10px;color:#62cfff;font-size:13px}
+@media(max-width:700px){#memberPanel.member-workspace:not(.hidden){min-height:calc(100vh - 100px)}.member-sidebar{position:absolute;z-index:20;top:68px;bottom:0;left:0;width:min(280px,85vw);box-shadow:12px 0 30px #0008}.member-main{padding:0 14px 24px}.member-topbar{margin-bottom:18px}.member-quick-grid{grid-template-columns:1fr 1fr}.member-home-link{padding:8px;font-size:11px}.member-welcome{padding:20px}}
+body.auth-modal-active{overflow:hidden}
+
+@media(max-width:700px){
+.site-header{padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:9px;position:sticky;top:0}.site-header .logo{font-size:16px}.site-header .logo .symbol{width:36px;height:36px}.header-clock{grid-column:2;grid-row:1;padding:4px 7px;gap:6px}.header-clock svg{width:43px;height:43px;flex-basis:43px}.header-clock-text{min-width:83px}.header-clock-text strong{font-size:15px}.header-clock-text small{font-size:9px;max-width:100px;overflow:hidden;text-overflow:ellipsis}.site-header nav{grid-column:1/-1;grid-row:2;flex:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:2px 0 5px;scrollbar-width:thin}.site-header nav a{font-size:11px;padding:8px 10px!important}
+nav{gap:13px;justify-content:center;font-size:12px}
+.hero{padding:80px 18px}
+section{padding:60px 6%}
+.auth-card{padding:22px}
+}
+
+.admin-drawer{display:none;position:fixed;inset:0;z-index:2000}.admin-drawer.open{display:block}.admin-drawer-backdrop{position:absolute;inset:0;background:#020914c9;backdrop-filter:blur(5px)}.admin-drawer-panel{position:absolute;right:0;top:0;height:100%;width:min(760px,96vw);background:#091426;border-left:1px solid #39749a;box-shadow:-24px 0 70px #0008;display:flex;flex-direction:column;animation:adminSlideIn .24s ease-out}.admin-drawer-bar{height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0c1a30;border-bottom:1px solid #294967;color:#68d3ff;letter-spacing:.5px}.admin-drawer-bar button{width:36px;height:36px;border:1px solid #4a91bd;border-radius:50%;background:#112d49;color:white;font-size:24px;cursor:pointer}.admin-drawer iframe{width:100%;height:100%;border:0;background:#091426}@keyframes adminSlideIn{from{transform:translateX(35px);opacity:.5}to{transform:translateX(0);opacity:1}}body.admin-drawer-open{overflow:hidden}
+@media(max-width:700px){.admin-drawer-panel{width:100vw}.admin-drawer-bar{height:52px;flex-basis:52px}}
+
+/* TeknoMB Soft kurumsal ana sayfa yenilemesi */
+:root{--bg:#071321;--panel:#0d2035;--blue:#49c8ff;--muted:#b5c8da;--line:rgba(116,190,226,.2)}
+body{background:radial-gradient(ellipse at 50% -15%,#123b5b 0,transparent 42%),#071321;color:#f5faff}
+.site-header{background:rgba(5,17,31,.94);border-bottom:1px solid var(--line);padding:12px clamp(16px,4vw,58px);min-height:82px}
+.logo{font-size:19px;letter-spacing:1.3px}.logo .symbol{width:46px;height:46px;border:1px solid #77dcff;background:linear-gradient(145deg,#1c9dd5,#10446e);box-shadow:0 0 24px #2ab8f044}
+.site-header nav{gap:6px}.site-header nav a{padding:10px 11px;border-radius:9px;transition:background .2s,color .2s}.site-header nav a:hover,.site-header nav a:focus-visible{background:#12324d;color:#83ddff}
+.site-header nav .nav-button{padding:10px 14px}.site-header nav #headerMemberLink{box-shadow:0 8px 24px #138cc944}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:clamp(64px,9vw,118px) clamp(20px,7vw,96px) 76px;background:radial-gradient(ellipse at 78% 12%,#14517a88 0,transparent 36%),linear-gradient(135deg,#0a1c30 0%,#0b2239 52%,#071321 100%)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #6bd5ff20;border-radius:50%;pointer-events:none}
+.hero:before{width:520px;height:520px;right:-160px;top:-220px;box-shadow:0 0 0 35px #62d0ff08,0 0 0 85px #62d0ff05}
+.hero:after{width:280px;height:280px;right:8%;top:8%;background:radial-gradient(circle,#42c5ff12,transparent 68%)}
+.hero-intro{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid #3b87ad;border-radius:30px;background:#0b2941;color:#8cddff;font-size:10px;letter-spacing:2px}
+.hero h1{font-size:clamp(44px,7.4vw,82px);letter-spacing:-2.8px;line-height:1.04;margin:26px 0 20px;font-weight:800}
+.hero h1 span{background:linear-gradient(95deg,#69dcff,#3aa9f0 55%,#83f0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-intro>p{max-width:670px;margin:0;color:#c2d5e7;font-size:clamp(16px,2vw,19px);line-height:1.85}
+.hero-primary-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:30px 0 20px}
+.hero-primary-actions .btn{margin:0;padding:14px 21px;border-radius:10px}
+.hero-primary-actions .btn.secondary{border-color:#4a7796;background:#0a1a2b}
+.hero-text-link{padding:12px;color:#a9e6ff;font-weight:700;font-size:14px}
+.hero-proof{display:flex;gap:12px 22px;flex-wrap:wrap;margin-top:24px;color:#a9bfd2;font-size:12px}
+.hero-proof span{display:inline-flex;align-items:center;gap:8px}.hero-proof i{width:7px;height:7px;border-radius:50%;background:#65e5b0;box-shadow:0 0 10px #65e5b0}
+.home-dashboard{max-width:1120px;margin:58px auto 0;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
+.home-member-box,.site-map-box{background:linear-gradient(145deg,#112a43,#0b1d30);border:1px solid #2a506d;border-radius:18px;box-shadow:0 18px 45px #0003}
+.home-member-box h2,.site-map-box h2{font-size:18px;letter-spacing:.2px}
+.site-map-links button{border-radius:10px;padding:13px;border-color:#294d69;background:#0a1b2d;transition:.2s}
+.site-map-links button:hover{transform:translateY(-2px)}
+.home-clock-panel{max-width:1120px;border-radius:22px}
+.animated-showcase{max-width:1120px;border-color:#285d7e;border-radius:18px}
+section{padding:clamp(54px,7vw,82px) clamp(18px,7vw,90px)}
+.section-title{font-size:clamp(27px,4vw,36px);letter-spacing:-.6px}
+.section-desc{font-size:15px}
+.cards{gap:18px}
+.card{background:linear-gradient(150deg,#112943,#0b1b2d);border:1px solid #25445f;border-radius:17px;padding:26px 23px;box-shadow:0 12px 32px #0002}
+.card:hover{transform:translateY(-4px);border-color:#4bbce9;box-shadow:0 18px 36px #0003}
+.card .symbol{border:1px solid #317ba2;background:linear-gradient(145deg,#123c5b,#0b2942);color:#7cddff}
+.about{background:linear-gradient(180deg,#0a1a2c,#0b1c30)}
+.contact{background:linear-gradient(125deg,#103b5a,#0b1b30)}
+footer{border-top:1px solid #24445f}
+@media(max-width:700px){
+.site-header{grid-template-columns:1fr auto;padding:9px 12px}.site-header nav{gap:5px}
+.hero{padding:65px 19px 48px;text-align:left}.hero h1{font-size:clamp(42px,12vw,62px);letter-spacing:-1.8px}
+.hero-primary-actions{gap:8px}.hero-primary-actions .btn{padding:13px 15px;font-size:13px}
+.hero-proof{display:grid;gap:9px}.home-dashboard{grid-template-columns:1fr;margin-top:38px}
+.home-member-box,.site-map-box{padding:18px}.site-map-links{grid-template-columns:1fr 1fr}
+}
+
+
+/* Kurumsal gezinme menüsü */
+.site-header{z-index:1200;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.site-header nav{display:flex;align-items:center;gap:5px;margin-left:auto}
+.nav-group{position:relative}
+.nav-group-toggle{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#dceeff;font:inherit;font-size:13px;cursor:pointer}
+.nav-group-toggle:hover,.nav-group.is-open>.nav-group-toggle{background:#12324d;border-color:#285a79;color:#82dcff}
+.nav-dropdown{display:none;position:absolute;top:calc(100% + 9px);left:0;min-width:230px;padding:8px;border:1px solid #315a77;border-radius:13px;background:#091a2c;box-shadow:0 18px 45px #0009;z-index:1500}
+.nav-group.is-open .nav-dropdown{display:grid;gap:3px}
+.nav-dropdown a{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:8px;color:#d8eafa;font-size:13px;text-decoration:none}
+.nav-dropdown a:hover{background:#143650;color:#83ddff}
+.nav-dropdown small{color:#76b9d9}
+.mobile-nav-toggle{display:none;border:1px solid #376887;border-radius:9px;background:#102b43;color:#eaf8ff;padding:10px 13px;font-weight:700}
+@media(max-width:900px){
+.site-header{display:flex;gap:10px}.header-clock{margin-left:auto}
+.mobile-nav-toggle{display:block}
+.site-header nav{display:none;order:5;flex:1 0 100%;width:100%;margin:0;padding:10px 0 4px;align-items:stretch;flex-direction:column;gap:5px}
+.site-header nav.is-open{display:flex}
+.site-header nav>a,.nav-group-toggle{width:100%;text-align:left;justify-content:space-between}
+.nav-dropdown{position:static;margin:4px 0 6px 10px;box-shadow:none;min-width:0}
+.nav-group{width:100%}
+}
+@media(min-width:901px){.site-header nav{flex-wrap:wrap}.nav-dropdown{max-height:70vh;overflow:auto}}
+
+
+/* Üye oturumu: ana sayfa bağlantısı ve hesap menüsü ortak üst menünün sağında. */
+.header-member-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.header-member-actions[hidden]{display:none!important}
+.header-home-button{border:1px solid #3c7196;border-radius:8px;background:#112d49;color:#dff4ff;padding:9px 12px;cursor:pointer;font-size:12px;white-space:nowrap}
+.header-member-actions .member-profile-menu{margin:0!important;order:0!important}
+.header-member-actions .member-profile-trigger{white-space:nowrap}
+.member-sidebar-brand{position:relative}
+.member-sidebar-brand .member-menu-toggle{flex:0 0 38px;width:38px;height:38px;padding:0}
+body.member-session-active #memberPanel .member-topbar{display:none!important}
+@media(max-width:700px){
+ .header-member-actions{gap:5px}
+ .header-home-button{padding:7px 8px;font-size:11px}
+ .header-member-actions .member-profile-trigger-label{display:none}
+ .header-member-actions .member-profile-trigger{padding:4px}
+}
+
+
+/* Responsive layout stabilization: final overrides for conflicting legacy rules */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+p,h1,h2,h3,h4,a,button,label{overflow-wrap:anywhere}
+section{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{min-width:0}
+.hero{padding-left:clamp(18px,5vw,72px);padding-right:clamp(18px,5vw,72px)}
+.hero p,.section-desc{width:min(100%,720px)}
+.site-header{width:100%;min-width:0;min-height:64px;padding:9px clamp(12px,3vw,38px)!important;gap:12px!important}
+.site-header .logo{min-width:0}
+.site-header .header-clock{margin-left:auto;min-width:0}
+.site-header .mobile-nav-toggle{flex:0 0 auto;white-space:nowrap}
+.site-header #corporateNav{box-sizing:border-box}
+.site-header #corporateNav .nav-group{width:100%;min-width:0}
+.site-header #corporateNav .nav-dropdown{position:static!important;max-height:none!important;min-width:0!important;width:100%;margin:4px 0 6px!important;box-shadow:none!important}
+.site-header #corporateNav .nav-group.is-open>.nav-dropdown{display:grid!important}
+.home-dashboard,.home-clock-panel,.animated-showcase{width:min(100% - 32px,1120px);min-width:0}
+.home-clock-panel{grid-template-columns:minmax(0,1fr) minmax(0,350px)}
+.home-clock-copy,.clock-face-wrap{min-width:0}
+.content-modal.modal-open{box-sizing:border-box;width:100%;max-width:100%;overflow-x:hidden}
+.auth-section.modal-open{box-sizing:border-box}
+.auth-card{min-width:0}
+#memberPanel.member-workspace{min-width:0}
+.member-main{min-width:0}
+.member-view{width:100%;min-width:0}
+.member-view input,.member-view textarea,.member-view select{max-width:100%}
+@media(max-width:760px){
+ body>header.site-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:8px!important;padding:8px 12px!important}
+ .site-header .logo{font-size:15px!important;gap:7px!important}
+ .site-header .logo .symbol{width:34px!important;height:34px!important}
+ .site-header .header-clock{grid-column:2;grid-row:1;margin:0!important;padding:3px 6px!important;gap:5px!important}
+ .site-header .header-clock svg{width:32px!important;height:32px!important;flex-basis:32px!important}
+ .site-header .header-clock-text{min-width:0!important}
+ .site-header .header-clock-text strong{font-size:13px!important}
+ .site-header .header-clock-text small,.site-header .header-clock-text>span{display:none!important}
+ .site-header .mobile-nav-toggle{grid-column:3;grid-row:1;padding:8px 10px!important;font-size:12px!important}
+ .site-header #corporateNav{top:calc(100% + 6px)!important;right:0!important;left:0!important;width:100%!important;max-height:calc(100dvh - 75px)!important}
+ .hero{padding:52px 18px 42px!important;text-align:center!important}
+ .hero h1{font-size:clamp(34px,10vw,52px)!important;line-height:1.12}
+ .hero p{font-size:15px!important;line-height:1.7!important}
+ section{padding:48px 16px!important}
+ .home-dashboard,.home-clock-panel,.animated-showcase{width:calc(100% - 28px)!important}
+ .home-clock-panel{grid-template-columns:minmax(0,1fr)!important;margin-top:32px!important;padding:22px 16px!important}
+ .clock-face-wrap{grid-row:1;width:min(72vw,250px)!important}
+ .home-clock-copy{text-align:center}
+ .site-map-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .account-hub-shortcuts{grid-template-columns:1fr!important}
+ .member-sidebar{width:min(280px,85vw);flex-basis:min(280px,85vw)}
+ .member-main{padding-left:12px!important;padding-right:12px!important}
+ .member-view h2{font-size:22px}
+ .auth-section.modal-open{padding:66px 12px 20px!important}
+ .auth-section.modal-open .auth-card{width:100%;max-width:480px;padding:20px!important}
+}
+@media(max-width:420px){
+ .site-header .logo{font-size:13px!important}
+ .site-header .logo .symbol{width:30px!important;height:30px!important}
+ .site-header .header-clock{display:none!important}
+ .site-header{grid-template-columns:minmax(0,1fr) auto!important}
+ .site-header .mobile-nav-toggle{grid-column:2}
+ .site-map-links{grid-template-columns:1fr!important}
+ .hero-primary-actions .btn,.hero-actions .btn{width:100%;margin-left:0;margin-right:0}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .site-header{gap:9px!important}
+ .site-header .logo{font-size:16px!important}
+ .site-header .header-clock svg{width:38px!important;height:38px!important;flex-basis:38px!important}
+ .site-header .header-clock-text{min-width:0!important}
+ .home-clock-panel{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+}
+
+
+/* Mobil menü kapatma kontrolü: açık menünün içinde görünür kapatma düğmesi. */
+.site-header #corporateNav .corporate-nav-close{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ width:100%!important;padding:10px 12px!important;margin:0 0 5px!important;
+ border:1px solid #376887!important;border-radius:9px!important;
+ background:#102b43!important;color:#9cdefb!important;
+ font:600 13px Arial,sans-serif!important;cursor:pointer!important;
+}
+.site-header #corporateNav .corporate-nav-close:active{background:#1a4c6b!important}
+
+/* Menü native details/summary ile çalışır; JavaScript bağımlılığı yoktur. */
+.site-header .corporate-nav-menu{position:relative!important;display:block!important;margin-left:auto!important;flex:0 0 auto!important}
+.site-header .corporate-nav-menu>.mobile-nav-toggle{list-style:none!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;min-width:86px!important;padding:10px 16px!important;cursor:pointer!important;user-select:none!important}
+.site-header .corporate-nav-menu>.mobile-nav-toggle::-webkit-details-marker{display:none!important}
+.site-header .corporate-nav-menu>#corporateNav{display:none!important}
+.site-header .corporate-nav-menu[open]>#corporateNav{display:flex!important}
+.site-header .corporate-nav-menu>#corporateNav .corporate-nav-close{display:none!important}
+@media(max-width:760px){
+ body>header.site-header{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+ .site-header .corporate-nav-menu{order:3!important;width:100%!important;margin:0!important}
+ .site-header .corporate-nav-menu>.mobile-nav-toggle{width:auto!important;margin-left:auto!important}
+ .site-header .corporate-nav-menu>#corporateNav{position:static!important;width:100%!important;max-height:calc(100dvh - 130px)!important;overflow-y:auto!important;margin-top:8px!important}
+}
+
+/* Üst menü yerleşimi: menü solda, saat en sağda; native açılır-kapanır davranışı korunur. */
+body>header.site-header{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,2vw,20px)!important;
+}
+body>header.site-header>.corporate-nav-menu{
+ order:1!important;flex:0 0 auto!important;margin:0 auto 0 0!important;
+}
+body>header.site-header>.logo{
+ order:2!important;flex:0 1 auto!important;min-width:0!important;
+}
+body>header.site-header>.header-clock{
+ order:3!important;flex:0 0 auto!important;margin-left:auto!important;
+}
+body>header.site-header>.corporate-nav-menu>.mobile-nav-toggle{
+ list-style:none!important;white-space:nowrap!important;
+}
+body>header.site-header>.corporate-nav-menu>.mobile-nav-toggle::marker,
+body>header.site-header>.corporate-nav-menu>.mobile-nav-toggle::-webkit-details-marker{display:none!important;content:""!important}
+body>header.site-header>.corporate-nav-menu>#corporateNav{
+ top:calc(100% + 8px)!important;left:0!important;right:auto!important;
+}
+@media(max-width:760px){
+ body>header.site-header{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;gap:7px!important;padding:8px 10px!important;
+ }
+ body>header.site-header>.corporate-nav-menu{order:1!important;flex:0 0 auto!important;width:auto!important;margin:0!important}
+ body>header.site-header>.logo{order:2!important;flex:1 1 auto!important;min-width:0!important;gap:5px!important}
+ body>header.site-header>.logo>span:last-child{font-size:clamp(10px,2.7vw,13px)!important;white-space:nowrap!important}
+ body>header.site-header>.header-clock{
+  order:3!important;flex:0 0 auto!important;margin:0 0 0 auto!important;
+  transform:none!important;max-width:clamp(112px,34vw,150px)!important;
+  padding:4px 6px!important;gap:5px!important;
+ }
+ body>header.site-header>.header-clock svg{width:clamp(25px,7vw,34px)!important;height:clamp(25px,7vw,34px)!important;flex:0 0 auto!important}
+ body>header.site-header>.header-clock .header-clock-text strong{font-size:clamp(10px,2.8vw,13px)!important}
+ body>header.site-header>.header-clock .header-clock-text small,
+ body>header.site-header>.header-clock .header-clock-text span{font-size:8px!important}
+ body>header.site-header>.corporate-nav-menu>#corporateNav{
+  position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:auto!important;
+  width:min(340px,calc(100vw - 20px))!important;max-height:calc(100dvh - 110px)!important;
+ }
+}
+@media(max-width:380px){
+ body>header.site-header>.logo>span:last-child{display:none!important}
+ body>header.site-header>.header-clock{max-width:clamp(112px,39vw,145px)!important}
+}
+
+/* Seheriz tanıtım alanı — ana sayfanın mevcut akışını bozmayan bağımsız kart. */
+.seheriz-feature{max-width:1060px;margin:26px auto 0;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;border:1px solid rgba(87,190,235,.38);border-radius:20px;background:radial-gradient(ellipse at 8% 50%,rgba(39,122,170,.24),transparent 42%),linear-gradient(125deg,#102c49,#0b1d34 72%);box-shadow:0 16px 38px rgba(0,0,0,.16)}
+.seheriz-mark{width:66px;height:66px;display:grid;place-items:center;border-radius:19px;border:1px solid rgba(113,215,255,.45);background:linear-gradient(145deg,#174a6a,#0a223b);color:#a5e7ff;font-size:38px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 24px #0003}
+.seheriz-copy{min-width:0}.seheriz-kicker{color:#83d9fa;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.seheriz-copy h2{margin:7px 0 5px;color:#f1f9ff;font-size:clamp(21px,3vw,29px);letter-spacing:-.6px}.seheriz-copy h2 span{color:#6bd0fa}
+.seheriz-copy p{max-width:620px;margin:0;color:#bfd2e3;font-size:14px;line-height:1.7}
+.seheriz-status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 11px;border:1px solid rgba(77,211,177,.25);border-radius:999px;background:rgba(20,91,79,.2);color:#b8f4df;font-size:11px;font-weight:700}
+.seheriz-status span{width:7px;height:7px;border-radius:50%;background:#54d9ae;box-shadow:0 0 10px #54d9ae}
+.seheriz-side-note{padding-left:18px;border-left:1px solid rgba(116,183,219,.22);color:#a9c5d9;font-size:12px;line-height:1.7;text-align:right;white-space:nowrap}.seheriz-side-note strong{color:#dff5ff}
+@media(max-width:760px){.seheriz-feature{grid-template-columns:auto minmax(0,1fr);gap:13px;margin:20px 16px 0;padding:17px;border-radius:16px}.seheriz-mark{width:50px;height:50px;border-radius:14px;font-size:30px}.seheriz-copy h2{font-size:22px}.seheriz-copy p{font-size:13px}.seheriz-side-note{grid-column:1/-1;padding:10px 0 0;border-left:0;border-top:1px solid rgba(116,183,219,.22);text-align:left;white-space:normal}}
+
+/* Final mobile layout repair: one consistent header and fluid page sizing. */
+@media(max-width:760px){
+ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ body{margin:0!important}
+ body>header.site-header{
+  position:relative!important;box-sizing:border-box!important;
+  display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;
+  grid-template-rows:auto!important;align-items:center!important;
+  gap:7px!important;width:100%!important;max-width:100%!important;
+  padding:8px 10px!important;overflow:visible!important;
+ }
+ body>header.site-header>.corporate-nav-menu{
+  grid-column:1!important;grid-row:1!important;order:initial!important;
+  position:relative!important;width:auto!important;min-width:0!important;
+  margin:0!important;justify-self:start!important;z-index:1002!important;
+ }
+ body>header.site-header>.corporate-nav-menu>.mobile-nav-toggle{
+  box-sizing:border-box!important;min-width:0!important;min-height:38px!important;
+  padding:8px 10px!important;font-size:12px!important;white-space:nowrap!important;
+ }
+ body>header.site-header>.logo{
+  grid-column:2!important;grid-row:1!important;order:initial!important;
+  display:flex!important;align-items:center!important;gap:5px!important;
+  min-width:0!important;max-width:100%!important;overflow:hidden!important;
+  font-size:clamp(10px,3.2vw,14px)!important;white-space:nowrap!important;
+ }
+ body>header.site-header>.logo .symbol{width:clamp(25px,7vw,32px)!important;height:clamp(25px,7vw,32px)!important;flex:0 0 auto!important}
+ body>header.site-header>.header-clock{
+  grid-column:3!important;grid-row:1!important;order:initial!important;
+  display:flex!important;align-items:center!important;justify-self:end!important;
+  width:auto!important;max-width:clamp(88px,28vw,132px)!important;
+  min-width:0!important;margin:0!important;padding:3px 5px!important;
+  gap:4px!important;transform:none!important;overflow:hidden!important;
+ }
+ body>header.site-header>.header-clock svg{width:clamp(21px,6vw,29px)!important;height:clamp(21px,6vw,29px)!important;flex:0 0 auto!important}
+ body>header.site-header>.header-clock-text{min-width:0!important;overflow:hidden!important}
+ body>header.site-header>.header-clock-text strong{display:block!important;font-size:clamp(9px,2.8vw,12px)!important;white-space:nowrap!important}
+ body>header.site-header>.header-clock-text small,
+ body>header.site-header>.header-clock-text>span{display:none!important}
+ body>header.site-header>.corporate-nav-menu>#corporateNav{
+  position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:auto!important;
+  width:min(320px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;
+  max-height:calc(100dvh - 90px)!important;overflow-y:auto!important;
+  box-sizing:border-box!important;z-index:1003!important;
+ }
+ .hero{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:38px 16px!important}
+ .hero h1{font-size:clamp(28px,8vw,42px)!important;overflow-wrap:anywhere!important}
+ .hero p{max-width:100%!important;overflow-wrap:anywhere!important}
+ body>main,main,.home-dashboard,.home-clock-panel,.animated-showcase{
+  box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
+ }
+ .home-dashboard,.home-clock-panel,.animated-showcase{width:calc(100% - 24px)!important;margin-left:auto!important;margin-right:auto!important}
+ .home-clock-panel{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:18px 12px!important}
+ .clock-face-wrap{width:min(68vw,220px)!important;max-width:100%!important;margin-inline:auto!important}
+ .home-clock-copy{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+ .seheriz-feature{box-sizing:border-box!important;width:calc(100% - 24px)!important;max-width:100%!important;margin:18px auto 0!important;grid-template-columns:44px minmax(0,1fr)!important;gap:11px!important}
+ .seheriz-mark{width:44px!important;height:44px!important;font-size:26px!important}
+ .seheriz-copy,.seheriz-copy p{min-width:0!important;overflow-wrap:anywhere!important}
+ section{box-sizing:border-box!important;max-width:100%!important}
+ img,video,iframe,canvas,table{max-width:100%!important}
+ input,textarea,select{box-sizing:border-box!important;max-width:100%!important}
+}
+@media(max-width:380px){
+ body>header.site-header{grid-template-columns:max-content minmax(0,1fr) max-content!important;gap:4px!important;padding-inline:6px!important}
+ body>header.site-header>.corporate-nav-menu>.mobile-nav-toggle{padding:7px!important;font-size:11px!important}
+ body>header.site-header>.logo>span:last-child{display:none!important}
+ body>header.site-header>.header-clock{max-width:94px!important}
+ body>header.site-header>.header-clock svg{width:21px!important;height:21px!important}
+ .seheriz-feature{padding:13px!important}
+}
+</style>
+<link rel="stylesheet" href="/assets/site-shell.css?v=8">
+
+<style id="corporate-menu-final-fix">
+/* Ana menü: bu kurallar site-shell.css yüklendikten sonra uygulanır. */
+.site-header details.corporate-nav-menu{position:relative!important;display:block!important;flex:0 0 auto!important;z-index:1300!important}
+.site-header details.corporate-nav-menu>summary.mobile-nav-toggle{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;z-index:1302!important;min-height:42px!important;
+ padding:10px 15px!important;border:1px solid #376887!important;border-radius:9px!important;
+ background:#102b43!important;color:#eaf8ff!important;font:700 13px Arial,sans-serif!important;
+ cursor:pointer!important;pointer-events:auto!important;list-style:none!important;
+}
+.site-header details.corporate-nav-menu>summary::-webkit-details-marker{display:none!important}
+.site-header details.corporate-nav-menu:not([open])>#corporateNav{display:none!important}
+.site-header details.corporate-nav-menu[open]>#corporateNav{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:auto!important;
+ width:min(340px,calc(100vw - 20px))!important;max-height:calc(100dvh - 100px)!important;
+ overflow-y:auto!important;padding:9px!important;margin:0!important;
+ background:#091a2c!important;border:1px solid #315a77!important;border-radius:13px!important;
+ box-shadow:0 18px 45px #0009!important;z-index:1301!important;
+}
+.site-header details.corporate-nav-menu[open]>#corporateNav>a{
+ display:flex!important;width:100%!important;min-height:40px!important;
+ align-items:center!important;padding:10px 12px!important;white-space:normal!important;
+}
+@media(max-width:760px){
+ .site-header details.corporate-nav-menu[open]>#corporateNav{
+  left:0!important;right:auto!important;width:min(320px,calc(100vw - 20px))!important;
+  max-height:calc(100dvh - 90px)!important;
+ }
+}
+</style>
+<style id="homepage-layout-repair">
+/* Üye paneli, sabit kurumsal üst başlığın üzerinde açılır. */
+body.member-session-active #uyelik.modal-open{z-index:1300!important}
+body.member-session-active #memberPanel{position:relative;z-index:1301}
+/* Ana sayfa kendi kurumsal başlığını kullanır; ortak iç sayfa menüsü burada gizlidir. */
+body{padding:0!important;padding-left:0!important;padding-top:0!important;overflow-x:hidden}
+body>.tm-sidebar,body>.tm-topbar,body>.tm-overlay{display:none!important}
+body>header.site-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;width:100%;z-index:1200!important;margin:0;transform:none}
+.site-header nav{display:flex!important;flex:1 1 auto;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;min-width:0}
+.site-header nav>a,.site-header .nav-group-toggle{font-size:12px}
+.site-header .nav-group{position:relative}
+.site-header .nav-dropdown{display:none}
+.site-header .nav-group.is-open .nav-dropdown{display:grid}
+@media(max-width:1100px){
+ .site-header{gap:10px;padding:10px 16px}
+ .site-header .logo{font-size:16px}
+ .header-clock{gap:6px;padding:4px 7px}
+ .header-clock svg{width:42px;height:42px;flex-basis:42px}
+ .header-clock-text{min-width:88px}
+ .header-clock-text strong{font-size:15px}
+ .site-header nav{gap:3px}
+ .site-header nav>a,.site-header .nav-group-toggle{padding:8px 9px;font-size:11px}
+}
+@media(max-width:760px){
+ body>header.site-header{display:flex;flex-wrap:wrap;min-height:0;padding:9px 12px;gap:8px}
+ .site-header .logo{font-size:15px}
+ .header-clock{margin-left:auto}
+ .mobile-nav-toggle{display:block!important}
+ .site-header nav>a,.site-header .nav-group-toggle{width:100%;text-align:left;justify-content:space-between}
+ .site-header .nav-group{width:100%}
+ .site-header .nav-dropdown{position:static;min-width:0;margin:4px 0 6px 10px;box-shadow:none}
+ .hero{padding:55px 18px 42px}
+ .home-dashboard{grid-template-columns:1fr;margin-top:30px}
+ .home-clock-panel{grid-template-columns:1fr;text-align:center}
+ .clock-face-wrap{grid-row:1;width:min(75vw,280px)}
+ .clock-local-note{justify-content:center}
+}
+
+/* Üye hesabı kimliği üst çubuğun en sağında sabitlenir. */
+body.member-session-active #memberPanel .member-topbar{
+ display:flex!important;align-items:center!important;width:100%!important;
+}
+body.member-session-active #memberPanel .member-topbar>div:first-of-type{
+ flex:1 1 auto!important;min-width:0!important;
+}
+body.member-session-active #memberPanel .member-home-link{margin-left:auto!important;flex:0 0 auto!important}
+body.member-session-active #memberPanel .member-profile-menu{
+ margin-left:auto!important;flex:0 0 auto!important;
+ order:10!important;
+}
+body.member-session-active #memberPanel .member-profile-trigger{
+ justify-content:flex-end!important;white-space:nowrap!important;
+}
+@media(max-width:700px){
+ body.member-session-active #memberPanel .member-profile-menu{margin-left:auto!important}
+}
+
+/* Üye paneli üst alanı: Google benzeri sade, tek satırlı ve alçak gezinme çubuğu. */
+body.member-session-active>header.site-header{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ min-height:48px!important;height:auto!important;padding:4px 20px!important;
+ gap:14px!important;overflow:visible!important;
+}
+body.member-session-active>header.site-header .logo{
+ flex:0 0 auto!important;font-size:14px!important;letter-spacing:.4px!important;gap:7px!important;
+}
+body.member-session-active>header.site-header .logo .symbol{
+ width:30px!important;height:30px!important;font-size:16px!important;
+}
+body.member-session-active>header.site-header .header-clock{
+ flex:0 0 auto!important;display:flex!important;align-items:center!important;
+ padding:0!important;margin:0!important;border:0!important;background:transparent!important;
+ box-shadow:none!important;gap:0!important;
+}
+body.member-session-active>header.site-header .header-clock svg{display:none!important}
+body.member-session-active>header.site-header .header-clock-text{min-width:0!important}
+body.member-session-active>header.site-header .header-clock-text strong{font-size:12px!important}
+body.member-session-active>header.site-header .header-clock-text small{display:none!important}
+body.member-session-active>header.site-header .header-clock-text>span{display:none!important}
+body.member-session-active>header.site-header nav{
+ display:flex!important;flex:1 1 auto!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:flex-end!important;gap:2px!important;
+ min-width:0!important;overflow:visible!important;
+ padding:0!important;margin:0!important;
+}
+body.member-session-active>header.site-header .nav-group{position:relative!important;overflow:visible!important;flex:0 0 auto!important}
+body.member-session-active>header.site-header .nav-dropdown{
+ position:absolute!important;top:100%!important;left:0!important;z-index:10050!important;
+ display:none;min-width:210px;max-height:min(70vh,520px);overflow-y:auto!important;
+ background:#0c1d31!important;border:1px solid #345a78!important;border-radius:10px!important;
+ box-shadow:0 14px 35px #0009!important;padding:8px!important;
+}
+body.member-session-active>header.site-header .nav-group.is-open>.nav-dropdown{display:block!important}
+body.member-session-active>header.site-header .nav-dropdown a{
+ display:block!important;padding:10px 12px!important;font-size:12px!important;
+ white-space:normal!important;border-radius:7px!important;
+}
+body.member-session-active>header.site-header nav a,
+body.member-session-active>header.site-header nav .nav-group-toggle{
+ white-space:nowrap!important;padding:7px 9px!important;font-size:11px!important;
+ border-radius:7px!important;
+}
+@media(max-width:900px){
+ body.member-session-active>header.site-header{padding:4px 10px!important;gap:8px!important}
+ body.member-session-active>header.site-header .logo{font-size:12px!important}
+ body.member-session-active>header.site-header .logo .symbol{width:27px!important;height:27px!important}
+ body.member-session-active>header.site-header .header-clock{display:none!important}
+ body.member-session-active>header.site-header .mobile-nav-toggle{padding:6px 9px!important;font-size:11px!important}
+ body.member-session-active>header.site-header nav{gap:1px!important}
+ body.member-session-active>header.site-header nav a,
+ body.member-session-active>header.site-header nav .nav-group-toggle{padding:6px 7px!important;font-size:10px!important}
+}
+@media(max-width:700px){
+ body.member-session-active>header.site-header{
+  display:grid!important;grid-template-columns:1fr auto!important;
+  min-height:0!important;padding:5px 9px!important;gap:5px!important;
+ }
+ body.member-session-active>header.site-header .mobile-nav-toggle{grid-column:2;grid-row:1}
+ body.member-session-active>header.site-header nav{
+  grid-column:1/-1!important;grid-row:2!important;justify-content:flex-start!important;
+ }
+}
+
+/* Üye panelinde logo ve analog saat kemeri saydamlaşır; içerik ve menüler görünür kalır. */
+body.member-session-active>header.site-header{
+ background:rgba(8,23,41,.14)!important;
+ border-bottom-color:rgba(85,207,255,.12)!important;
+ box-shadow:none!important;
+ backdrop-filter:blur(3px)!important;
+}
+body.member-session-active>header.site-header .header-clock{
+ background:rgba(16,45,73,.12)!important;
+ border-color:rgba(44,102,137,.22)!important;
+ box-shadow:none!important;
+}
+body.member-session-active>header.site-header .logo,
+body.member-session-active>header.site-header .header-clock-text{
+ text-shadow:0 1px 5px #000b;
+}
+
+/* 2026-12-19: Üst kutular ile saat kemeri arasındaki boşluk */
+.home-dashboard{position:relative;z-index:1;transform:none!important}
+.home-clock-panel{
+ position:relative!important;
+ z-index:0;
+ clear:both;
+ margin-top:64px!important;
+ transform:translateY(1px);
+}
+@media(max-width:760px){
+ .home-clock-panel{margin-top:42px!important;transform:translateY(1px)}
+}
+
+
+/* Unified account center: registration, premium information and admin entry */
+.account-hub-shortcuts{width:min(920px,100%);margin:0 auto 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.account-hub-tile{min-width:0;min-height:118px;padding:18px 16px;border:1px solid #315b7b;border-radius:16px;background:linear-gradient(145deg,#142f4b,#0c1d32);color:#f3f9ff;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:7px;transition:transform .18s,border-color .18s,background .18s}
+.account-hub-tile:hover{transform:translateY(-2px);border-color:#62cfff;background:linear-gradient(145deg,#1a4263,#10243c)}
+.account-hub-tile>span{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#1a5273;color:#8be0ff;font-size:18px}
+.account-hub-tile strong{font-size:14px}.account-hub-tile small{color:#a9c1d6;font-size:12px;line-height:1.5}
+.account-hub-premium{width:min(920px,100%);margin:0 auto 22px;padding:20px 22px;border:1px solid #705b9b;border-radius:16px;background:linear-gradient(120deg,#1c2545,#172b42);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.account-hub-premium[hidden]{display:none}
+.account-hub-premium h3{margin:10px 0 6px;color:#e9e3ff}.account-hub-premium p{margin:0;color:#c3cde0;line-height:1.7;font-size:13px}
+.account-hub-back{flex:0 0 auto;padding:11px 14px;border:1px solid #7463a4;border-radius:10px;background:#30294d;color:#fff;cursor:pointer}
+body.member-session-active #accountHubShortcuts,body.member-session-active #accountHubPremium{display:none!important}
+@media(max-width:680px){.account-hub-shortcuts{grid-template-columns:1fr;gap:9px}.account-hub-tile{min-height:0;padding:14px;display:grid;grid-template-columns:34px 1fr;column-gap:11px}.account-hub-tile>span{grid-row:span 2}.account-hub-tile small{grid-column:2}.account-hub-premium{align-items:stretch;flex-direction:column;padding:17px}.account-hub-back{width:100%}}
+
+/* Tek açılır menü: bağlantılar tek listede, ana sayfaya dönüş logo üzerinden. */
+.site-header{position:relative!important}
+.site-header .mobile-nav-toggle{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+ border:1px solid #3d789d;border-radius:11px;padding:11px 16px;
+ background:linear-gradient(135deg,#123c5c,#0d2942);color:#eaf8ff;
+ font-weight:700;cursor:pointer;box-shadow:0 8px 22px #0003;
+}
+.site-header #corporateNav{
+ display:none!important;position:absolute!important;top:calc(100% + 10px)!important;
+ right:clamp(12px,4vw,58px)!important;left:auto!important;z-index:1600!important;
+ width:min(340px,calc(100vw - 24px))!important;max-height:min(72vh,620px)!important;
+ overflow:auto!important;padding:10px!important;margin:0!important;
+ border:1px solid #356482!important;border-radius:16px!important;
+ background:rgba(7,23,40,.98)!important;box-shadow:0 22px 55px #000b!important;
+ backdrop-filter:blur(18px)!important;flex-direction:column!important;
+ align-items:stretch!important;gap:3px!important;
+}
+.site-header #corporateNav.is-open{display:flex!important}
+.site-header #corporateNav>a{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;padding:12px 13px!important;margin:0!important;
+ border:1px solid transparent!important;border-radius:9px!important;
+ color:#e2f2ff!important;font-size:13px!important;font-weight:500!important;
+ white-space:normal!important;background:transparent!important;
+}
+.site-header #corporateNav>a:hover{background:#143a57!important;border-color:#2c6689!important;color:#8cddff!important}
+.site-header #corporateNav>a.nav-button{margin-top:5px!important;background:linear-gradient(100deg,#138cc9,#37bff3)!important;color:#fff!important;font-weight:700!important}
+.site-header #corporateNav .header-member-actions{padding:8px 5px}
+@media(max-width:760px){
+ body>header.site-header{display:flex!important;flex-wrap:wrap!important}
+ .site-header .mobile-nav-toggle{margin-left:auto}
+ .site-header #corporateNav{right:0!important;left:0!important;top:calc(100% + 7px)!important;width:100%!important}
+ .site-header .header-clock{margin-left:auto}
+}
+</style>
+<link rel="stylesheet" href="/assets/home-refresh.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+<a class="logo" href="#anasayfa" onclick="goHome(event)">
+<span class="symbol">T</span>
+<span>TEKNOMB <span>SOFT</span></span>
+</a>
+<div class="header-clock" aria-label="Canlı saat">
+<svg viewBox="0 0 100 100" role="img" aria-label="Analog saat">
+<circle cx="50" cy="50" r="46" fill="#0a1c30" stroke="#55cfff" stroke-width="2"/>
+<g id="headerClockTicks" stroke="#bcefff" stroke-width="1.5" stroke-linecap="round"></g>
+<path id="headerHourHand" d="M50 50 L50 29" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<path id="headerMinuteHand" d="M50 50 L50 17" stroke="#8cddff" stroke-width="2.5" stroke-linecap="round"/>
+<path id="headerSecondHand" d="M50 54 L50 12" stroke="#ffbd78" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="3" fill="#e8fbff"/>
+</svg>
+<div class="header-clock-text"><strong id="headerClockDigital">00:00:00</strong><small id="headerClockDate">Tarih yükleniyor...</small><span><i></i> Canlı saat</span></div>
+</div>
+<details class="corporate-nav-menu">
+<summary class="mobile-nav-toggle">Menü</summary>
+<nav id="corporateNav" aria-label="Site bağlantıları">
+<a href="/hakkimizda.html">Hakkımızda</a>
+<a href="/yazilim.html">Yazılım ve Web Çözümleri</a>
+<a href="/mobil-uygulamalar.html">Mobil Uygulamalar</a>
+<a href="/yapay-zeka.html">Yapay Zekâ</a>
+<a href="/dijital-merkez.html">Dijital Merkez</a>
+<a href="/site-kurucu.html">Site Kurucu</a>
+<a href="/gelir-gider.html">Gelir-Gider Takibi</a>
+<a href="/drive.html">TeknoMB Drive</a>
+<a href="/gazete.html">MB Gazetesi</a>
+<a href="/mb-radyo.html">MB Radyo <small>Yakında</small></a>
+<a href="/mb-kanal.html">MB Kanal <small>Yakında</small></a>
+<a href="/gizlilik.html">Gizlilik Politikası</a>
+<a href="/kullanim-kosullari.html">Kullanım Koşulları</a>
+<a href="/calisma-surecimiz.html">Çalışma Sürecimiz</a>
+<a href="#iletisim" onclick="openSectionModal('iletisim',event)">İletişim</a>
+<a class="nav-button account-hub-nav" id="headerMemberLink" href="#uyelik" onclick="openMemberLogin(event)">Hesap Merkezi</a>
+<div class="header-member-actions" id="headerMemberActions" hidden>
+  <div class="member-profile-menu" id="memberProfileMenu">
+        <button type="button" class="member-profile-trigger" onclick="toggleMemberProfileMenu()" aria-label="Profil menüsünü aç" aria-expanded="false">
+          <img id="memberAvatarImage" alt="" hidden>
+          <span id="memberAvatarInitials">Ü</span>
+          <span class="member-profile-trigger-label">Hesabım</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="member-profile-dropdown" id="memberProfileDropdown" hidden>
+          <div class="member-profile-summary"><strong id="memberMenuName">Üye</strong><small id="memberMenuEmail"></small></div>
+          <button type="button" onclick="document.getElementById('memberAvatarFile').click();toggleMemberProfileMenu(false)">Profil fotoğrafı yükle</button>
+          <button type="button" onclick="memberNavigate('profile');toggleMemberProfileMenu(false)">Profil ayarları</button>
+          <button type="button" onclick="memberNavigate('account');toggleMemberProfileMenu(false)">Hesap güvenliği</button>
+          <button type="button" class="member-profile-logout" onclick="toggleMemberProfileMenu(false);logout()">Güvenli çıkış</button>
+        </div>
+        <input id="memberAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadMemberAvatar(event)">
+      </div>
+</div>
+</nav>
+</details>
+</header>
+
+<div id="adminDrawer" class="admin-drawer" aria-hidden="true">
+  <div class="admin-drawer-backdrop" onclick="closeAdminPanel()"></div>
+  <section class="admin-drawer-panel" role="dialog" aria-modal="true" aria-label="Yönetici giriş paneli">
+    <div class="admin-drawer-bar"><strong>TEKNOMB SOFT · YÖNETİM</strong><button type="button" onclick="closeAdminPanel()" aria-label="Yönetici panelini kapat">×</button></div>
+    <iframe id="adminFrame" title="TeknoMB Soft yönetici paneli" src="about:blank" loading="lazy"></iframe>
+  </section>
+</div>
+<main>
+<div class="hero" id="anasayfa">
+<div class="hero-intro">
+<div class="tag">TEKNOMB SOFT · DİJİTAL ÜRÜNLER VE TEKNOLOJİ</div>
+<h1>Fikirleri <span>geleceğe</span><br>taşıyoruz.</h1>
+<p>Yazılım, mobil teknolojiler, yapay zekâ ve dijital medya alanlarında kullanıcı odaklı deneyimler geliştiriyoruz. TeknoMB Soft’un dijital dünyasını keşfedin.</p>
+<div class="hero-primary-actions"><button class="btn" type="button" onclick="openSectionModal(\'hizmetler\',event)">Hizmetleri Keşfet <span aria-hidden="true">↗</span></button><a class="btn secondary" href="/hakkimizda.html">Bizi tanıyın</a><a class="hero-text-link" href="/gazete.html">MB Gazetesi <span aria-hidden="true">→</span></a></div>
+<div class="hero-proof"><span><i></i> Mobil uyumlu deneyim</span><span><i></i> Güvenliğe önem veren yaklaşım</span><span><i></i> Sürekli gelişen projeler</span></div>
+</div>
+<div class="home-dashboard">
+ <div class="home-member-box"><h2>TeknoMB Soft'a Katıl</h2><p>Ücretsiz hesabını oluştur veya mevcut hesabınla giriş yap.</p><div class="hero-actions"><button class="btn" type="button" onclick="openSectionModal('hizmetler')">Hizmetleri Keşfet</button><button class="btn secondary" type="button" onclick="openMemberLogin()">Üye Girişi</button></div></div>
+ </div>
+ <section class="seheriz-feature" aria-labelledby="seheriz-title">
+  <div class="seheriz-mark" aria-hidden="true">☾</div>
+  <div class="seheriz-copy">
+    <span class="seheriz-kicker">TEKNOMB SOFT · YENİ MOBİL UYGULAMA</span>
+    <h2 id="seheriz-title">Seheriz <span>Namaz Vakti</span></h2>
+    <p>Namaz vakitlerini takip etmeyi kolaylaştırmak için geliştirdiğimiz Seheriz, Google Play test sürecinde.</p>
+    <div class="seheriz-status"><span></span> Google Play · Test aşamasında</div>
+  </div>
+  <div class="seheriz-side-note">Manevi zamanlarınız için<br><strong>TeknoMB Soft imzasıyla</strong></div>
+</section>
+<div class="home-clock-panel" aria-label="Canlı analog saat">
+  <div class="home-clock-copy"><span class="clock-eyebrow">TEKNOMB SOFT • ZAMANIN NABZI</span><h2>Her an, <span>yeni bir başlangıç.</span></h2><p>Şu anki zamanı zarif ve canlı analog saatimizle takip et.</p><div class="clock-digital" id="homeClockDigital">00:00:00</div><div class="clock-date" id="homeClockDate">Tarih yükleniyor...</div><div class="clock-local-note"><span></span> Yerel saatine göre canlı</div></div>
+  <div class="clock-face-wrap"><div class="clock-glow"></div><svg class="clock-face" viewBox="0 0 400 400" role="img" aria-label="Canlı analog saat">
+    <defs><radialGradient id="clockMetal" cx="35%" cy="25%"><stop offset="0%" stop-color="#244c70"/><stop offset="65%" stop-color="#102a45"/><stop offset="100%" stop-color="#071526"/></radialGradient><linearGradient id="clockRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9efff"/><stop offset=".45" stop-color="#277eae"/><stop offset="1" stop-color="#d5f8ff"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="#061321" stroke="url(#clockRim)" stroke-width="5"/><circle cx="200" cy="200" r="179" fill="url(#clockMetal)" stroke="#4cbde9" stroke-opacity=".45" stroke-width="1.5"/><circle cx="200" cy="200" r="163" fill="none" stroke="#78dfff" stroke-opacity=".16"/>
+    <g id="clockTicks" stroke="#bcefff" stroke-linecap="round"></g>
+    <g id="clockNumbers" fill="#f2fbff" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="middle"></g>
+    <text x="200" y="135" fill="#77dfff" font-size="11" letter-spacing="3" text-anchor="middle">TEKNOMB</text>
+    <g id="clockHourHand" class="clock-hand"><path d="M200 218 L200 132" stroke="#effbff" stroke-width="10" stroke-linecap="round"/></g>
+    <g id="clockMinuteHand" class="clock-hand"><path d="M200 218 L200 91" stroke="#83dcff" stroke-width="6" stroke-linecap="round"/></g>
+    <g id="clockSecondHand" class="clock-hand"><path d="M200 228 L200 72" stroke="#ffbd78" stroke-width="2.5" stroke-linecap="round"/></g>
+    <circle cx="200" cy="200" r="10" fill="#dff9ff" stroke="#4cbde9" stroke-width="4"/>
+  </svg></div>
+</div>
+<nav class="site-map-box" aria-label="Ana sayfa bağlantıları">
+ <h2>Keşfet</h2>
+ <div class="site-map-links">
+  <button type="button" onclick="openSectionModal('hakkimizda')">Hakkımızda</button>
+  <button type="button" onclick="openSectionModal('hizmetler')">Çözümler</button>
+  <button type="button" onclick="openSectionModal('projeler')">Dijital Merkez</button>
+  <button type="button" onclick="openSectionModal('premium')">Premium Üyelik</button>
+  <button type="button" onclick="openSectionModal('iletisim')">İletişim</button>
+  <button type="button" onclick="openSectionModal('calisma-sureci')">Çalışma Süreci</button>
+  <button type="button" onclick="openSectionModal('erisim-bilgisi')">Üyelik Bilgileri</button>
+ </div>
+</nav>
+
+<div class="animated-showcase" aria-label="TeknoMB Soft teknoloji tanıtım animasyonu"><div class="animated-orbit"><div class="orbit-node">AI</div><div class="orbit-line"></div><div class="orbit-node">⌘</div><div class="orbit-line"></div><div class="orbit-node">▣</div><div class="orbit-line"></div><div class="orbit-node">✦</div></div><p>Yapay Zekâ · Yazılım · Mobil Teknoloji · Dijital Çözümler</p></div>
+</div>
+
+<section class="access-note content-modal" id="erisim-bilgisi">
+<h2 class="section-title">TeknoMB Soft Üyelik Sistemi</h2>
+<p class="section-desc">TeknoMB Soft; resmî dijital hizmet kısayollarını, kendi medya yayınlarını ve geliştirdiği yazılım ürünlerini tek merkezde bir araya getiren bağımsız bir teknoloji platformudur.</p>
+<a class="btn" href="#uyelik" onclick="openMemberLogin(event)">Ücretsiz Üye Ol / Giriş Yap</a>
+<p class="access-small">Hizmetlerin tanıtımını ve herkese açık içerikleri üye olmadan inceleyebilirsiniz. Kişisel özellikler için ücretsiz üyelik, gelişmiş ayrıcalıklar için Premium üyelik gerekir.</p>
+</section>
+
+<section class="about content-modal" id="hakkimizda">
+<h2 class="section-title">Hakkımızda</h2>
+<p class="section-desc">TeknoMB Soft; yazılım, yapay zekâ ve dijital ürün geliştirme alanlarına odaklanan bağımsız bir teknoloji girişimidir. Fikirleri anlaşılır, erişilebilir ve günlük hayatta işe yarayan dijital çözümlere dönüştürmek için çalışıyoruz.</p>
+<div class="cards">
+<div class="card"><div class="symbol">◎</div><h3>Amacımız</h3><p>Teknolojiyi karmaşıklaştırmadan, insanların ihtiyaçlarına cevap veren sade ve işlevsel ürünler geliştirmek.</p></div>
+<div class="card"><div class="symbol">✧</div><h3>Vizyonumuz</h3><p>Yapay zekâ ve yazılım teknolojilerindeki gelişmeleri takip ederek sürekli öğrenen ve gelişen dijital ürünler ortaya koymak.</p></div>
+<div class="card"><div class="symbol">◇</div><h3>İlkelerimiz</h3><p>Kullanıcı deneyimine, güvenliğe, şeffaf bilgilendirmeye, mobil uyumluluğa ve sürdürülebilir geliştirmeye önem vermek.</p></div>
+</div>
+</section>
+
+<section class="content-modal" id="hizmetler">
+<h2 class="section-title">Çözümler ve Çalışma Alanlarımız</h2>
+<p class="section-desc">TeknoMB Soft'un odaklandığı alanlar; fikir aşamasından tasarım ve geliştirmeye, testten yayıma hazırlığa uzanan bir çalışma yaklaşımıyla ele alınır.</p>
+<div class="cards">
+<div class="card"><div class="symbol">✦</div><h3>Yapay Zekâ Uygulamaları</h3><p>Yapay zekâ destekli yardımcılar, içerik işleme araçları ve belirli görevleri kolaylaştıran akıllı dijital deneyimler üzerine çalışıyoruz.</p></div>
+<div class="card"><div class="symbol">▣</div><h3>Android ve Mobil</h3><p>Android telefon ve tabletlerde rahat kullanılabilen, sade arayüzlü ve performans odaklı uygulamalar geliştirmeyi hedefliyoruz.</p></div>
+<div class="card"><div class="symbol">⌘</div><h3>Web Siteleri ve Platformlar</h3><p>Farklı ekranlara uyum sağlayan web sayfaları, bilgilendirme platformları ve çevrim içi kullanıcı deneyimleri tasarlıyoruz.</p></div>
+<div class="card"><div class="symbol">⚙</div><h3>İhtiyaca Özel Yazılım</h3><p>Belirli bir ihtiyaca odaklanan araçlar, iş akışları ve dijital çözümler için planlama ve yazılım geliştirme çalışmaları yürütüyoruz.</p></div>
+</div>
+</section>
+
+<section class="about content-modal" id="projeler">
+<h2 class="section-title">TeknoMB Dijital Merkez</h2>
+<p class="section-desc">Günlük dijital hizmetlere tek noktadan ulaş. Resmî kurum bağlantıları ilgili kurumların kendi sitelerine yönlendirir; TeknoMB Soft bu kurumların resmî temsilcisi değildir.</p>
+<div class="cards">
+<a class="card" href="https://www.mhrs.gov.tr/" target="_blank" rel="noopener noreferrer"><div class="symbol">✚</div><h3>MHRS</h3><p>Merkezi Hekim Randevu Sistemi resmî sitesi.</p><span class="tag">RESMÎ SİTEYİ AÇ ↗</span></a>
+<a class="card" href="https://www.turkiye.gov.tr/" target="_blank" rel="noopener noreferrer"><div class="symbol">▣</div><h3>e-Devlet Kapısı</h3><p>Kamu hizmetlerine resmî erişim noktası.</p><span class="tag">RESMÎ SİTEYİ AÇ ↗</span></a>
+<a class="card" href="https://www.turkiye.gov.tr/saglik-bakanligi" target="_blank" rel="noopener noreferrer"><div class="symbol">＋</div><h3>Sağlık Bakanlığı</h3><p>Sağlık Bakanlığının e-Devlet hizmetleri.</p><span class="tag">HİZMETLERİ AÇ ↗</span></a>
+<a class="card" href="https://www.cimer.gov.tr/" target="_blank" rel="noopener noreferrer"><div class="symbol">✉</div><h3>CİMER</h3><p>Resmî başvuru ve iletişim platformu.</p><span class="tag">RESMÎ SİTEYİ AÇ ↗</span></a>
+<a class="card" href="/gazete.html"><div class="symbol">▤</div><h3>MB Gazetesi</h3><p>Manşetler, haber sütunları, fotoğraflı dijital gazete sayfaları ve haber arşivi.</p><span class="tag">GAZETEYİ OKU ↗</span></a>
+<div class="card"><div class="symbol">♫</div><h3>MB Radyo</h3><p>TeknoMB Soft dijital radyo yayın alanı.</p><span class="tag">YAKINDA</span></div>
+<div class="card"><div class="symbol">▶</div><h3>MB Kanal</h3><p>TeknoMB Soft video ve yayın platformu.</p><span class="tag">YAKINDA</span></div>
+<div class="card"><div class="symbol">✦</div><h3>TeknoMB AI</h3><p>Yapay zekâ destekli dijital yardımcılar ve yazılım projeleri.</p><span class="tag">GELİŞTİRİLİYOR</span></div>
+</div>
+<p class="section-desc" style="margin-top:28px">Resmî kurumların giriş, kimlik doğrulama ve işlem adımları kendi güvenli sitelerinde tamamlanır. Şifrelerini veya doğrulama kodlarını TeknoMB Soft ile paylaşma.</p>
+</section>
+
+<section class="content-modal" id="calisma-sureci">
+<h2 class="section-title">Nasıl Çalışıyoruz?</h2>
+<p class="section-desc">Her projede anlaşılır hedefler, kontrollü geliştirme ve kullanıcı deneyimi önceliğiyle ilerliyoruz.</p>
+<div class="cards">
+<div class="card"><h3>01 · İhtiyacı Anlama</h3><p>Projenin amacını, hedef kullanıcılarını ve çözmesi beklenen problemi netleştiriyoruz.</p></div>
+<div class="card"><h3>02 · Tasarım ve Planlama</h3><p>İçerik yapısını, kullanım akışını ve teknik gereksinimleri belirliyoruz.</p></div>
+<div class="card"><h3>03 · Geliştirme ve Kontrol</h3><p>Ürünü adım adım geliştiriyor; farklı ekranlarda kullanılabilirlik ve temel işlev kontrolleri yapıyoruz.</p></div>
+<div class="card"><h3>04 · Yayına Hazırlık</h3><p>Hazır olan çalışmaları açıkça tanımlayarak yayımlıyor, eksik veya planlanan özellikleri kullanıcıya şeffaf biçimde belirtiyoruz.</p></div>
+</div>
+</section>
+
+<section class="auth-section" id="uyelik" aria-hidden="true"><button class="auth-modal-close" type="button" aria-label="Kapat" onclick="closeMemberLogin()">×</button>
+<h2 class="section-title">Ücretsiz Üyelik</h2>
+<p class="section-desc" id="selectedSectionHeading" style="color:#58caff;font-weight:bold;margin-bottom:10px">TeknoMB Soft</p>
+<p class="section-desc">Bu alanın ayrıntılarını görüntülemek ve kullanmak için ücretsiz üyeliğinizi oluşturun.</p>
+<p class="access-small" style="text-align:center;margin:0 auto 22px">Ücretsiz üyelik, Premium bilgileri ve yönetici girişi tek Hesap Merkezi'nde.</p>
+
+<div class="account-hub-shortcuts" id="accountHubShortcuts" aria-label="Hesap merkezi kısayolları">
+  <button type="button" class="account-hub-tile" onclick="showRegister()"><span>＋</span><strong>Ücretsiz Üyelik</strong><small>Hesap oluştur veya giriş yap</small></button>
+  <button type="button" class="account-hub-tile" onclick="showPremiumInfo()"><span>◆</span><strong>Premium Üyelik</strong><small>Paket ve üyelik bilgileri</small></button>
+  <button type="button" class="account-hub-tile" onclick="openAdminPanel(event)"><span>⚙</span><strong>Yönetici Paneli</strong><small>Yetkili yönetici girişi</small></button>
+</div>
+<div class="account-hub-premium" id="accountHubPremium" hidden>
+  <div><span class="premium-label">PREMIUM ÜYELİK</span><h3>Gelişmiş dijital deneyim</h3>
+  <p>Premium üyelik hazırlık aşamasındadır. Fiyat ve ödeme altyapısı kesinleşmeden satış veya ödeme alınmaz.</p></div>
+  <button type="button" class="account-hub-back" onclick="hidePremiumInfo()">Hesap Merkezi'ne dön</button>
+</div>
+
+<div class="auth-card" id="accountRecoveryChoices" style="margin-bottom:20px">
+<h2>Hesap Seçenekleri</h2>
+<p style="color:#b9c9db;line-height:1.8">Daha önce TeknoMB Soft hesabınız varsa iki yolunuz bulunur. Geçmiş üyelik kayıtlarınız korunur; eski iptal ve ayrılma kayıtları değiştirilmez.</p>
+<button type="button" id="useOldAccountButton" onclick="chooseExistingAccount()">Eski hesabımı kullan</button>
+<button type="button" class="alt" id="transferAccountButton" onclick="requestAccountTransfer()">Yeni hesaba aktarım talep et</button>
+<p class="auth-links" style="line-height:1.7">Aktarım, eski hesabın e-posta adresi doğrulandıktan sonra otomatik yapılır. Eski hesabınız silinmişse otomatik e-posta doğrulaması yapılamaz; bu durumda yönetici yeniden etkinleştirme süreci gerekir.</p>
+<p id="recoveryChoiceMessage" role="status" style="color:#65d5ff;line-height:1.6"></p>
+</div>
+
+<div class="auth-card" id="authForm">
+<h2 id="authTitle">Üye Ol</h2>
+
+<div id="registerFields">
+<label for="fullName">Ad Soyad</label>
+<input id="fullName" type="text" autocomplete="name" placeholder="Adınız ve soyadınız">
+
+<label for="phone">Telefon Numarası</label>
+<input id="phone" type="tel" autocomplete="tel" placeholder="05XX XXX XX XX">
+
+</div>
+
+<label for="email">E-posta Adresi</label>
+<input id="email" type="email" autocomplete="email" placeholder="ornek@email.com">
+
+<label for="password">Şifre</label>
+<input id="password" type="password" autocomplete="new-password" placeholder="En az 8 karakter">
+
+<button id="mainAuthButton" onclick="register()">Ücretsiz Üye Ol</button>
+<button class="alt" id="switchButton" onclick="showLogin()">Zaten üyeyim – Giriş Yap</button>
+
+<div class="auth-links">
+<a id="forgotLink" onclick="resetPassword()">Şifremi unuttum</a>
+</div>
+<p id="authMessage" role="status" aria-live="polite"></p>
+</div>
+
+<div id="memberPanel" class="member-workspace">
+  <aside class="member-sidebar" id="memberSidebar" aria-hidden="true">
+    <div class="member-sidebar-brand"><button type="button" class="member-menu-toggle" aria-label="Menüyü aç veya kapat" aria-expanded="false" onclick="toggleMemberMenu()">☰</button><span class="symbol">T</span><div><strong>TEKNOMB SOFT</strong><small>ÜYE PANELİ</small></div></div>
+    <button type="button" class="member-nav-item active" onclick="memberNavigate('dashboard',this)">⌂ <span>Ana Sayfa</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('profile',this)">◉ <span>Profilim</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('solutions',this)">✧ <span>Çözümler</span></button>
+    <button type="button" class="member-nav-item" onclick="window.location.href='/drive.html'">☁ <span>TeknoMB Drive</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('ai',this)">✦ <span>Yapay Zekâ Asistanı</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('projects',this)">▣ <span>Projeler</span></button>
+    <button type="button" class="member-nav-item" onclick="memberNavigate('premium',this)">◆ <span>Premium</span></button>
+    
+    <button type="button" class="member-nav-item" onclick="memberNavigate('account',this)">⚙ <span>Hesap İşlemleri</span></button>
+    <button type="button" class="member-nav-item logout-nav" onclick="logout()">↪ <span>Güvenli Çıkış</span></button>
+  </aside>
+  <div class="member-main">
+    <div class="member-topbar" style="display:none!important" aria-hidden="true"><strong>TeknoMB Soft</strong></div>
+    <div class="member-view active" id="memberView-dashboard">
+      <div class="member-quick-grid">
+        <button type="button" onclick="memberNavigate('profile')"><b>◉</b><strong>Profilim</strong><small>Üyelik bilgilerini görüntüle</small></button>
+        <button type="button" onclick="memberNavigate('solutions')"><b>✧</b><strong>Çözümler</strong><small>TeknoMB Soft çalışma alanları</small></button>
+        <button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>AI ile sohbet et</small></button>
+        <button type="button" onclick="goHome();openSectionModal('projeler')"><b>▣</b><strong>Dijital Merkez</strong><small>Resmî hizmetler ve MB medya</small></button>
+        <button type="button" onclick="window.location.href='/drive.html'"><b>☁</b><strong>TeknoMB Drive</strong><small>Dosyalarını sakla ve yedekle</small></button>
+        <button type="button" onclick="memberNavigate('premium')"><b>◆</b><strong>Premium</strong><small>Premium üyelik bilgileri</small></button>
+      </div>
+    </div>
+    <div class="member-view" id="memberView-profile">
+      <h2>Profilim</h2><p class="member-muted">Ad ve telefon bilgilerini buradan güncelleyebilirsin.</p>
+      <div class="member-info"><strong>Ad Soyad:</strong> <span id="memberName">-</span><br><strong>E-posta:</strong> <span id="memberEmail">-</span><br><strong>Telefon:</strong> <span id="memberPhone">-</span></div>
+      <label for="profileNameInput">Ad Soyad</label><input id="profileNameInput" type="text" maxlength="100" autocomplete="name">
+      <label for="profilePhoneInput">Telefon</label><input id="profilePhoneInput" type="tel" maxlength="30" autocomplete="tel">
+      <button type="button" onclick="saveMemberProfile()">Bilgilerimi Kaydet</button><p id="profileMessage" class="member-muted" role="status"></p>
+    </div>
+    <div class="member-view" id="memberView-solutions"><h2>Dijital Merkez</h2><p class="member-muted">MHRS, e-Devlet ve diğer resmî hizmetlere ana sayfadaki kısayollardan ulaşabilirsin.</p><div class="member-quick-grid"><button type="button" onclick="memberNavigate('ai')"><b>✦</b><strong>Yapay Zekâ Asistanı</strong><small>TeknoMB AI sohbet alanı</small></button><button type="button" onclick="goHome();openSectionModal('projeler')"><b>▣</b><strong>Resmî Hizmetler</strong><small>Dijital Merkez kısayolları</small></button></div></div>
+    <div class="member-view" id="memberView-ai"><h2>Yapay Zekâ Asistanı</h2><p class="member-muted">TeknoMB Soft AI asistanına sorunu yaz.</p><div class="member-ai-chat"><div id="memberAiMessages" class="member-ai-messages" aria-live="polite"><div class="member-ai-bubble assistant">Merhaba! Ben TeknoMB Soft yapay zekâ asistanıyım. Sana nasıl yardımcı olabilirim?</div></div><div class="member-ai-compose"><textarea id="memberAiInput" rows="3" maxlength="3000" placeholder="Mesajını yaz..."></textarea><button id="memberAiSend" type="button" onclick="sendMemberAiMessage()">Gönder</button></div><p id="memberAiStatus" class="member-muted" role="status"></p></div></div>
+    <div class="member-view" id="memberView-projects"><h2>MB Medya</h2><p class="member-muted">MB Gazetesi, MB Radyo ve MB Kanal yayınları hazırlık aşamasındadır.</p></div>
+    <div class="member-view" id="memberView-premium"><h2>Üyelik Durumum</h2><p class="member-muted">Hesabının güncel üyelik bilgileri.</p><div class="member-info"><strong>Üyelik seviyesi:</strong> <span id="memberTierValue">Ücretsiz</span><br><strong>Durum:</strong> <span id="memberStatusValue">Aktif</span></div><p class="member-muted" style="margin-top:18px">Premium paket ve güvenli ödeme sistemi henüz satışa açılmadı. Ödeme alınmadığı için bu bölümden ücretli üyelik satın alma işlemi yapılamaz.</p></div>
+    
+    <div class="member-view" id="memberView-account">
+      <h2>Hesap İşlemleri</h2><p class="member-muted">Şifreni güncelleyebilir veya eski üyelik hesabını doğrulayarak aktarabilirsin.</p>
+      <label for="newMemberPassword">Yeni şifre</label><input id="newMemberPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter">
+      <label for="confirmMemberPassword">Yeni şifre (tekrar)</label><input id="confirmMemberPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Şifreni tekrar yaz">
+      <button type="button" onclick="changeMemberPassword()">Şifremi Güncelle</button><p id="passwordChangeMessage" class="member-muted" role="status"></p>
+      <hr style="border:0;border-top:1px solid #294967;margin:24px 0"><p class="member-muted">Eski hesabını yeni hesabına doğrulayarak aktarmak için:</p>
+      <label for="oldAccountEmail">Eski hesabınızın e-posta adresi</label><input id="oldAccountEmail" type="email" autocomplete="email" placeholder="eski-hesap@email.com">
+      <button type="button" onclick="requestAccountTransfer()">Eski hesabı doğrula ve aktar</button>
+      <button type="button" class="alt" onclick="completeMemberTransfer(false)">E-posta doğrulamasını tamamla</button>
+      <p class="access-small">Önce eski hesabınızın e-posta adresine gönderilen bağlantıyı açın. Bağlantı başka cihazda açılırsa eski hesapla giriş yaptıktan sonra doğrulamayı tamamlayın.</p>
+      <p id="memberMessage" role="status"></p>
+      <button type="button" class="member-logout-button" onclick="logout()">Güvenli Çıkış Yap</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="premium-section content-modal" id="premium">
+<h2 class="section-title">TeknoMB Soft Premium</h2>
+<p class="section-desc">Daha kapsamlı dijital deneyimler için Premium Üyelik alanımız. Üyelik kapsamı ve avantajları netleştirildiğinde bu bölümden duyurulacaktır.</p>
+<div class="card premium-card">
+<span class="premium-label">PREMIUM ÜYELİK</span>
+<h2 style="color:#55caff;font-size:28px;margin:20px 0 10px">Yakında Sizlerle</h2>
+<p style="color:#b9c9db;line-height:1.8">Premium üyelik sistemi hazırlanıyor. Ücret, ödeme yöntemi ve sunulacak özellikler kesinleşmeden herhangi bir satış veya ödeme alınmayacaktır.</p>
+<ul class="premium-list">
+<li>Premium özellikler ve üyelik kapsamı duyurulacak</li>
+<li>Üyelik koşulları ve fiyatlandırma açıkça paylaşılacak</li>
+<li>Güvenli üyelik ve ödeme altyapısı hazır olduğunda açılacak</li>
+</ul>
+<a class="btn" href="#iletisim" onclick="openSectionModal('iletisim',event)">Bilgi Almak İçin İletişime Geçin</a>
+</div>
+</section>
+
+<section class="contact content-modal" id="iletisim">
+<h2 class="section-title">İletişime Geçin</h2>
+<p class="section-desc">Proje önerileri, geri bildirimler, teknik konular ve iş birliği talepleriniz için bize e-posta gönderebilirsiniz. Mesajınızda konuyu ve varsa ilgili proje bağlantısını belirtmeniz, talebinizi daha iyi değerlendirmemize yardımcı olur.</p>
+<a class="btn" href="mailto:teknombsoft@gmail.com?subject=TeknoMB%20Soft%20%C4%B0leti%C5%9Fim">E-posta Gönder</a>
+<p style="margin-top:28px">Genel iletişim: <a href="mailto:teknombsoft@gmail.com">teknombsoft@gmail.com</a></p>
+<p style="color:#b9c9db;font-size:13px;line-height:1.8">TeknoMB Soft, bağımsız bir yazılım ve teknoloji girişimidir. Sitede yer alan planlanan proje ve özellikler geliştirme sürecine bağlı olarak değişebilir.</p>
+</section>
+</main>
+
+<footer>
+<strong>TEKNOMB SOFT</strong><br>
+Yazılım • Teknoloji • Dijital Hizmetler • MB Medya<br>
+<a href="mailto:teknombsoft@gmail.com">teknombsoft@gmail.com</a><br>
+© 2026 TeknoMB Soft. Tüm hakları saklıdır. İzinsiz kopyalama, çoğaltma ve ticari kullanım yasaktır.<br><a href="/hakkimizda.html">Hakkımızda</a> · <a href="/gizlilik.html">Gizlilik ve KVKK Bilgilendirmesi</a> · <a href="/kullanim-kosullari.html">Kullanım Koşulları ve Fikrî Haklar</a>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://ebzjskccvyzpvcgwugqg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ga4wafqt2xF3BX8zKmWMTg_JExfurDB";
+
+const supabaseAvailable = !!window.supabase?.createClient;
+const unavailableError = () => new Error("Üyelik servisine şu anda bağlanılamıyor. İnternet bağlantınızı kontrol edip yeniden deneyin.");
+const unavailableResult = async () => ({data:null,error:unavailableError()});
+const db = supabaseAvailable
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : {
+      auth: {
+        getSession: unavailableResult, getUser: unavailableResult,
+        signInWithOtp: unavailableResult, signUp: unavailableResult,
+        signInWithPassword: unavailableResult, updateUser: unavailableResult,
+        signOut: unavailableResult, resetPasswordForEmail: unavailableResult,
+        onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}})
+      },
+      functions: {invoke: unavailableResult},
+      storage: {from: () => ({upload: unavailableResult, getPublicUrl: () => ({data:{publicUrl:""}})})}
+    };
+window.__tmSupabaseClient = db;
+if (!supabaseAvailable) console.error("Supabase SDK yüklenemedi; üyelik işlemleri geçici olarak devre dışı.");
+
+// Ziyaretçi sayacı: aynı tarayıcıyı tekrar tekrar saymamak için kalıcı bir kimlik kullanılır.
+try{
+  let visitorId = localStorage.getItem("teknombsoft_visitor_id");
+  if(!visitorId){
+    visitorId = crypto.randomUUID();
+    localStorage.setItem("teknombsoft_visitor_id", visitorId);
+  }
+  db.functions.invoke("record-site-visit",{body:{visitor_id:visitorId}}).then(({error})=>{
+    if(error) console.warn("Ziyaret kaydı oluşturulamadı:", error.message);
+  });
+}catch(error){
+  console.warn("Ziyaret sayacı bu tarayıcıda çalıştırılamadı:", error);
+}
+
+let currentMode = "register";
+let activeUser = false;
+
+function requireMember(event){
+  if(activeUser) return true;
+  if(event) event.preventDefault();
+  openMemberLogin();
+  message("Bu özelliği kullanmak için önce ücretsiz üye olun veya hesabınıza giriş yapın.");
+  return false;
+}
+
+const el = id => document.getElementById(id);
+
+// Her içerik penceresine aynı sekmede ana sayfaya dönüş kontrolleri ekle.
+document.querySelectorAll("section.content-modal, section.auth-section").forEach(section=>{
+  if(!section.querySelector(".modal-home-actions")){
+    const actions=document.createElement("div");
+    actions.className="modal-home-actions";
+    actions.innerHTML='<button type="button" onclick="goHome()">Ana Sayfa</button><button type="button" onclick="goHome()">Ana Sayfaya Dön</button>';
+    section.prepend(actions);
+  }
+  if(!section.querySelector(".modal-close-button") && !section.classList.contains("auth-section")){
+    const close=document.createElement("button");
+    close.type="button";
+    close.className="modal-close-button";
+    close.setAttribute("aria-label","Kapat");
+    close.textContent="×";
+    close.onclick=goHome;
+    section.append(close);
+  }
+});
+document.addEventListener("click",event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link) return;
+  const id=link.getAttribute("href").slice(1);
+  const target=el(id);
+  if(id==="anasayfa"){goHome(event);return;}
+  if(target && target.classList.contains("content-modal")){
+    openSectionModal(id,event);
+  }
+});
+
+function openAdminPanel(event){
+  if(event)event.preventDefault();
+  const drawer=el("adminDrawer"),frame=el("adminFrame");
+  if(!drawer||!frame)return;
+  if(frame.getAttribute("src")==="about:blank")frame.setAttribute("src","/admin.html");
+  drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");
+  document.body.classList.add("admin-drawer-open");
+}
+function closeAdminPanel(){
+  const drawer=el("adminDrawer");if(!drawer)return;
+  drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
+  document.body.classList.remove("admin-drawer-open");
+}
+function syncHeaderMemberLink(user){
+  const link=el("headerMemberLink");if(!link)return;
+  const signedIn=!!user;
+  link.textContent=signedIn?"Üye Panelim":"Üye Girişi";
+  link.setAttribute("aria-label",signedIn?"Üye panelini aç":"Üye girişi yap");
+  link.classList.toggle("member-signed-in",signedIn);
+  const actions=el("headerMemberActions");if(actions) actions.hidden=!signedIn;
+}
+function goHome(event){
+  if(event) event.preventDefault();
+  document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
+    s.classList.remove("modal-open");
+    s.setAttribute("aria-hidden","true");
+  });
+  document.body.classList.remove("auth-modal-active");
+  history.replaceState(null,"",location.pathname+location.search);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function openSectionModal(id,event){
+  if(event) event.preventDefault();
+  const section=el(id);
+  if(!section) return;
+
+  // Ziyaretçiler de hizmet ve tanıtım içeriklerini üye olmadan inceleyebilir.
+  // Üyelik kontrolü yalnızca üyeye özel işlem başlatıldığında requireMember() ile yapılır.
+  document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(item=>{
+    item.classList.remove("modal-open");
+    item.setAttribute("aria-hidden","true");
+  });
+  section.classList.add("modal-open");
+  section.setAttribute("aria-hidden","false");
+  document.body.classList.remove("auth-modal-active");
+  history.replaceState(null,"",location.pathname+location.search);
+}
+function openMemberRegister(selectedHeading="TeknoMB Soft"){
+  document.querySelectorAll(".content-modal.modal-open,.auth-section.modal-open").forEach(s=>{
+    s.classList.remove("modal-open");
+    s.setAttribute("aria-hidden","true");
+  });
+  const membership=el("uyelik");
+  membership.classList.add("modal-open");
+  membership.setAttribute("aria-hidden","false");
+  document.body.classList.add("auth-modal-active");
+  el("selectedSectionHeading").textContent=selectedHeading;
+  membership.querySelector(".section-title").textContent="Hesap Merkezi";
+  el("accountHubShortcuts").hidden=false;
+  el("accountHubPremium").hidden=true;
+  el("accountRecoveryChoices").classList.add("hidden");
+  el("memberPanel").classList.add("hidden");
+  el("authForm").classList.remove("hidden");
+  showRegister();
+}
+function showPremiumInfo(){
+  el("accountHubShortcuts").hidden=true;
+  el("accountHubPremium").hidden=false;
+  el("accountRecoveryChoices").classList.add("hidden");
+  el("authForm").classList.add("hidden");
+}
+function hidePremiumInfo(){
+  el("accountHubShortcuts").hidden=false;
+  el("accountHubPremium").hidden=true;
+  el("accountRecoveryChoices").classList.remove("hidden");
+  if(currentMode==="register")showRegister();else showLogin();
+}
+function openMemberLogin(event){
+  if(event) event.preventDefault();
+  const section=el("uyelik");
+  section.classList.add("modal-open");
+  section.setAttribute("aria-hidden","false");
+  document.body.classList.add("auth-modal-active");
+  if(activeUser){
+    section.querySelector(".section-title").textContent="Üye Alanı";
+    db.auth.getSession().then(({data,error})=>{
+      if(!error && data.session?.user) showMember(data.session.user);
+    });
+  }else{
+    section.querySelector(".section-title").textContent="Hesap Merkezi";
+    el("accountHubShortcuts").hidden=false;
+    el("accountHubPremium").hidden=true;
+    el("accountRecoveryChoices").classList.remove("hidden");
+    showLogin();
+  }
+  history.replaceState(null,"",location.pathname+location.search);
+}
+
+function closeMemberLogin(){ goHome(); }
+
+function message(text){
+  el("authMessage").textContent = text;
+}
+
+function setBusy(busy){
+  el("mainAuthButton").disabled = busy;
+}
+
+function chooseExistingAccount(){
+  showLogin();
+  el("recoveryChoiceMessage").textContent = "Eski hesabınızın e-posta adresi ve şifresiyle giriş yapın. Hesabınız silinmediyse aynı hesap ve kullanıcı kimliğiyle devam edersiniz.";
+  el("email").focus();
+}
+
+async function invokeMemberTransfer(payload){
+  const {data,error} = await db.functions.invoke("member-account-transfer",{body:payload});
+  if(error){
+    let detail = "";
+    try{
+      const response = error.context;
+      if(response && typeof response.clone === "function"){
+        const body = await response.clone().json();
+        detail = body?.error || body?.message || "";
+      }
+    }catch(_){}
+    throw new Error(detail || error.message || "Aktarım sunucusuna ulaşılamadı.");
+  }
+  if(data?.error) throw new Error(data.error);
+  return data;
+}
+
+async function requestAccountTransfer(){
+  if(!activeUser){
+    el("recoveryChoiceMessage").textContent = "Önce aktarım yapılacak yeni hesabınıza giriş yapın veya yeni hesap oluşturun. Ardından üye panelinden eski hesabınızı doğrulayabilirsiniz.";
+    showLogin();
+    return;
+  }
+  const email = el("oldAccountEmail")?.value.trim().toLowerCase();
+  if(!email){
+    el("memberMessage").textContent = "Lütfen eski hesabınızın e-posta adresini yazın.";
+    el("oldAccountEmail")?.focus();
+    return;
+  }
+  const button = document.querySelector('#memberPanel button[onclick="requestAccountTransfer()"]');
+  if(button){button.disabled=true;button.textContent="Doğrulama hazırlanıyor...";}
+  el("memberMessage").textContent = "Eski hesap kontrol ediliyor...";
+  try{
+    const data = await invokeMemberTransfer({action:"start",old_email:email});
+    localStorage.setItem("teknomb_transfer_pending","1");
+    const {error:otpError} = await db.auth.signInWithOtp({
+      email,
+      options:{
+        shouldCreateUser:false,
+        emailRedirectTo:window.location.origin
+      }
+    });
+    if(otpError){
+      localStorage.removeItem("teknomb_transfer_pending");
+      throw otpError;
+    }
+    el("memberMessage").textContent = "Doğrulama bağlantısı eski hesabınızın e-posta adresine gönderildi. Bağlantıyı açtığınızda aktarım otomatik tamamlanacaktır. Bağlantı başka cihazda açılırsa eski hesapla giriş yapıp “E-posta doğrulamasını tamamla” düğmesine basın.";
+  }catch(error){
+    el("memberMessage").textContent = "Aktarım başlatılamadı: " + (error.message||"Bilinmeyen hata");
+  }finally{
+    if(button){button.disabled=false;button.textContent="Eski hesabı doğrula ve aktar";}
+  }
+}
+
+let transferCompletionRunning = false;
+async function completeMemberTransfer(silent){
+  if(!activeUser || transferCompletionRunning) return;
+  transferCompletionRunning = true;
+  try{
+    const data = await invokeMemberTransfer({action:"complete"});
+    localStorage.removeItem("teknomb_transfer_pending");
+    el("memberMessage").textContent = data?.message || "Üyelik geçmişiniz yeni hesabınıza bağlandı. Şimdi güvenli çıkış yapıp yeni hesabınızla giriş yapabilirsiniz.";
+  }catch(error){
+    if(!silent) el("memberMessage").textContent = "Aktarım tamamlanamadı: " + (error.message||"Bilinmeyen hata");
+  }finally{
+    transferCompletionRunning = false;
+  }
+}
+
+function showRegister(){
+  currentMode = "register";
+  el("authTitle").textContent = "Üye Ol";
+  el("registerFields").classList.remove("hidden");
+  el("mainAuthButton").textContent = "Ücretsiz Üye Ol";
+  el("mainAuthButton").onclick = register;
+  el("switchButton").textContent = "Zaten üyeyim – Giriş Yap";
+  el("switchButton").onclick = showLogin;
+  el("password").autocomplete = "new-password";
+  message("");
+}
+
+function showLogin(){
+  currentMode = "login";
+  el("authTitle").textContent = "Üye Girişi";
+  el("registerFields").classList.add("hidden");
+  el("mainAuthButton").textContent = "Giriş Yap";
+  el("mainAuthButton").onclick = login;
+  el("switchButton").textContent = "Yeni üyeyim – Kayıt Ol";
+  el("switchButton").onclick = showRegister;
+  el("password").autocomplete = "current-password";
+  message("");
+}
+
+async function register(){
+  const fullName = el("fullName").value.trim();
+  const phone = el("phone").value.trim();
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if(!fullName || !phone || !email || !password){
+    message("Lütfen bütün alanları doldurun.");
+    return;
+  }
+
+  if(password.length < 8){
+    message("Şifreniz en az 8 karakter olmalıdır.");
+    return;
+  }
+
+  setBusy(true);
+  message("Kaydınız oluşturuluyor...");
+
+  try{
+    const {data,error} = await db.auth.signUp({
+      email: email,
+      password: password,
+      options:{
+        data:{
+          full_name: fullName,
+          phone: phone
+        }
+      }
+    });
+
+    if(error) throw error;
+
+    if(data.session){
+      message("Üyeliğiniz oluşturuldu. Hoş geldiniz!");
+      await showMember(data.user,false);
+    }else{
+      message("Kayıt isteğiniz alındı. E-posta adresinize gönderilen doğrulama bağlantısına tıklayın. Ardından giriş yapabilirsiniz.");
+    }
+  }catch(error){
+    message("Kayıt hatası: " + error.message);
+  }finally{
+    setBusy(false);
+  }
+}
+
+async function login(){
+  const email = el("email").value.trim();
+  const password = el("password").value;
+
+  if(!email || !password){
+    message("E-posta ve şifrenizi girin.");
+    return;
+  }
+
+  setBusy(true);
+  message("Giriş yapılıyor...");
+
+  try{
+    const {data,error} = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if(error) throw error;
+
+    message("Giriş başarılı.");
+    await showMember(data.user,false);
+  }catch(error){
+    message("Giriş hatası: " + error.message);
+  }finally{
+    setBusy(false);
+  }
+}
+
+function toggleMemberMenu(){
+  const panel=el("memberPanel");
+  const button=panel.querySelector(".member-menu-toggle");
+  const collapsed=panel.classList.toggle("menu-collapsed");
+  button?.setAttribute("aria-expanded",String(!collapsed));
+  el("memberSidebar")?.setAttribute("aria-hidden",String(collapsed));
+}
+function toggleMemberProfileMenu(force){
+  const menu=el("memberProfileDropdown"),trigger=el("memberProfileMenu")?.querySelector(".member-profile-trigger");
+  if(!menu||!trigger)return;
+  const open=typeof force==="boolean"?force:menu.hidden;
+  menu.hidden=!open;trigger.setAttribute("aria-expanded",String(open));
+}
+function renderMemberAvatar(user){
+  const image=el("memberAvatarImage"),initials=el("memberAvatarInitials");
+  const name=user?.user_metadata?.full_name||user?.email?.split("@")[0]||"Üye";
+  const avatar=user?.user_metadata?.avatar_url||user?.user_metadata?.picture||"";
+  el("memberMenuName").textContent=name;el("memberMenuEmail").textContent=user?.email||"";
+  initials.textContent=name.trim().split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toLocaleUpperCase("tr-TR")||"Ü";
+  if(avatar){image.src=avatar;image.hidden=false;initials.hidden=true;image.onerror=()=>{image.hidden=true;initials.hidden=false;};}
+  else{image.removeAttribute("src");image.hidden=true;initials.hidden=false;}
+}
+async function uploadMemberAvatar(event){
+  const file=event.target.files?.[0];event.target.value="";
+  if(!file||!activeUser)return;
+  const allowed=["image/jpeg","image/png","image/webp"];
+  if(!allowed.includes(file.type)){el("profileMessage").textContent="Yalnızca JPG, PNG veya WEBP fotoğraf yükleyebilirsin.";return;}
+  if(file.size>2*1024*1024){el("profileMessage").textContent="Fotoğraf en fazla 2 MB olabilir.";return;}
+  const user=(await db.auth.getUser()).data.user;
+  if(!user){el("profileMessage").textContent="Oturum bulunamadı. Yeniden giriş yap.";return;}
+  el("profileMessage").textContent="Profil fotoğrafı yükleniyor...";
+  const {error:uploadError}=await db.storage.from("avatars").upload(user.id+"/avatar",file,{upsert:true,contentType:file.type,cacheControl:"3600"});
+  if(uploadError){el("profileMessage").textContent="Fotoğraf yüklenemedi: "+uploadError.message;return;}
+  const {data}=db.storage.from("avatars").getPublicUrl(user.id+"/avatar");
+  const avatarUrl=data.publicUrl+(data.publicUrl.includes("?")?"&":"?")+"v="+Date.now();
+  const {data:updated,error}=await db.auth.updateUser({data:{avatar_url:avatarUrl}});
+  if(error){el("profileMessage").textContent="Fotoğraf kaydedilemedi: "+error.message;return;}
+  renderMemberAvatar(updated.user);el("profileMessage").textContent="Profil fotoğrafın güncellendi.";
+}
+function memberNavigate(view,button){
+  const validMemberViews=["dashboard","profile","solutions","ai","projects","premium","account"];
+  if(validMemberViews.includes(view)) sessionStorage.setItem("teknomb_member_last_view",view);
+  document.querySelectorAll("#memberPanel .member-view").forEach(item=>item.classList.remove("active"));
+  const target=el("memberView-"+view);
+  if(target) target.classList.add("active");
+  document.querySelectorAll("#memberPanel .member-nav-item").forEach(item=>item.classList.remove("active"));
+  if(button) button.classList.add("active");
+  const titles={dashboard:"Ana Sayfa",profile:"Profilim",solutions:"Dijital Merkez",ai:"Yapay Zekâ Asistanı",projects:"MB Medya",premium:"Üyelik Durumum",account:"Hesap İşlemleri"};
+  const title=el("memberPanel").querySelector(".member-topbar strong");
+  if(title) title.textContent=titles[view]||"TeknoMB Soft";
+  
+  if(window.matchMedia("(max-width:700px)").matches){
+    el("memberPanel").classList.add("menu-collapsed");
+    el("memberSidebar").setAttribute("aria-hidden","true");
+    el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
+  }
+}
+
+async function loadMemberMembership(userId){
+  const {data,error}=await db.from("member_profiles").select("membership_tier,membership_status").eq("id",userId).maybeSingle();
+  if(error){el("memberTierValue").textContent="Bilgi alınamadı";el("memberStatusValue").textContent="Bilgi alınamadı";return;}
+  const tier=data?.membership_tier==="premium"?"Premium":"Ücretsiz";
+  const statuses={active:"Aktif",inactive:"Pasif",cancelled:"İptal edildi",expired:"Süresi doldu"};
+  el("memberTierValue").textContent=tier;
+  el("memberStatusValue").textContent=statuses[data?.membership_status]||"Belirtilmedi";
+}
+async function saveMemberProfile(){
+  if(!activeUser) return;
+  const fullName=el("profileNameInput").value.trim();
+  const phone=el("profilePhoneInput").value.trim();
+  if(!fullName){el("profileMessage").textContent="Ad soyad alanı boş bırakılamaz.";return;}
+  const {data,error}=await db.auth.updateUser({data:{full_name:fullName,phone}});
+  if(error){el("profileMessage").textContent="Kaydedilemedi: "+error.message;return;}
+  el("memberName").textContent=data.user.user_metadata?.full_name||fullName;
+  el("memberPhone").textContent=data.user.user_metadata?.phone||phone||"Belirtilmedi";
+  
+  renderMemberAvatar(data.user);
+  el("profileMessage").textContent="Profil bilgilerin güncellendi.";
+}
+async function changeMemberPassword(){
+  const password=el("newMemberPassword").value;
+  const confirm=el("confirmMemberPassword").value;
+  if(password.length<8){el("passwordChangeMessage").textContent="Şifre en az 8 karakter olmalıdır.";return;}
+  if(password!==confirm){el("passwordChangeMessage").textContent="Şifreler eşleşmiyor.";return;}
+  const {error}=await db.auth.updateUser({password});
+  if(error){el("passwordChangeMessage").textContent="Şifre güncellenemedi: "+error.message;return;}
+  el("newMemberPassword").value="";el("confirmMemberPassword").value="";
+  el("passwordChangeMessage").textContent="Şifren başarıyla güncellendi.";
+}
+let memberAiMessages=[];
+function renderMemberAiMessage(role,content){
+  const host=el("memberAiMessages");const bubble=document.createElement("div");
+  bubble.className="member-ai-bubble "+role;bubble.textContent=content;host.append(bubble);host.scrollTop=host.scrollHeight;
+}
+async function sendMemberAiMessage(){
+  if(!activeUser){el("memberAiStatus").textContent="AI asistanı için giriş yapmalısın.";return;}
+  const input=el("memberAiInput");const messageText=input.value.trim();if(!messageText)return;
+  if(messageText.length>3000){el("memberAiStatus").textContent="Mesaj en fazla 3000 karakter olabilir.";return;}
+  const button=el("memberAiSend");button.disabled=true;button.textContent="Bekle...";
+  input.value="";memberAiMessages.push({role:"user",content:messageText});renderMemberAiMessage("user",messageText);
+  el("memberAiStatus").textContent="Asistan yanıt hazırlıyor...";
+  try{
+    const {data,error}=await db.functions.invoke("member-ai-chat",{body:{messages:memberAiMessages.slice(-12)}});
+    if(error){let detail="";try{const body=await error.context?.clone?.().json();detail=body?.message||body?.error||"";}catch(_){}throw new Error(detail||error.message||"AI servisine ulaşılamadı.");}
+    if(data?.error)throw new Error(data.message||data.error);
+    if(typeof data?.answer!=="string")throw new Error("Asistandan geçerli yanıt alınamadı.");
+    memberAiMessages.push({role:"assistant",content:data.answer});renderMemberAiMessage("assistant",data.answer);
+    el("memberAiStatus").textContent="Yanıt hazır.";
+  }catch(error){memberAiMessages.pop();el("memberAiStatus").textContent="Asistan yanıt veremedi: "+error.message;}
+  finally{button.disabled=false;button.textContent="Gönder";}
+}
+
+function initHomeClock(){
+  [el("clockTicks"),el("headerClockTicks")].forEach((ticks,index)=>{
+    if(ticks&&!ticks.childElementCount){
+      const center=index===0?200:50, outer=index===0?25:7, inner=index===0?29:11, end=index===0?44:17;
+      for(let i=0;i<60;i++){
+        const major=i%5===0;
+        const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+        line.setAttribute("x1",String(center));line.setAttribute("y1",String(major?outer:inner));
+        line.setAttribute("x2",String(center));line.setAttribute("y2",String(major?end:(index===0?38:14)));
+        line.setAttribute("transform","rotate("+i*6+" "+center+" "+center+")");
+        line.setAttribute("stroke-width",major?"1.8":"0.8");line.setAttribute("opacity",major?"1":"0.75");ticks.append(line);
+      }
+    }
+  });
+  const legacyTicks=el("clockTicks");
+  const numbers=el("clockNumbers");
+  if(numbers&&!numbers.childElementCount){
+    for(let i=1;i<=12;i++){
+      const angle=i*Math.PI/6;
+      const label=document.createElementNS("http://www.w3.org/2000/svg","text");
+      label.setAttribute("x",String(200+137*Math.sin(angle)));
+      label.setAttribute("y",String(200-137*Math.cos(angle)));
+      label.textContent=String(i);
+      numbers.append(label);
+    }
+  }
+  function setHand(id,angle,backLength,frontLength){
+    const hand=el(id),path=hand?.querySelector("path")||(hand?.tagName?.toLowerCase()==="path"?hand:null);
+    if(!path)return;
+    const isHeader=id.startsWith("header"),center=isHeader?50:200,scale=isHeader?0.25:1;
+    const rad=angle*Math.PI/180,s=Math.sin(rad),co=Math.cos(rad);
+    const x1=center-s*backLength*scale,y1=center+co*backLength*scale;
+    const x2=center+s*frontLength*scale,y2=center-co*frontLength*scale;
+    path.setAttribute("d","M "+x1.toFixed(2)+" "+y1.toFixed(2)+" L "+x2.toFixed(2)+" "+y2.toFixed(2));
+  }
+  function update(){
+    const now=new Date(),seconds=now.getSeconds()+now.getMilliseconds()/1000;
+    const minutes=now.getMinutes()+seconds/60,hours=(now.getHours()%12)+minutes/60;
+    [["clockSecondHand",28,128],["clockMinuteHand",18,109],["clockHourHand",18,68]].forEach(([id,back,front])=>setHand(id,({clockSecondHand:seconds*6,clockMinuteHand:minutes*6,clockHourHand:hours*30})[id],back,front));
+    [["headerSecondHand",7,32],["headerMinuteHand",4.5,27],["headerHourHand",4.5,17]].forEach(([id,back,front])=>setHand(id,({headerSecondHand:seconds*6,headerMinuteHand:minutes*6,headerHourHand:hours*30})[id],back,front));
+    const timeText=new Intl.DateTimeFormat("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+    const dateText=new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    ["homeClockDigital","headerClockDigital"].forEach(id=>{if(el(id))el(id).textContent=timeText;});
+    ["homeClockDate","headerClockDate"].forEach(id=>{if(el(id))el(id).textContent=dateText;});
+  }
+  update();if(!window.teknombClockTimer)window.teknombClockTimer=setInterval(update,250);
+}
+async function showMember(user,restoreSavedView=true){
+  if(!user) return;
+  if(sessionStorage.getItem("teknomb_drive_redirect")==="1"){
+    sessionStorage.removeItem("teknomb_drive_redirect");
+    location.replace("/drive.html");
+    return;
+  }
+  if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
+  activeUser = true;
+  syncHeaderMemberLink(user);
+
+  el("accountRecoveryChoices").classList.add("hidden");
+  el("authForm").classList.add("hidden");
+  el("memberPanel").style.display = "block";
+  el("memberPanel").classList.remove("hidden");
+  el("memberPanel").style.display = "flex";
+  el("uyelik").classList.add("modal-open");
+  el("uyelik").setAttribute("aria-hidden","false");
+  document.body.classList.add("auth-modal-active","member-session-active");
+  el("uyelik").querySelector(".section-title").textContent="Üye Ana Sayfası";
+
+  el("memberName").textContent = user.user_metadata?.full_name || "Belirtilmedi";
+  el("memberEmail").textContent = user.email || "-";
+  el("memberPhone").textContent = user.user_metadata?.phone || "Belirtilmedi";
+  renderMemberAvatar(user);
+  toggleMemberProfileMenu(false);
+  el("profileNameInput").value = user.user_metadata?.full_name || "";
+  el("profilePhoneInput").value = user.user_metadata?.phone || "";
+  loadMemberMembership(user.id);
+  el("memberPanel").classList.add("menu-collapsed");
+  el("memberSidebar").setAttribute("aria-hidden","true");
+  el("memberPanel").querySelector(".member-menu-toggle")?.setAttribute("aria-expanded","false");
+  const savedMemberView=restoreSavedView?sessionStorage.getItem("teknomb_member_last_view"):null;
+  const validMemberViews=["dashboard","profile","solutions","ai","projects","premium","account"];
+  memberNavigate(validMemberViews.includes(savedMemberView)?savedMemberView:"dashboard");
+
+  el("memberMessage").textContent = "Hesabınız başarıyla açıldı.";
+}
+
+async function logout(){
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    el("memberMessage").textContent = error.message;
+    return;
+  }
+
+  activeUser = false;
+  sessionStorage.removeItem("teknomb_member_last_view");
+  document.body.classList.remove("member-session-active");
+  syncHeaderMemberLink(null);
+  toggleMemberProfileMenu(false);
+  el("memberPanel").style.display = "none";
+  el("memberPanel").classList.add("hidden");
+  el("accountRecoveryChoices").classList.remove("hidden");
+  el("authForm").classList.remove("hidden");
+  showLogin();
+  closeMemberLogin();
+  message("Güvenli çıkış yapıldı.");
+}
+
+async function resetPassword(){
+  const email = el("email").value.trim();
+
+  if(!email){
+    message("Şifre sıfırlama bağlantısı için önce e-posta adresinizi yazın.");
+    return;
+  }
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo: window.location.origin
+  });
+
+  message(error ? "Hata: " + error.message :
+    "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.");
+}
+
+function isAdminIdentity(user){
+  return !!user && String(user.email||"").toLowerCase()==="teknombsoft@gmail.com";
+}
+db.auth.onAuthStateChange((event,session)=>{
+  if(isAdminIdentity(session?.user)){
+    activeUser=false;
+    syncHeaderMemberLink(null);
+    el("memberPanel").style.display="none";
+    el("memberPanel").classList.add("hidden");
+    el("accountRecoveryChoices").classList.remove("hidden");
+    el("authForm").classList.remove("hidden");
+    el("memberMessage").textContent="Yönetici hesabı üye panelinde kullanılamaz. Yönetici paneline ayrı giriş yapın.";
+    db.auth.signOut();
+    return;
+  }
+  activeUser = !!session?.user;
+  syncHeaderMemberLink(session?.user || null);
+  if(session?.user){
+    if(event === "SIGNED_IN") showMember(session.user,false);
+    if(event === "SIGNED_IN" && localStorage.getItem("teknomb_transfer_pending") === "1"){
+      setTimeout(()=>completeMemberTransfer(true),0);
+    }
+  }else{
+    document.body.classList.remove("member-session-active");
+    syncHeaderMemberLink(null);
+    el("memberPanel").style.display = "none";
+    el("memberPanel").classList.add("hidden");
+    el("accountRecoveryChoices").classList.remove("hidden");
+    el("authForm").classList.remove("hidden");
+  }
+});
+
+if(new URLSearchParams(location.search).get("drive")==="login"){
+  sessionStorage.setItem("teknomb_drive_redirect","1");
+  if(!activeUser) openMemberLogin();
+}
+initHomeClock();
+(async function checkSession(){
+  const {data,error} = await db.auth.getSession();
+  if(!error && isAdminIdentity(data.session?.user)){
+    await db.auth.signOut();
+    activeUser=false;
+    syncHeaderMemberLink(null);
+    return;
+  }
+  activeUser = !!data.session?.user;
+  syncHeaderMemberLink(data.session?.user || null);
+  if(!error && data.session){
+    if(new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){location.replace("/site-kurucu.html");return;}
+    // Sayfa yenilendiğinde ziyaretçiyi otomatik olarak üye paneline yönlendirme.
+    // Bekleyen hesap aktarımı varsa güvenli biçimde tamamla.
+    if(localStorage.getItem("teknomb_transfer_pending") === "1"){
+      showMember(data.session.user);
+      completeMemberTransfer(true);
+    }
+  }else if(!error && new URLSearchParams(location.search).get("uyeol")==="site-kurucu"){
+    openMemberRegister("Site Kurucu");
+  }
+})();;
+</script>
+
+
+<script id="corporate-menu-click-fix">
+/* Mobil/masaüstü ana menü: tıklamayı doğrudan ve tek noktadan yönet. */
+(function(){
+  function bindCorporateMenu(){
+    const menu=document.querySelector("header.site-header details.corporate-nav-menu");
+    const trigger=menu?.querySelector(":scope > summary.mobile-nav-toggle");
+    if(!menu||!trigger||trigger.dataset.menuBound==="1") return;
+    trigger.dataset.menuBound="1";
+    trigger.addEventListener("click",function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      menu.open=!menu.open;
+      trigger.setAttribute("aria-expanded",String(menu.open));
+    },true);
+    document.addEventListener("click",function(event){
+      if(menu.open&&!menu.contains(event.target)){
+        menu.open=false;
+        trigger.setAttribute("aria-expanded","false");
+      }
+    },true);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",bindCorporateMenu,{once:true});
+  else bindCorporateMenu();
+})();
+</script>
+<style id="corporate-menu-mobile-position-fix">
+@media (max-width:760px){
+  body>header.site-header>.corporate-nav-menu[open]>#corporateNav{
+    position:fixed!important;
+    top:136px!important;
+    right:10px!important;
+    left:auto!important;
+    width:min(320px,calc(100vw - 20px))!important;
+    max-width:calc(100vw - 20px)!important;
+    max-height:calc(100dvh - 155px)!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+}
+</style>
+<script src="/assets/site-shell.js?v=7" defer></script>
+</body>
+</html>
